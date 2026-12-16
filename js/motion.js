@@ -100,11 +100,5 @@ export function initMotion(doc, win, { reduced }) {
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });
     });
 
-    // مؤشر مخصص
-    const cur = doc.querySelector('.cursor');
-    let cx = 0, cy = 0, tx = 0, ty = 0;
-    win.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); }, { passive: true });
-    doc.addEventListener('pointerover', (e) => cur.classList.toggle('big', !!e.target.closest('a,button,.product-card,input,select,textarea')));
-    gsap.ticker.add(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; });
   }
 }

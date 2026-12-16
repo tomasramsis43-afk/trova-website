@@ -279,10 +279,6 @@ section{position:relative}
 .whatsapp-fab svg{width:32px;height:32px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 
-.cursor{position:fixed;z-index:70;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--indigo);pointer-events:none;opacity:0;transition:width .2s,height .2s,margin .2s,background .2s}
-.cursor.on{opacity:.7}
-.cursor.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(141,185,240,.25)}
-@media(pointer:coarse){.cursor{display:none}}
 
 .js .reveal{opacity:0}
 @media(prefers-reduced-motion:reduce){
