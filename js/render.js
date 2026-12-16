@@ -1,5 +1,6 @@
 import { mockupSVG, iconSVG } from './mockups.js';
 import { UI, PRODUCTS, STATS, WHY, MARQUEE, STEPS, FAQ } from './content.js';
+import { DETAILS } from './details.js';
 
 const vars = (p) => `--p:${p.color.primary};--s:${p.color.secondary};--pi:${p.color.ink}`;
 
@@ -16,10 +17,30 @@ export function lookup(path, lang) {
   if (kind === 'st') return STEPS[a][lang][b];
   if (kind === 'q') return FAQ[a][lang][b];
   if (kind === 'm') return MARQUEE[lang][a];
+  if (kind === 'd') return path.split('.').slice(2).reduce((v, k) => v[k], DETAILS[a][lang]);
   return '';
 }
 
-// Builds the structure once; all text is filled by applyLang so switching never rebuilds the 3D canvases.
+const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// The full overview of one product: intro, every module grouped, and where it runs.
+function overview(p) {
+  const d = DETAILS[p.id].en;
+  const total = d.groups.reduce((n, g) => n + g.items.length, 0);
+  return `<div class="wrap"><div class="overview reveal">
+        <div class="ov-head">
+          <p class="eyebrow"><span data-i18n="ovKicker"></span> · <bdi data-t="p.${p.id}.name"></bdi></p>
+          <p class="ov-intro" data-t="d.${p.id}.intro"></p>
+          <p class="ov-count"><b>${total}</b> <span data-i18n="ovModules"></span></p>
+        </div>
+        <div class="ov-groups">${d.groups.map((g, i) => `
+          <div class="grp"><h3 data-t="d.${p.id}.groups.${i}.t"></h3><ul>${g.items.map((_, j) => `<li data-t="d.${p.id}.groups.${i}.items.${j}"></li>`).join('')}</ul></div>`).join('')}
+        </div>
+        <div class="ov-runs"><span class="lbl" data-i18n="ovRuns"></span>${d.runs.map((_, i) => `<span class="run">${CHECK}<span data-t="d.${p.id}.runs.${i}"></span></span>`).join('')}</div>
+      </div></div>`;
+}
+
+// Builds the structure once; all text is filled by applyLang so switching language never rebuilds the page.
 export function renderStructure(doc) {
   doc.getElementById('cards').innerHTML = PRODUCTS.map((p) => `
     <div class="product-card reveal" style="${vars(p)}">
@@ -44,11 +65,13 @@ export function renderStructure(doc) {
           <a class="btn reveal" href="#contact" data-pick="${p.id}"><span data-i18n="demoFor"></span></a>
         </div>
         <div class="stage reveal" data-device="${p.device}">
-          <canvas data-scene="${p.id}" aria-hidden="true"></canvas>
+          <div class="frame"><img src="${p.stage}" alt="" loading="lazy" decoding="async"></div>
+          <span class="live"><i aria-hidden="true"></i><span data-t="p.${p.id}.live"></span></span>
           <div class="shot" data-shot="${p.id}"></div>
         </div>
       </div>
-      <div class="wrap"><ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">0${i + 1}</span><span data-t="p.${p.id}.features.${i}"></span></li>`).join('')}</ul></div>
+      <div class="wrap"><ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span data-t="p.${p.id}.features.${i}"></span></li>`).join('')}</ul></div>
+      ${overview(p)}
     </section>`).join('');
 
   doc.getElementById('stats-list').innerHTML = STATS.map((s, i) => `

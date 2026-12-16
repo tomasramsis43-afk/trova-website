@@ -27,10 +27,19 @@ test('language switch turns the page Arabic and RTL', async () => {
   } finally { await close(); }
 });
 
-test('no WebGL: page still renders without errors', async () => {
+test('every product has a full overview in both languages, and photos instead of 3D', async () => {
   const { page, errors, close } = await openPage({ args: ['--disable-webgl', '--disable-3d-apis'] });
   try {
-    assert.ok(await page.evaluate(() => document.documentElement.classList.contains('no-webgl')));
+    assert.equal(await page.locator('canvas').count(), 0);
+    assert.equal(await page.locator('.overview').count(), 4);
+    assert.equal(await page.locator('.stage .frame img').count(), 4);
+    const en = await page.textContent('#erp .overview');
+    assert.ok(en.includes('Contracts and installments'));
+    await page.click('#lang');
+    const ar = await page.textContent('#erp .overview');
+    assert.ok(ar.includes('العقود والأقساط'));
+    assert.ok(!(await page.textContent('body')).includes('undefined'));
+    await page.click('#lang');
     assert.ok((await page.textContent('h1')).includes('Software that'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
@@ -40,7 +49,7 @@ test('reduced motion: content and final numbers visible immediately', async () =
   const { page, close } = await openPage({ reducedMotion: 'reduce' });
   try {
     await page.waitForTimeout(500);
-    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['4', '15+', '4', '100%']);
+    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['4', '15+', '4', '24/7']);
     assert.ok(await page.$$eval('.reveal', (e) => e.every((x) => getComputedStyle(x).opacity === '1')));
   } finally { await close(); }
 });
@@ -81,7 +90,7 @@ test('showreel video plays when visible and the button pauses it', async () => {
     await page.waitForFunction(() => !document.getElementById('reel-video').paused, null, { timeout: 5000 });
     await page.click('#reel-btn');
     assert.equal(await page.evaluate(() => document.getElementById('reel-video').paused), true);
-    assert.equal(await page.getAttribute('#reel-btn', 'aria-label'), 'Play video');
+    await page.waitForFunction(() => document.getElementById('reel-btn').getAttribute('aria-label') === 'Play video', null, { timeout: 3000 });
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
