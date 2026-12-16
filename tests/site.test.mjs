@@ -103,3 +103,35 @@ test('reduced motion: showreel does not autoplay', async () => {
     assert.equal(await page.evaluate(() => document.getElementById('reel-video').paused), true);
   } finally { await close(); }
 });
+
+for (const [slug, id, name, item, itemAr] of [
+  ['hospital', 'hospital', 'Trova Hospital', 'Blood bank', 'بنك الدم'],
+  ['training', 'nabd', 'Trova Training Center', 'Search by ID', 'بحث بالرقم القومي'],
+  ['erp', 'erp', 'Trova ERP', 'Contracts and installments', 'العقود والأقساط'],
+  ['iptv', 'iptv', 'Trova IPTV', 'M3U playlists', 'قوائم M3U'],
+]) {
+  test(`product page /${slug}: full modules in both languages, form preselects the product`, async () => {
+    const { page, errors, close } = await openPage({ path: slug });
+    try {
+      assert.equal(await page.getAttribute('body', 'data-product'), id);
+      assert.ok((await page.textContent('h1')).includes(name));
+      assert.ok((await page.textContent('#modules')).includes(item));
+      assert.equal(await page.inputValue('#f-product'), id);
+      assert.equal(await page.locator('.cards.three .product-card').count(), 3);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+      await page.click('#lang');
+      assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
+      assert.ok((await page.textContent('#modules')).includes(itemAr));
+      assert.ok(!(await page.textContent('body')).includes('undefined'));
+      assert.deepEqual(errors, []);
+    } finally { await close(); }
+  });
+}
+
+test('home page links every product to its own page', async () => {
+  const { page, close } = await openPage();
+  try {
+    const hrefs = await page.$$eval('#cards a', (as) => as.map((a) => a.getAttribute('href')));
+    assert.deepEqual(hrefs, ['hospital', 'training', 'erp', 'iptv']);
+  } finally { await close(); }
+});

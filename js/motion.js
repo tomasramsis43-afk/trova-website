@@ -85,7 +85,7 @@ export function initMotion(doc, win, { reduced }) {
   });
 
   // parallax خفيف لنص الهيرو
-  gsap.to('.hero-in', { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (doc.querySelector('#hero .hero-in')) gsap.to('.hero-in', { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // كروت مائلة 3D
   if (win.matchMedia('(pointer:fine)').matches) {

@@ -25,7 +25,7 @@ export const UI = {
     rights: 'All rights reserved', note: 'Screens shown are illustrations. Photos: Pexels.',
     waHello: 'Hello, I would like to know more about', waIam: 'Hello, my name is', waInterest: 'Interested in:', waPhone: 'My number:',
     shotPrefix: 'Illustrative screen: ',
-    ovKicker: 'Full overview', ovModules: 'modules inside', ovRuns: 'Runs on',
+    ovKicker: 'Full overview', fullPage: 'Full product page', home: 'Home', products: 'Products', modulesH: 'Everything inside', highlightsH: 'Highlights', otherH: 'More from Trova org', pageCta: 'Want to see it running on your own data?', overviewNav: 'Overview', statGroups: 'Areas covered', statPlatforms: 'Platforms', modulesNav: 'Modules', ovModules: 'modules inside', ovRuns: 'Runs on',
   },
   ar: {
     title: 'Trova org — برمجيات تشغّل مؤسستك',
@@ -48,13 +48,13 @@ export const UI = {
     rights: 'كل الحقوق محفوظة', note: 'الشاشات المعروضة رسومات توضيحية. الصور: Pexels.',
     waHello: 'مرحباً، عاوز أعرف أكتر عن', waIam: 'مرحباً، أنا', waInterest: 'مهتم بـ:', waPhone: 'رقمي:',
     shotPrefix: 'شاشة توضيحية: ',
-    ovKicker: 'شرح كامل', ovModules: 'وحدة جوّه النظام', ovRuns: 'بيشتغل على',
+    ovKicker: 'شرح كامل', fullPage: 'صفحة المنتج كاملة', home: 'الرئيسية', products: 'المنتجات', modulesH: 'كل اللي جوّه النظام', highlightsH: 'أهم المميزات', otherH: 'منتجات تانية من Trova org', pageCta: 'عايز تشوفه شغال على بياناتك؟', overviewNav: 'نظرة عامة', statGroups: 'مجالات بيغطيها', statPlatforms: 'منصات', modulesNav: 'الوحدات', ovModules: 'وحدة جوّه النظام', ovRuns: 'بيشتغل على',
   },
 };
 
 export const PRODUCTS = [
   {
-    id: 'hospital', stage: 'assets/stage/hospital.webp', photo: 'assets/video/hospital.webp', video: 'assets/video/hospital.mp4', alt: { en: 'A doctor reviewing patient records on a tablet', ar: 'طبيب بيراجع ملف مريض على التابلت' }, device: 'laptop',
+    id: 'hospital', slug: 'hospital', stage: 'assets/stage/hospital.webp', photo: 'assets/video/hospital.webp', video: 'assets/video/hospital.mp4', alt: { en: 'A doctor reviewing patient records on a tablet', ar: 'طبيب بيراجع ملف مريض على التابلت' }, device: 'laptop',
     color: { primary: '#8DB9F0', secondary: '#E9E8F8', ink: '#2F6DB5' },
     en: {
       live: 'Live · every department in sync',
@@ -74,7 +74,7 @@ export const PRODUCTS = [
     },
   },
   {
-    id: 'nabd', stage: 'assets/stage/training.webp', photo: 'assets/video/training.webp', video: 'assets/video/training.mp4', alt: { en: 'A trainer presenting to a class', ar: 'مدرب بيشرح لمجموعة متدربين' }, device: 'laptop',
+    id: 'nabd', slug: 'training', stage: 'assets/stage/training.webp', photo: 'assets/video/training.webp', video: 'assets/video/training.mp4', alt: { en: 'A trainer presenting to a class', ar: 'مدرب بيشرح لمجموعة متدربين' }, device: 'laptop',
     color: { primary: '#F5B69E', secondary: '#8DB9F0', ink: '#B4583A' },
     en: {
       live: "Live · today's sessions and attendance",
@@ -94,7 +94,7 @@ export const PRODUCTS = [
     },
   },
   {
-    id: 'erp', stage: 'assets/stage/erp.webp', photo: 'assets/people/erp.webp', alt: { en: 'A team reviewing numbers together on laptops', ar: 'فريق بيراجع الأرقام سوا على اللابتوب' }, device: 'phone',
+    id: 'erp', slug: 'erp', stage: 'assets/stage/erp.webp', photo: 'assets/people/erp.webp', alt: { en: 'A team reviewing numbers together on laptops', ar: 'فريق بيراجع الأرقام سوا على اللابتوب' }, device: 'phone',
     color: { primary: '#7F8CE8', secondary: '#F5B69E', ink: '#3B3A98' },
     en: {
       live: 'Live · stock across every branch',
@@ -114,7 +114,7 @@ export const PRODUCTS = [
     },
   },
   {
-    id: 'iptv', stage: 'assets/stage/iptv.webp', photo: 'assets/people/iptv.webp', alt: { en: 'A family relaxing together on the sofa', ar: 'عائلة قاعدة سوا على الكنبة' }, device: 'tv',
+    id: 'iptv', slug: 'iptv', stage: 'assets/stage/iptv.webp', photo: 'assets/people/iptv.webp', alt: { en: 'A family relaxing together on the sofa', ar: 'عائلة قاعدة سوا على الكنبة' }, device: 'tv',
     color: { primary: '#B7A6EE', secondary: '#F5B69E', ink: '#6B47B0' },
     en: {
       live: 'Live · on every screen at home',
