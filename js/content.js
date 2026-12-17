@@ -134,7 +134,7 @@ export const PRODUCTS = [
     },
   },
   {
-    id: 'iptv', slug: 'iptv', download: 'https://github.com/tomasramsis43-afk/trova-iptv/releases/latest/download/jolo-release.apk', stage: 'assets/stage/iptv.webp', photo: 'assets/people/iptv.webp', alt: { en: 'A family relaxing together on the sofa', ar: 'عائلة قاعدة سوا على الكنبة' }, device: 'tv',
+    id: 'iptv', slug: 'iptv', download: 'https://github.com/tomasramsis43-afk/trova-iptv/releases/latest/download/Trova-IPTV.apk', stage: 'assets/stage/iptv.webp', photo: 'assets/people/iptv.webp', alt: { en: 'A family relaxing together on the sofa', ar: 'عائلة قاعدة سوا على الكنبة' }, device: 'tv',
     color: { primary: '#B7A6EE', secondary: '#F5B69E', ink: '#6B47B0' },
     en: {
       live: 'Live · on every screen at home',
