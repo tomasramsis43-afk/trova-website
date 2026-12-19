@@ -214,3 +214,20 @@ export const MANIFESTO = {
   en: 'We build the software that runs real organizations: clinics, schools, shops and utilities. Every screen answers the question someone asked this morning.',
   ar: 'نبني البرامج اللي بتشغّل مؤسسات حقيقية: عيادات ومدارس ومحلات ومرافق. كل شاشة بتجاوب على سؤال حد سأله الصبح.',
 };
+
+// Home-page light journey: the opening line, the finale and the short names on the chapter rail.
+// A word between *stars* is set in the italic serif.
+export const JOURNEY = {
+  en: {
+    h: 'Software you can *see* working.', hint: 'Scroll to enter',
+    fin: 'Five worlds. *One* team.', finLead: 'Every product runs on its own, and they all speak the same language.',
+    again: 'Watch again', start: 'Start', end: 'Together', chapters: 'Chapters',
+    short: { hospital: 'Hospital', nabd: 'Training', erp: 'ERP', water: 'Water', iptv: 'IPTV' },
+  },
+  ar: {
+    h: 'برمجيات *تشوفها* وهي شغالة.', hint: 'انزل وادخل',
+    fin: 'خمس عوالم. فريق *واحد*.', finLead: 'كل منتج بيشتغل لوحده، وكلهم بيتكلموا نفس اللغة.',
+    again: 'شوفها تاني', start: 'البداية', end: 'مع بعض', chapters: 'الفصول',
+    short: { hospital: 'المستشفى', nabd: 'التدريب', erp: 'ERP', water: 'المياه', iptv: 'IPTV' },
+  },
+};
