@@ -5,6 +5,7 @@ import { initContact, updateContactLinks } from './contact.js';
 import { initMotion } from './motion.js';
 import { initCinema } from './cinema.js';
 import { initJourney } from './journey.js';
+import { initBackdrop } from './backdrop.js';
 import { initFlow } from './flow.js';
 import { initScenes } from './scenes.js';
 
@@ -27,6 +28,7 @@ const setLang = (l) => {
 
 renderStructure(doc);
 
+initBackdrop(doc, win, { reduced });
 const journey = initJourney(doc, win, { reduced });
 const cinema = initCinema(doc, win, { reduced });
 const flow = initFlow(doc, win, { reduced });
