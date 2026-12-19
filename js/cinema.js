@@ -1,4 +1,4 @@
-// Cinematic home page, after the light journey (js/journey.js): a pinned horizontal rail of product cards, a
+// Cinematic home page, after the light journey (js/journey.js): a
 // word-by-word manifesto, and a custom cursor on fine pointers. Everything here is progressive: without GSAP or with
 // reduced motion the page is still complete and readable.
 import { MANIFESTO } from './content.js';
@@ -13,7 +13,6 @@ export function initCinema(doc, win, { reduced }) {
   };
 
   // ---- product rail ------------------------------------------------------------------------------------------
-  const cards = doc.getElementById('cards');
 
   function setLang(l) {
     lang = l;
@@ -31,24 +30,8 @@ export function initCinema(doc, win, { reduced }) {
   gsap.registerPlugin(ST);
 
 
-  // pinned horizontal rail (desktop only; mobile keeps the vertical grid)
-  const mm = gsap.matchMedia ? gsap.matchMedia() : null;
-  const railOn = () => {
-    cards.classList.add('rail-on');
-    const sec = doc.getElementById('products');
-    gsap.to(cards, {
-      x: () => -(cards.scrollWidth - win.innerWidth + win.innerWidth * 0.08),
-      ease: 'none',
-      scrollTrigger: { trigger: sec, pin: true, start: 'top top', end: () => `+=${cards.scrollWidth - win.innerWidth + win.innerWidth * 0.08}`, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 },
-    });
-    return () => { cards.classList.remove('rail-on'); cards.style.transform = ''; };
-  };
-  if (mm) {
-    mm.add('(min-width: 821px) and (pointer: fine)', () => railOn());
-  } else if (win.innerWidth > 820) railOn();
-
   // manifesto words light up as the visitor scrolls
-  gsap.to('#manifesto-text span', { color: '#F4F3FF', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 60%', end: 'bottom 70%', scrub: true } });
+  gsap.to('#manifesto-text span', { color: '#F4F3FF', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 75%', end: 'center 45%', scrub: true } });
 
   // custom cursor
   if (win.matchMedia('(pointer: fine)').matches) {

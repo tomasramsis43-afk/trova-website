@@ -26,7 +26,7 @@ test('light journey: an opening, one chapter per product and a finale, in both l
     assert.equal(await page.locator('#j-h1 em').textContent(), 'see');
     assert.deepEqual(await page.$$eval('#j-chapters section h2', (h) => h.map((x) => x.textContent.trim())), ['Trova Hospital', 'Trova Training Center', 'Trova ERP', 'Trova Water', 'Trova IPTV']);
     await page.click('#lang');
-    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'برمجيات تشوفها وهي شغالة.');
+    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'برمجيات تشوفها بعينك وهي شغالة.');
     assert.ok((await page.textContent('#j-rail')).includes('المستشفى'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
@@ -60,7 +60,7 @@ test('language switch turns the page Arabic and RTL', async () => {
   try {
     await page.click('#lang');
     assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
-    assert.equal(await page.textContent('#products-h'), 'اختار العالم اللي يناسبك');
+    assert.equal(await page.textContent('#products-h'), 'اختار عالمك، والباقي علينا');
     assert.equal(await page.textContent('#lang'), 'EN');
     assert.deepEqual(errors, []);
   } finally { await close(); }

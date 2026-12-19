@@ -103,14 +103,6 @@ h1{font-size:clamp(44px,6.4vw,90px);margin:.35em 0 .35em;max-width:13ch;color:va
 [dir=rtl] h1{max-width:11ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 
-/* marquee */
-.marquee{overflow:hidden;background:var(--indigo);color:#fff;padding:18px 0;display:flex}
-.marquee .track{display:flex;flex:none;animation:marq 40s linear infinite}
-[dir=rtl] .marquee .track{animation-direction:reverse}
-.marquee .row{display:flex;flex:none}
-.marquee span{flex:none;padding-inline:26px;font:700 17px var(--head);white-space:nowrap;display:flex;align-items:center;gap:26px}
-.marquee span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--peach)}
-@keyframes marq{to{transform:translateX(-50%)}}
 
 /* product cards */
 section{position:relative}
@@ -305,8 +297,7 @@ section{position:relative}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1}
-  .logo,.whatsapp-fab,.scroll-hint span,.marquee .track,.live i{animation:none}
-  .marquee{overflow-x:auto}
+  .logo,.whatsapp-fab,.scroll-hint span,.live i{animation:none}
   .product-card{transition:none}
   .panel,.panel img{transition:none}
 }
@@ -457,17 +448,14 @@ body.cin .arr{background:rgba(255,255,255,.1);color:var(--ink)}
 body.cin .arr:hover{background:rgba(255,255,255,.2)}
 body.cin .scroll-hint{display:none}
 
-/* marquee as outline type */
-body.cin .marquee{background:transparent;color:transparent;border-block:1px solid rgba(255,255,255,.1);padding:34px 0}
-body.cin .marquee span{font:800 clamp(56px,8vw,120px)/1 var(--head);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(244,243,255,.5);padding-inline:34px;gap:34px}
-body.cin .marquee span::after{background:var(--peach);width:14px;height:14px;-webkit-text-stroke:0}
 
-/* product rail */
+/* product cards: all five in view, three then two centred */
 body.cin #products{padding:110px 0 60px;overflow:hidden;background:transparent}
 body.cin #products h2{font-size:clamp(44px,6.4vw,104px);letter-spacing:-.05em}
-body.cin .cards{gap:18px}
-body.cin .cards.rail-on{display:flex;flex-wrap:nowrap;width:max-content;padding-inline-start:max(18px,calc((100vw - 1240px)/2 + 40px));gap:3vw;margin-top:44px}
-body.cin .cards.rail-on .product-card{flex:none;width:min(42vw,440px)}
+body.cin #cards{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:44px}
+body.cin #cards .product-card{flex:0 1 calc((100% - 40px)/3);min-width:0}
+@media(max-width:1000px){body.cin #cards .product-card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:560px){body.cin #cards .product-card{flex-basis:100%}}
 body.cin .product-card a{background:linear-gradient(165deg,color-mix(in srgb,var(--p) 38%,#12122E),#12122E 62%);border:1px solid rgba(255,255,255,.09);box-shadow:0 40px 90px -40px rgba(0,0,0,.7);min-height:400px}
 body.cin .product-card .shine{background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 60%)}
 body.cin .product-card h3{color:var(--ink)}
@@ -479,10 +467,10 @@ body.cin .product-card .go{color:var(--peach)}
 body.cin .product-card .pc-obj{background:color-mix(in srgb,var(--c1) 70%,#07071A)}
 
 /* manifesto */
-body.cin .manifesto{padding:22vh 0 18vh}
-body.cin .manifesto-text{font:800 clamp(40px,6.4vw,112px)/1.02 var(--head);letter-spacing:-.045em;max-width:17ch;margin:0}
-body.cin .manifesto-text span{color:#2A2A52;transition:color .2s}
-[dir=rtl] body.cin .manifesto-text{letter-spacing:0;line-height:1.3}
+body.cin .manifesto{padding:16vh 0 14vh}
+body.cin .manifesto-text{font:800 clamp(30px,3.8vw,60px)/1.12 var(--head);letter-spacing:-.035em;max-width:22ch;margin:0}
+body.cin .manifesto-text span{color:rgba(244,243,255,.42);transition:color .2s}
+[dir=rtl] body.cin .manifesto-text{letter-spacing:0;line-height:1.5}
 
 /* dark surfaces for the rest of the home page */
 body.cin .product{background:
@@ -525,8 +513,6 @@ body.cin-cursor,body.cin-cursor a,body.cin-cursor button,body.cin-cursor .produc
   body.cin #hero::before{background:linear-gradient(0deg,var(--bg) 35%,rgba(7,7,26,.5) 70%,rgba(7,7,26,.3))}
   body.cin .hero-h{font-size:clamp(46px,13vw,80px)}
   body.cin .hero-sub{display:block}
-  body.cin .marquee span{font-size:48px}
-  body.cin .cards.rail-on{display:grid}
   .cur-dot,.cur-ring{display:none}
 }
 @media(prefers-reduced-motion:reduce){
