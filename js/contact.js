@@ -44,6 +44,12 @@ export function initContact(doc, win, CONFIG, getLang) {
       doc.getElementById('f-name').focus();
       return;
     }
+    if (!doc.getElementById('f-consent').checked) {
+      err.textContent = UI[lang].consentErr;
+      err.hidden = false;
+      doc.getElementById('f-consent').focus();
+      return;
+    }
     err.hidden = true;
     const url = buildWhatsAppUrl(CONFIG.whatsapp, f, lang);
     ready.href = url;

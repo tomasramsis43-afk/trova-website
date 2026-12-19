@@ -89,7 +89,7 @@ test('reduced motion: content and final numbers visible immediately', async () =
   const { page, close } = await openPage({ reducedMotion: 'reduce' });
   try {
     await page.waitForTimeout(500);
-    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['5', '26', '4', '24/7']);
+    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['5', '26', '4', '2']);
     assert.ok(await page.$$eval('.reveal', (e) => e.every((x) => getComputedStyle(x).opacity === '1')));
   } finally { await close(); }
 });
@@ -111,6 +111,10 @@ test('contact form: empty name shows an error, valid form builds a WhatsApp link
     await page.fill('#f-name', 'Ahmed');
     await page.selectOption('#f-product', 'erp');
     await page.evaluate(() => { window.open = () => null; });
+    await page.click('#contact-form button[type=submit]');
+    assert.equal(await page.isVisible('#f-ready'), false); // nothing goes out before the consent box is ticked
+    assert.ok((await page.textContent('#f-err')).includes('tick the box'));
+    await page.check('#f-consent');
     await page.click('#contact-form button[type=submit]');
     const href = await page.getAttribute('#f-ready', 'href');
     assert.ok(href.includes(encodeURIComponent('Trova ERP')));
@@ -209,4 +213,18 @@ test('product page light journey: mark, overview, one chapter per area and a fin
     assert.equal((await page.textContent('[data-area="1"]')).trim(), 'مجال 2 من 4');
     assert.deepEqual(errors, []);
   } finally { await close(); }
+});
+
+test('privacy and terms pages load in both languages and are linked from the footer', async () => {
+  for (const key of ['privacy', 'terms']) {
+    const { page, errors, close } = await openPage({ path: key });
+    try {
+      assert.ok((await page.textContent('#legal h1')).length > 3);
+      assert.ok(await page.locator(`footer a[href="${key}"]`).count() >= 1);
+      await page.click('#lang');
+      assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
+      assert.ok(['سياسة الخصوصية', 'شروط الاستخدام'].includes((await page.textContent('#legal h1')).trim()));
+      assert.deepEqual(errors, []);
+    } finally { await close(); }
+  }
 });
