@@ -208,3 +208,9 @@ export const FAQ = [
   { en: ['Is my data secure?', 'Sensitive data is encrypted, logins support two-factor authentication, and every action is tied to a user and a role.'], ar: ['بياناتي في أمان؟', 'البيانات الحساسة مشفّرة، والدخول بتحقق ثنائي، وكل عملية مربوطة بمستخدم ودور.'] },
   { en: ['How do I get a demo?', 'Send us a message on WhatsApp or use the form below, and we will book a live demo at a time that suits you.'], ar: ['إزاي آخد عرض تجريبي؟', 'ابعتلنا على واتساب أو استخدم النموذج تحت، ونحجز معاك عرض حي في الوقت اللي يناسبك.'] },
 ];
+
+// Home-page manifesto: the words light up one by one as the visitor scrolls.
+export const MANIFESTO = {
+  en: 'We build the software that runs real organizations: clinics, schools, shops and utilities. Every screen answers the question someone asked this morning.',
+  ar: 'نبني البرامج اللي بتشغّل مؤسسات حقيقية: عيادات ومدارس ومحلات ومرافق. كل شاشة بتجاوب على سؤال حد سأله الصبح.',
+};

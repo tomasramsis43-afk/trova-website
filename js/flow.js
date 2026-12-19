@@ -29,7 +29,7 @@ export function initFlow(doc, win, { reduced }) {
     const t = b[0] === a[0] ? 0 : Math.min(1, Math.max(0, (mid - a[0]) / (b[0] - a[0])));
     const e = t * t * (3 - 2 * t);
     const c = a[1].map((v, i) => Math.round(v + (b[1][i] - v) * e));
-    root.style.setProperty('--flow', `rgb(${c})`);
+    if (!doc.body.classList.contains('cin')) root.style.setProperty('--flow', `rgb(${c})`); // the cinematic home stays dark
     if (reduced) return;
     objs.forEach((o) => {
       const r = o.parentElement.getBoundingClientRect();

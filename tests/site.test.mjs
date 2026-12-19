@@ -19,26 +19,26 @@ test('English is the default, LTR, with the five Trova products', async () => {
 test('hero: five product slides, in both languages', async () => {
   const { page, errors, close } = await openPage();
   try {
-    assert.equal(await page.locator('#hero-slides .hs').count(), 5);
-    assert.equal((await page.locator('#hero-slides .hs-h').first().textContent()).replace(/\s+/g, ' ').trim(), 'Run the whole company');
+    assert.equal(await page.locator('#hero-bg img').count(), 5);
+    assert.equal((await page.locator('#hero-h').textContent()).replace(/\s+/g, ' ').trim(), 'Run the whole company');
     assert.equal(await page.$eval('#hero', (e) => e.offsetHeight <= innerHeight + 2), true, 'the hero is one screen tall, not a scroll scene');
+    await page.click('#hero-segs .seg:nth-child(2)');
     await page.click('#lang');
-    assert.ok((await page.textContent('.hs[data-i="1"] .hs-sub')).includes('الأقساط'));
+    assert.ok((await page.textContent('#hero-sub')).includes('الأقساط'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
 
-test('hero: slides change by themselves and the colour blends', async () => {
+test('hero: slides change by themselves and the accent colour changes', async () => {
   const { page, errors, close } = await openPage();
   try {
-    const colour = () => page.$eval('.hero-pin', (e) => e.style.getPropertyValue('--c1'));
+    const colour = () => page.$eval('#hero', (e) => e.style.getPropertyValue('--c1'));
     const first = await colour();
-    await page.waitForTimeout(7600);                                  // the timer fires at 6.5s, the blend settles after
+    await page.waitForTimeout(7000);                                  // the timer fires at 6.5s
     assert.notEqual(await colour(), first);
-    assert.equal(await page.$eval('.hs[data-i="1"]', (e) => getComputedStyle(e).visibility), 'visible');
-    assert.equal(await page.$eval('.hs[data-i="0"]', (e) => getComputedStyle(e).visibility), 'hidden');
-    assert.equal(await page.getAttribute('.seg:nth-child(2)', 'aria-current'), '');
-    assert.equal(await page.$eval('.hs-obj', (e) => getComputedStyle(e).animationName), 'hsfloat', 'the object floats with a CSS animation');
+    assert.equal(await page.$eval('#hero-bg img:nth-child(2)', (e) => e.classList.contains('on')), true);
+    assert.equal(await page.$eval('#hero-bg img:nth-child(1)', (e) => e.classList.contains('on')), false);
+    assert.equal(await page.getAttribute('#hero-segs .seg:nth-child(2)', 'aria-current'), '');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
@@ -47,13 +47,11 @@ test('hero: the arrows move between products and wrap around', async () => {
   const { page, close } = await openPage();
   try {
     await page.click('.hs-next');
-    await page.waitForTimeout(2200);
-    assert.equal(await page.$eval('.hs[data-i="1"]', (e) => getComputedStyle(e).visibility), 'visible');
+    assert.equal(await page.$eval('#hero-bg img:nth-child(2)', (e) => e.classList.contains('on')), true);
     await page.click('.hs-prev');
     await page.click('.hs-prev');
-    await page.waitForTimeout(2200);
-    assert.equal(await page.$eval('.hs[data-i="4"]', (e) => getComputedStyle(e).visibility), 'visible');
-    assert.equal(await page.getAttribute('.seg:nth-child(5)', 'aria-current'), '');
+    assert.equal(await page.$eval('#hero-bg img:nth-child(5)', (e) => e.classList.contains('on')), true);
+    assert.equal(await page.getAttribute('#hero-segs .seg:nth-child(5)', 'aria-current'), '');
   } finally { await close(); }
 });
 
@@ -82,7 +80,7 @@ test('every product has a full overview in both languages, and photos instead of
     assert.ok(ar.includes('العقود والأقساط'));
     assert.ok(!(await page.textContent('body')).includes('undefined'));
     await page.click('#lang');
-    assert.ok((await page.textContent('h1')).includes('Software that'));
+    assert.ok((await page.textContent('#hero-h')).includes('Run the whole company'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });

@@ -3,7 +3,7 @@ import { DEFAULT_LANG, LANGS } from './content.js';
 import { renderStructure, applyLang } from './render.js';
 import { initContact, updateContactLinks } from './contact.js';
 import { initMotion } from './motion.js';
-import { initHero } from './hero.js';
+import { initCinema } from './cinema.js';
 import { initFlow } from './flow.js';
 import { initScenes } from './scenes.js';
 
@@ -25,7 +25,7 @@ const setLang = (l) => {
 
 renderStructure(doc);
 
-const hero = initHero(doc, win, { reduced });
+const hero = initCinema(doc, win, { reduced });
 const flow = initFlow(doc, win, { reduced });
 initScenes(doc, win, { reduced });
 setLang(lang);
