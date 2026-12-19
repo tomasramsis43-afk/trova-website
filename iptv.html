@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/products.css">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/journey.css">
 <link rel="canonical" href="https://trova-website-taupe.vercel.app/iptv">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
@@ -27,60 +28,80 @@
   <a class="brand" href="./"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
     <a href="./#products" data-i18n="navProducts">Products</a>
-    <a href="#overview" data-i18n="overviewNav">Overview</a>
-    <a href="#modules" data-i18n="modulesNav">Modules</a>
+    <a href="#overview" data-go="1" data-i18n="overviewNav">Overview</a>
+    <a href="#modules" data-go="2" data-i18n="modulesNav">Modules</a>
   </nav>
   <button class="lang" id="lang" type="button" lang="ar" aria-label="Switch to Arabic">عربي</button>
   <a class="btn btn-sm" href="#contact" data-i18n="navCta">Book a demo</a>
 </header>
 
 <main>
-  <section class="p-hero" id="top">
-    <div class="wrap p-hero-in">
-      <div class="txt">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="./" data-i18n="home">Home</a><span aria-hidden="true">/</span><a href="./#products" data-i18n="products">Products</a><span aria-hidden="true">/</span><bdi data-t="p.iptv.name">Trova IPTV</bdi></nav>
-        <span class="tag reveal" data-t="p.iptv.kicker">For watching &amp; entertainment</span>
-        <h1 class="reveal"><bdi data-t="p.iptv.name">Trova IPTV</bdi><span class="tl" data-t="p.iptv.tagline">Your channels, movies and series on every screen</span></h1>
-        <p class="lead reveal" data-t="p.iptv.desc">A fast streaming app for mobile and Android TV: live TV, program guide, recordings and multi-view.</p>
-        <div class="chips reveal"><span><bdi data-t="p.iptv.platforms.0">Android</bdi></span><span><bdi data-t="p.iptv.platforms.1">Android TV</bdi></span></div>
-        <div class="ctas reveal"><a class="btn dl" href="https://github.com/tomasramsis43-afk/trova-iptv/releases/latest/download/Trova-IPTV.apk" rel="noopener" download><span data-i18n="dlFree">Free download (APK)</span></a><a class="btn ghost" href="#contact" data-i18n="demoFor">Request a demo</a><a class="btn ghost" href="#modules"><span data-i18n="modulesH">Everything inside</span></a></div>
+  <section class="journey pj" id="journey" aria-label="Trova IPTV">
+    <div class="j-stage" id="j-stage">
+      <canvas class="j-gl" id="j-gl" aria-hidden="true"></canvas>
+      <div class="j-vig" aria-hidden="true"></div>
+      <div id="j-chapters">
+        <div class="j-ch" data-k="0" id="top">
+          <div class="j-ghost" aria-hidden="true" data-short="iptv"></div>
+          <div class="j-in">
+            <nav class="pj-crumbs" aria-label="Breadcrumb"><a href="./" data-i18n="home">Home</a><span aria-hidden="true">/</span><a href="./#products" data-i18n="products">Products</a></nav>
+            <span class="j-kick" data-t="p.iptv.kicker">For watching &amp; entertainment</span>
+            <h1 class="pj-h1"><bdi data-t="p.iptv.name">Trova IPTV</bdi></h1>
+            <p class="j-tag" data-t="p.iptv.tagline">Your channels, movies and series on every screen</p>
+            <p class="pj-desc" data-t="p.iptv.desc">A fast streaming app for mobile and Android TV: live TV, program guide, recordings and multi-view.</p>
+            <div class="j-row"><span class="j-chip"><bdi data-t="p.iptv.platforms.0">Android</bdi></span><span class="j-chip"><bdi data-t="p.iptv.platforms.1">Android TV</bdi></span></div>
+            <div class="j-acts"><a class="j-btn dl" href="https://github.com/tomasramsis43-afk/trova-iptv/releases/latest/download/Trova-IPTV.apk" rel="noopener" download><span data-i18n="dlFree">Free download (APK)</span></a><a class="j-btn ghost" href="#contact" data-i18n="demoFor">Request a demo</a><a class="j-btn ghost" href="#modules" data-go="1"><span data-i18n="modulesH">Everything inside</span></a></div>
+          </div>
+          <div class="j-hint" aria-hidden="true"><span id="pj-hint"></span><i></i></div>
+        </div>
+        <div class="j-ch pj-ov" data-k="1" id="overview">
+          <div class="j-in">
+            <span class="j-kick" data-i18n="ovKicker">Full overview</span>
+            <p class="pj-intro" data-t="d.iptv.intro">Trova IPTV is a fast player for phones and Android TV. Add your own Xtream Codes or M3U playlist and get live channels with a full program guide, movies and series, recordings and multi-view — with a separate profile for everyone at home.</p>
+            <div class="pj-stats">
+              <div><b>19</b><span data-i18n="ovModules">modules inside</span></div>
+              <div><b>4</b><span data-i18n="statGroups">Areas covered</span></div>
+              <div><b>2</b><span data-i18n="statPlatforms">Platforms</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pj-areas" id="modules">
+          <section class="j-ch" data-k="2" aria-labelledby="pj-g0">
+            <div class="j-ghost" aria-hidden="true">6</div>
+            <div class="j-in"><span class="j-kick" data-area="0">Area 1 of 4</span>
+              <h2 id="pj-g0" data-t="d.iptv.groups.0.t">Watch</h2>
+              <ul><li data-t="d.iptv.groups.0.items.0">Live TV with a full program guide (EPG)</li><li data-t="d.iptv.groups.0.items.1">Movies and series</li><li data-t="d.iptv.groups.0.items.2">Catch-up TV</li><li data-t="d.iptv.groups.0.items.3">Continue watching</li><li data-t="d.iptv.groups.0.items.4">Multi-view: several channels at once</li><li data-t="d.iptv.groups.0.items.5">Recordings</li></ul></div>
+          </section>
+          <section class="j-ch" data-k="3" aria-labelledby="pj-g1">
+            <div class="j-ghost" aria-hidden="true">3</div>
+            <div class="j-in"><span class="j-kick" data-area="1">Area 2 of 4</span>
+              <h2 id="pj-g1" data-t="d.iptv.groups.1.t">Your playlists</h2>
+              <ul><li data-t="d.iptv.groups.1.items.0">Xtream Codes accounts</li><li data-t="d.iptv.groups.1.items.1">M3U playlists</li><li data-t="d.iptv.groups.1.items.2">Rich artwork and details for titles</li></ul></div>
+          </section>
+          <section class="j-ch" data-k="4" aria-labelledby="pj-g2">
+            <div class="j-ghost" aria-hidden="true">5</div>
+            <div class="j-in"><span class="j-kick" data-area="2">Area 3 of 4</span>
+              <h2 id="pj-g2" data-t="d.iptv.groups.2.t">For everyone at home</h2>
+              <ul><li data-t="d.iptv.groups.2.items.0">Profiles</li><li data-t="d.iptv.groups.2.items.1">Favorites and fast search</li><li data-t="d.iptv.groups.2.items.2">Subtitles</li><li data-t="d.iptv.groups.2.items.3">Parental PIN lock</li><li data-t="d.iptv.groups.2.items.4">Trakt sync</li></ul></div>
+          </section>
+          <section class="j-ch" data-k="5" aria-labelledby="pj-g3">
+            <div class="j-ghost" aria-hidden="true">5</div>
+            <div class="j-in"><span class="j-kick" data-area="3">Area 4 of 4</span>
+              <h2 id="pj-g3" data-t="d.iptv.groups.3.t">Devices &amp; safety</h2>
+              <ul><li data-t="d.iptv.groups.3.items.0">Android phones</li><li data-t="d.iptv.groups.3.items.1">Android TV with remote (D-pad) navigation</li><li data-t="d.iptv.groups.3.items.2">Pair the TV from your phone</li><li data-t="d.iptv.groups.3.items.3">Backup and restore settings</li><li data-t="d.iptv.groups.3.items.4">Encrypted login details and automatic updates</li></ul></div>
+          </section>
+        </div>
+        <div class="j-ch center j-fin" data-k="6">
+          <div class="j-in">
+            <h2 id="pj-fin"></h2>
+            <p class="j-lead" id="pj-fin-lead"></p>
+            <div class="j-row pj-runs"><span class="j-chip" data-t="d.iptv.runs.0">Android</span><span class="j-chip" data-t="d.iptv.runs.1">Android TV</span><span class="j-chip" data-t="d.iptv.runs.2">Works with the playlists you already have</span><span class="j-chip" data-t="d.iptv.runs.3">No content included: you bring your own subscription</span></div>
+            <div class="j-acts"><a class="j-btn" href="#contact"><span data-i18n="ctaTalk">Talk to us</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </div>
       </div>
-      <div class="stage reveal" data-device="tv">
-        <div class="frame"><img src="assets/stage/iptv.webp" alt="" decoding="async"></div>
-        <span class="live"><i aria-hidden="true"></i><span data-t="p.iptv.live">Live · on every screen at home</span></span>
-        <div class="shot" data-shot="iptv"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="p-overview" id="overview">
-    <div class="wrap p-ov">
-      <div>
-        <p class="eyebrow reveal" data-i18n="ovKicker">Full overview</p>
-        <p class="p-intro reveal" data-t="d.iptv.intro">Trova IPTV is a fast player for phones and Android TV. Add your own Xtream Codes or M3U playlist and get live channels with a full program guide, movies and series, recordings and multi-view — with a separate profile for everyone at home.</p>
-      </div>
-      <div class="p-media reveal"><img src="assets/people/iptv.webp" alt="" data-alt="iptv" loading="lazy" decoding="async"></div>
-      <div class="p-stats reveal">
-        <div><b>19</b><span data-i18n="ovModules">modules inside</span></div>
-        <div><b>4</b><span data-i18n="statGroups">Areas covered</span></div>
-        <div><b>2</b><span data-i18n="statPlatforms">Platforms</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="p-modules" id="modules" aria-labelledby="modules-h">
-    <div class="wrap">
-      <h2 id="modules-h" class="reveal" data-i18n="modulesH">Everything inside</h2>
-      <div class="p-groups">
-        <article class="p-group reveal"><span class="pn">01</span><h3 data-t="d.iptv.groups.0.t">Watch</h3>
-          <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.0">Live TV with a full program guide (EPG)</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.1">Movies and series</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.2">Catch-up TV</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.3">Continue watching</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.4">Multi-view: several channels at once</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.0.items.5">Recordings</span></li></ul></article>
-        <article class="p-group reveal"><span class="pn">02</span><h3 data-t="d.iptv.groups.1.t">Your playlists</h3>
-          <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.1.items.0">Xtream Codes accounts</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.1.items.1">M3U playlists</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.1.items.2">Rich artwork and details for titles</span></li></ul></article>
-        <article class="p-group reveal"><span class="pn">03</span><h3 data-t="d.iptv.groups.2.t">For everyone at home</h3>
-          <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.2.items.0">Profiles</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.2.items.1">Favorites and fast search</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.2.items.2">Subtitles</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.2.items.3">Parental PIN lock</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.2.items.4">Trakt sync</span></li></ul></article>
-        <article class="p-group reveal"><span class="pn">04</span><h3 data-t="d.iptv.groups.3.t">Devices &amp; safety</h3>
-          <ul><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.3.items.0">Android phones</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.3.items.1">Android TV with remote (D-pad) navigation</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.3.items.2">Pair the TV from your phone</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.3.items.3">Backup and restore settings</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.groups.3.items.4">Encrypted login details and automatic updates</span></li></ul></article>
-      </div>
+      <ul class="j-rail" id="j-rail"></ul>
+      <div class="j-grain" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -88,7 +109,6 @@
     <div class="wrap">
       <h2 id="high-h" class="reveal" data-i18n="highlightsH">Highlights</h2>
       <ul class="bento"><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.iptv.features.0">Live TV, movies and series in a clean, simple interface</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.iptv.features.1">Program guide, recordings and resume where you left off</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.iptv.features.2">Multi-view: watch several channels at once</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.iptv.features.3">Favorites, quick search and PIN parental lock</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.iptv.features.4">Automatic updates and encrypted login data</span></li></ul>
-      <div class="ov-runs reveal"><span class="lbl" data-i18n="ovRuns">Runs on</span><span class="run"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.runs.0">Android</span></span><span class="run"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.runs.1">Android TV</span></span><span class="run"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.runs.2">Works with the playlists you already have</span></span><span class="run"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="d.iptv.runs.3">No content included: you bring your own subscription</span></span></div>
     </div>
   </section>
 

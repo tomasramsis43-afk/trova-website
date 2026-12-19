@@ -227,3 +227,24 @@ export const JOURNEY = {
     short: { hospital: 'المستشفى', nabd: 'التدريب', erp: 'ERP', water: 'المياه', iptv: 'IPTV' },
   },
 };
+
+// Product pages: the light journey through one product. fin/finLead close each page; a word between *stars*
+// is set in the italic serif.
+export const PJOURNEY = {
+  en: {
+    hint: 'Scroll to look inside', start: 'Start', overview: 'Overview', end: 'Together', area: 'Area', of: 'of', chapters: 'Chapters',
+    hospital: { fin: 'One hospital. *One* screen.', finLead: 'Every department sees the same patient, the same stock and the same money, the moment it changes.' },
+    nabd: { fin: 'Every course. *One* dashboard.', finLead: 'Trainees, courses, money and reports in one place, always up to date.' },
+    erp: { fin: 'Every branch. *One* system.', finLead: 'Sales, stock, delivery, money and people, with every branch in sync.' },
+    water: { fin: 'Every filter. Every *installment*.', finLead: 'From signing the contract to the last cartridge change, nothing slips through.' },
+    iptv: { fin: 'Every channel. Every *screen*.', finLead: 'Live TV, films and series for the whole family, on the phone and on the TV.' },
+  },
+  ar: {
+    hint: 'انزل وشوف جوّه', start: 'البداية', overview: 'نظرة عامة', end: 'مع بعض', area: 'مجال', of: 'من', chapters: 'الفصول',
+    hospital: { fin: 'مستشفى واحد. شاشة *واحدة*.', finLead: 'كل قسم شايف نفس المريض ونفس المخزون ونفس الفلوس، في نفس اللحظة اللي بتتغير فيها.' },
+    nabd: { fin: 'كل الدورات. لوحة *واحدة*.', finLead: 'المتدربين والدورات والفلوس والتقارير في مكان واحد، ومحدّثة على طول.' },
+    erp: { fin: 'كل الفروع. نظام *واحد*.', finLead: 'المبيعات والمخزون والتوزيع والفلوس والموظفين، وكل الفروع متزامنة.' },
+    water: { fin: 'كل فلتر. وكل *قسط*.', finLead: 'من توقيع العقد لحد آخر تغيير شمع، ولا حاجة بتفوت.' },
+    iptv: { fin: 'كل القنوات. على كل *شاشة*.', finLead: 'بث مباشر وأفلام ومسلسلات لكل العيلة، على الموبايل والتلفزيون.' },
+  },
+};
