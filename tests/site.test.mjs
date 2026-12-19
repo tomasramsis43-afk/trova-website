@@ -196,3 +196,17 @@ test('ERP offers a free-trial signup link on the home page and its own page', as
     } finally { await close(); }
   }
 });
+
+test('product page light journey: mark, overview, one chapter per area and a finale, in both languages', async () => {
+  const { page, errors, close } = await openPage({ path: 'hospital' });
+  try {
+    assert.equal(await page.locator('#journey .j-ch').count(), 7);
+    assert.equal(await page.locator('#j-rail button').count(), 7);
+    assert.equal(await page.getAttribute('#pj-fin', 'aria-label'), 'One hospital. One screen.');
+    assert.equal((await page.textContent('[data-area="1"]')).trim(), 'Area 2 of 4');
+    await page.click('#lang');
+    assert.equal(await page.getAttribute('#pj-fin', 'aria-label'), 'مستشفى واحد. شاشة واحدة.');
+    assert.equal((await page.textContent('[data-area="1"]')).trim(), 'مجال 2 من 4');
+    assert.deepEqual(errors, []);
+  } finally { await close(); }
+});

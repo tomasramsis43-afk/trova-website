@@ -25,9 +25,9 @@ const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 
 const nav = cut('<header class="nav">', '</header>')
   .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
   .replace('href="#products" data-i18n="navProducts"', 'href="./#products" data-i18n="navProducts"')
-  .replace('href="#why" data-i18n="navWhy"', 'href="#overview" data-i18n="overviewNav"')
+  .replace('href="#why" data-i18n="navWhy"', 'href="#overview" data-go="1" data-i18n="overviewNav"')
   .replace('>Why us</a>', '>Overview</a>')
-  .replace('href="#contact" data-i18n="navContact"', 'href="#modules" data-i18n="modulesNav"')
+  .replace('href="#contact" data-i18n="navContact"', 'href="#modules" data-go="2" data-i18n="modulesNav"')
   .replace('>Contact</a>', '>Modules</a>');
 const contact = cut('<section id="contact"', '</section>');
 const footer = cut('<footer class="foot">', '</footer>')
@@ -42,9 +42,6 @@ function page(p) {
   const d = DETAILS[p.id].en;
   const total = d.groups.reduce((n, g) => n + g.items.length, 0);
   const others = PRODUCTS.filter((x) => x.id !== p.id);
-  const media = p.video
-    ? `<video src="${p.video}" poster="${p.photo}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`
-    : `<img src="${p.photo}" alt="" data-alt="${p.id}" loading="lazy" decoding="async">`;
   const desc = `${p.en.name}: ${p.en.tagline}. ${p.en.desc}`;
 
   return `<!DOCTYPE html>
@@ -54,6 +51,7 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta name="claude:search" content="[^"]*">\n/, '')
     .replace('<meta name="theme-color" content="#8DB9F0">', `<meta name="theme-color" content="${p.color.primary}">`)}
+<link rel="stylesheet" href="css/journey.css">
 <link rel="canonical" href="${SITE}/${p.slug}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
@@ -69,46 +67,54 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
 ${nav}
 
 <main>
-  <section class="p-hero" id="top">
-    <div class="wrap p-hero-in">
-      <div class="txt">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="./" ${I('home')}</a><span aria-hidden="true">/</span><a href="./#products" ${I('products')}</a><span aria-hidden="true">/</span><bdi ${T(`p.${p.id}.name`)}</bdi></nav>
-        <span class="tag reveal" ${T(`p.${p.id}.kicker`)}</span>
-        <h1 class="reveal"><bdi ${T(`p.${p.id}.name`)}</bdi><span class="tl" ${T(`p.${p.id}.tagline`)}</span></h1>
-        <p class="lead reveal" ${T(`p.${p.id}.desc`)}</p>
-        <div class="chips reveal">${p.en.platforms.map((_, i) => `<span><bdi ${T(`p.${p.id}.platforms.${i}`)}</bdi></span>`).join('')}</div>
-        <div class="ctas reveal">${p.download ? `<a class="btn dl" href="${p.download}" rel="noopener" download><span ${I('dlFree')}</span></a>` : ''}${p.trial ? `<a class="btn dl" href="${p.trial}" rel="noopener"><span ${I('trialFree')}</span></a>` : ''}<a class="btn${p.download || p.trial ? ' ghost' : ''}" href="#contact" ${I('demoFor')}</a><a class="btn ghost" href="#modules"><span ${I('modulesH')}</span></a></div>
+  <section class="journey pj" id="journey" aria-label="${esc(p.en.name)}">
+    <div class="j-stage" id="j-stage">
+      <canvas class="j-gl" id="j-gl" aria-hidden="true"></canvas>
+      <div class="j-vig" aria-hidden="true"></div>
+      <div id="j-chapters">
+        <div class="j-ch" data-k="0" id="top">
+          <div class="j-ghost" aria-hidden="true" data-short="${p.id}"></div>
+          <div class="j-in">
+            <nav class="pj-crumbs" aria-label="Breadcrumb"><a href="./" ${I('home')}</a><span aria-hidden="true">/</span><a href="./#products" ${I('products')}</a></nav>
+            <span class="j-kick" ${T(`p.${p.id}.kicker`)}</span>
+            <h1 class="pj-h1"><bdi ${T(`p.${p.id}.name`)}</bdi></h1>
+            <p class="j-tag" ${T(`p.${p.id}.tagline`)}</p>
+            <p class="pj-desc" ${T(`p.${p.id}.desc`)}</p>
+            <div class="j-row">${p.en.platforms.map((_, i) => `<span class="j-chip"><bdi ${T(`p.${p.id}.platforms.${i}`)}</bdi></span>`).join('')}</div>
+            <div class="j-acts">${p.download ? `<a class="j-btn dl" href="${p.download}" rel="noopener" download><span ${I('dlFree')}</span></a>` : ''}${p.trial ? `<a class="j-btn dl" href="${p.trial}" rel="noopener"><span ${I('trialFree')}</span></a>` : ''}<a class="j-btn${p.download || p.trial ? ' ghost' : ''}" href="#contact" ${I('demoFor')}</a><a class="j-btn ghost" href="#modules" data-go="1"><span ${I('modulesH')}</span></a></div>
+          </div>
+          <div class="j-hint" aria-hidden="true"><span id="pj-hint"></span><i></i></div>
+        </div>
+        <div class="j-ch pj-ov" data-k="1" id="overview">
+          <div class="j-in">
+            <span class="j-kick" ${I('ovKicker')}</span>
+            <p class="pj-intro" ${T(`d.${p.id}.intro`)}</p>
+            <div class="pj-stats">
+              <div><b>${total}</b><span ${I('ovModules')}</span></div>
+              <div><b>${d.groups.length}</b><span ${I('statGroups')}</span></div>
+              <div><b>${p.en.platforms.length}</b><span ${I('statPlatforms')}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pj-areas" id="modules">${d.groups.map((g, i) => `
+          <section class="j-ch" data-k="${i + 2}" aria-labelledby="pj-g${i}">
+            <div class="j-ghost" aria-hidden="true">${g.items.length}</div>
+            <div class="j-in"><span class="j-kick" data-area="${i}">Area ${i + 1} of ${d.groups.length}</span>
+              <h2 id="pj-g${i}" ${T(`d.${p.id}.groups.${i}.t`)}</h2>
+              <ul>${g.items.map((_, j) => `<li ${T(`d.${p.id}.groups.${i}.items.${j}`)}</li>`).join('')}</ul></div>
+          </section>`).join('')}
+        </div>
+        <div class="j-ch center j-fin" data-k="${d.groups.length + 2}">
+          <div class="j-in">
+            <h2 id="pj-fin"></h2>
+            <p class="j-lead" id="pj-fin-lead"></p>
+            <div class="j-row pj-runs">${d.runs.map((_, i) => `<span class="j-chip" ${T(`d.${p.id}.runs.${i}`)}</span>`).join('')}</div>
+            <div class="j-acts"><a class="j-btn" href="#contact"><span ${I('ctaTalk')}</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </div>
       </div>
-      <div class="stage reveal" data-device="${p.device}">
-        <div class="frame"><img src="${p.stage}" alt="" decoding="async"></div>
-        <span class="live"><i aria-hidden="true"></i><span ${T(`p.${p.id}.live`)}</span></span>
-        <div class="shot" data-shot="${p.id}"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="p-overview" id="overview">
-    <div class="wrap p-ov">
-      <div>
-        <p class="eyebrow reveal" ${I('ovKicker')}</p>
-        <p class="p-intro reveal" ${T(`d.${p.id}.intro`)}</p>
-      </div>
-      <div class="p-media reveal">${media}</div>
-      <div class="p-stats reveal">
-        <div><b>${total}</b><span ${I('ovModules')}</span></div>
-        <div><b>${d.groups.length}</b><span ${I('statGroups')}</span></div>
-        <div><b>${p.en.platforms.length}</b><span ${I('statPlatforms')}</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="p-modules" id="modules" aria-labelledby="modules-h">
-    <div class="wrap">
-      <h2 id="modules-h" class="reveal" ${I('modulesH')}</h2>
-      <div class="p-groups">${d.groups.map((g, i) => `
-        <article class="p-group reveal"><span class="pn">0${i + 1}</span><h3 ${T(`d.${p.id}.groups.${i}.t`)}</h3>
-          <ul>${g.items.map((_, j) => `<li>${CHECK}<span ${T(`d.${p.id}.groups.${i}.items.${j}`)}</span></li>`).join('')}</ul></article>`).join('')}
-      </div>
+      <ul class="j-rail" id="j-rail"></ul>
+      <div class="j-grain" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -116,7 +122,6 @@ ${nav}
     <div class="wrap">
       <h2 id="high-h" class="reveal" ${I('highlightsH')}</h2>
       <ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span ${T(`p.${p.id}.features.${i}`)}</span></li>`).join('')}</ul>
-      <div class="ov-runs reveal"><span class="lbl" ${I('ovRuns')}</span>${d.runs.map((_, i) => `<span class="run">${CHECK}<span ${T(`d.${p.id}.runs.${i}`)}</span></span>`).join('')}</div>
     </div>
   </section>
 
