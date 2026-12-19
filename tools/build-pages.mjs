@@ -9,6 +9,7 @@ import { PRODUCTS, UI } from '../js/content.js';
 import { DETAILS } from '../js/details.js';
 import { lookup } from '../js/render.js';
 import { iconSVG } from '../js/mockups.js';
+import { LEGAL } from '../js/legal.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -158,6 +159,49 @@ ${fab}
 </body>
 </html>
 `;
+}
+
+// Legal pages (privacy.html, terms.html): the same nav, footer and backdrop, the text filled in English for
+// search engines and readers without JavaScript; js/legal-page.js switches the language.
+const navHome = cut('<header class="nav">', '</header>').replace('href="#journey"', 'href="./"').replace(/href="#(products|why|contact)"/g, 'href="./#$1"');
+function legalPage(key) {
+  const L = LEGAL[key].en;
+  const body = [`<h1>${esc(L.title)}</h1>`, `<p class="legal-date">${esc(L.updated)}</p>`, `<p class="legal-intro">${esc(L.intro)}</p>`,
+    ...L.sections.flatMap((x) => [`<h2>${esc(x.h)}</h2>`, ...x.p.map((t) => `<p>${esc(t)}</p>`)])].join('\n      ');
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+${head.replace(/<title>.*<\/title>/, `<title>${esc(L.title)} | Trova org</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(L.intro)}">`)
+    .replace(/<meta name="claude:search" content="[^"]*">\n/, '')}
+<link rel="canonical" href="${SITE}/${key}">
+</head>
+<body class="cin legal-page" data-legal="${key}">
+${backdrop}
+
+${navHome}
+
+<main>
+  <div class="wrap">
+    <p class="legal-note" ${I('legalNote')}</p>
+    <article class="legal-doc" id="legal">
+      ${body}
+    </article>
+  </div>
+</main>
+
+${footer}
+
+${fab}
+
+<script type="module" src="js/legal-page.js"></script>
+</body>
+</html>
+`;
+}
+for (const key of Object.keys(LEGAL)) {
+  fs.writeFileSync(path.join(root, `${key}.html`), legalPage(key));
+  console.log('wrote', `${key}.html`);
 }
 
 for (const p of PRODUCTS) {

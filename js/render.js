@@ -115,6 +115,7 @@ export function applyLang(doc, lang, CONFIG) {
   btn.setAttribute('aria-label', UI[lang].langLabel);
 
   const sel = doc.getElementById('f-product');
+  if (!sel) return; // the legal pages have no contact form
   const cur = sel.value;
   sel.innerHTML = PRODUCTS.map((p) => `<option value="${p.id}"></option>`).join('');
   [...sel.options].forEach((o, i) => { o.textContent = PRODUCTS[i][lang].name; });

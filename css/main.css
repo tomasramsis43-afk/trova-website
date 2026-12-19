@@ -572,3 +572,20 @@ body.cin .stat:nth-child(odd) b{color:var(--blue)}body.cin .stat:nth-child(even)
 @media(max-width:560px){.cards.others{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.foot{padding-bottom:110px}}
 @media(max-width:560px){body.cin .cards.others .product-card a{min-height:0}}
+
+/* contact form consent */
+.form .consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;font-weight:500}
+.form .consent input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--peach)}
+.form .consent a{color:inherit;text-decoration:underline}
+/* footer legal links */
+.legal-links{display:inline-flex;gap:16px}
+.legal-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* privacy and terms pages */
+.legal-page main{padding:130px 0 80px}
+.legal-note{max-width:760px;margin:0 auto 24px;padding:12px 16px;border-radius:12px;background:rgba(245,182,158,.12);border:1px solid rgba(245,182,158,.35);color:var(--ink);font-size:14px}
+.legal-doc{max-width:760px;margin:0 auto;padding:clamp(22px,4vw,44px);border-radius:24px;background:rgba(12,12,34,.78);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.legal-doc h1{font-size:clamp(34px,5vw,54px);margin:0 0 8px}
+.legal-doc h2{font-size:21px;margin:32px 0 8px}
+.legal-doc p{color:#C9C7EA;line-height:1.75;margin:0 0 12px}
+.legal-doc .legal-date{color:var(--muted);font-size:14px}
+.legal-doc .legal-intro{color:var(--ink);font-size:17px}
