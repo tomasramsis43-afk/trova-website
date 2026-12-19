@@ -1,10 +1,12 @@
 /* ===== the light journey (home page opening) =====
    A pinned stage: a film-style opening, then points of light that fly apart and reform into a symbol
    for each product as the visitor scrolls. All classes start with j- so nothing collides with main.css. */
-.journey{--j-bg:#05050F;--c:#F5B69E;--serif:'Instrument Serif',Georgia,serif;position:relative;height:calc(var(--chapters,8) * 100svh);background:var(--j-bg)}
+.journey{--j-bg:#05050F;--c:#F5B69E;--serif:'Instrument Serif',Georgia,serif;position:relative;height:calc(var(--chapters,8) * 40svh + 60svh);background:transparent}
 [dir=rtl] .journey{--serif:Amiri,serif}
 .j-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;color:#F4F3FF}
-.j-stage::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 70% at var(--gx,50%) 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--j-bg)}
+.j-stage::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 70% at var(--gx,50%) 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),rgba(5,5,15,.38)}
+/* without the video backdrop the stage keeps its own dark ground */
+body:not(:has(.bgv)) .j-stage::before{background:radial-gradient(70% 70% at var(--gx,50%) 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%),var(--j-bg)}
 .j-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
 .j-grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url(../assets/grain.svg);animation:j-grain 1s steps(4) infinite}
 @keyframes j-grain{25%{translate:-3% 2%}50%{translate:2% -3%}75%{translate:-1% -2%}}

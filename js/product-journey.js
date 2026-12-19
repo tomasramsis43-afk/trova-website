@@ -210,7 +210,7 @@ export function initProductJourney(doc, win, { pid, reduced }) {
     win.requestAnimationFrame(draw);
     if (!visible) return;
     const time = (now - t0) / 1000;
-    f += (fTarget - f) * (reduced ? 1 : 0.085);
+    f += (fTarget - f) * (reduced ? 1 : 0.14);
     smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
     texts();
     if (!gl) return;
