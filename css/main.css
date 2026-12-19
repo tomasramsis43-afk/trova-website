@@ -449,6 +449,14 @@ body.cin .arr:hover{background:rgba(255,255,255,.2)}
 body.cin .scroll-hint{display:none}
 
 
+/* ambient dark backdrop: slow drifting glows in the brand colours behind every section (original, CSS only) */
+body.cin::before,body.cin::after{content:"";position:fixed;inset:-25vmax;z-index:-1;pointer-events:none;will-change:transform}
+body.cin::before{background:radial-gradient(38vmax 30vmax at 22% 28%,rgba(78,84,200,.30),transparent 70%),radial-gradient(34vmax 28vmax at 78% 72%,rgba(124,70,210,.24),transparent 70%);animation:amb-a 46s ease-in-out infinite alternate}
+body.cin::after{background:radial-gradient(30vmax 24vmax at 74% 20%,rgba(60,140,205,.16),transparent 70%),radial-gradient(28vmax 22vmax at 18% 82%,rgba(245,182,158,.10),transparent 70%);animation:amb-b 62s ease-in-out infinite alternate}
+@keyframes amb-a{to{transform:translate3d(6vmax,-4vmax,0) rotate(8deg)}}
+@keyframes amb-b{to{transform:translate3d(-7vmax,5vmax,0) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){body.cin::before,body.cin::after{animation:none}}
+
 /* product cards: all five in view, three then two centred */
 body.cin #products{padding:110px 0 60px;overflow:hidden;background:transparent}
 body.cin #products h2{font-size:clamp(44px,6.4vw,104px);letter-spacing:-.05em}
