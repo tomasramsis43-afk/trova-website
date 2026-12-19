@@ -16,42 +16,42 @@ test('English is the default, LTR, with the five Trova products', async () => {
   } finally { await close(); }
 });
 
-test('hero: five product slides, in both languages', async () => {
+test('light journey: an opening, one chapter per product and a finale, in both languages', async () => {
   const { page, errors, close } = await openPage();
   try {
-    assert.equal(await page.locator('#hero-bg img').count(), 5);
-    assert.equal((await page.locator('#hero-h').textContent()).replace(/\s+/g, ' ').trim(), 'Run the whole company');
-    assert.equal(await page.$eval('#hero', (e) => e.offsetHeight <= innerHeight + 2), true, 'the hero is one screen tall, not a scroll scene');
-    await page.click('#hero-segs .seg:nth-child(2)');
+    assert.equal(await page.locator('#j-chapters .j-ch').count(), 7);
+    assert.equal(await page.locator('#j-rail button').count(), 7);
+    assert.equal(await page.locator('canvas.j-gl').count(), 1);
+    assert.equal((await page.getAttribute('#j-h1', 'aria-label')), 'Software you can see working.');
+    assert.equal(await page.locator('#j-h1 em').textContent(), 'see');
+    assert.deepEqual(await page.$$eval('#j-chapters section h2', (h) => h.map((x) => x.textContent.trim())), ['Trova Hospital', 'Trova Training Center', 'Trova ERP', 'Trova Water', 'Trova IPTV']);
     await page.click('#lang');
-    assert.ok((await page.textContent('#hero-sub')).includes('الأقساط'));
+    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'برمجيات تشوفها وهي شغالة.');
+    assert.ok((await page.textContent('#j-rail')).includes('المستشفى'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
 
-test('hero: slides change by themselves and the accent colour changes', async () => {
+test('light journey: scrolling brings each product forward and lights its place on the rail', async () => {
   const { page, errors, close } = await openPage();
   try {
-    const colour = () => page.$eval('#hero', (e) => e.style.getPropertyValue('--c1'));
-    const first = await colour();
-    await page.waitForTimeout(7000);                                  // the timer fires at 6.5s
-    assert.notEqual(await colour(), first);
-    assert.equal(await page.$eval('#hero-bg img:nth-child(2)', (e) => e.classList.contains('on')), true);
-    assert.equal(await page.$eval('#hero-bg img:nth-child(1)', (e) => e.classList.contains('on')), false);
-    assert.equal(await page.getAttribute('#hero-segs .seg:nth-child(2)', 'aria-current'), '');
+    const go = (k) => page.evaluate((k) => { const j = document.getElementById('journey'); scrollTo(0, j.offsetTop + (j.offsetHeight - innerHeight) * k / 6); }, k);
+    await go(3);
+    await page.waitForFunction(() => document.querySelector('#j-rail button[data-k="3"]').hasAttribute('aria-current'), null, { timeout: 8000 });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.j-ch[data-k="3"]')).visibility === 'visible', null, { timeout: 8000 });
+    assert.equal(await page.$eval('.j-ch[data-k="1"]', (e) => getComputedStyle(e).visibility), 'hidden');
+    assert.equal(await page.locator('.j-ch[data-k="3"] a[href$="/signup"]').count(), 1, 'the ERP chapter keeps the free trial');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
 
-test('hero: the arrows move between products and wrap around', async () => {
-  const { page, close } = await openPage();
+test('light journey: the rail jumps straight to a chapter', async () => {
+  const { page, close } = await openPage({ reducedMotion: 'reduce' });
   try {
-    await page.click('.hs-next');
-    assert.equal(await page.$eval('#hero-bg img:nth-child(2)', (e) => e.classList.contains('on')), true);
-    await page.click('.hs-prev');
-    await page.click('.hs-prev');
-    assert.equal(await page.$eval('#hero-bg img:nth-child(5)', (e) => e.classList.contains('on')), true);
-    assert.equal(await page.getAttribute('#hero-segs .seg:nth-child(5)', 'aria-current'), '');
+    await page.evaluate(() => document.querySelector('#j-rail button[data-k="5"]').click());
+    await page.waitForFunction(() => document.querySelector('#j-rail button[data-k="5"]').hasAttribute('aria-current'), null, { timeout: 5000 });
+    assert.equal(await page.$eval('.j-ch[data-k="5"]', (e) => getComputedStyle(e).visibility), 'visible');
+    assert.equal(await page.locator('.j-ch[data-k="5"] a[href$=".apk"]').count(), 1, 'the IPTV chapter keeps the APK download');
   } finally { await close(); }
 });
 
@@ -69,7 +69,7 @@ test('language switch turns the page Arabic and RTL', async () => {
 test('every product has a full overview in both languages, and photos instead of 3D', async () => {
   const { page, errors, close } = await openPage({ args: ['--disable-webgl', '--disable-3d-apis'] });
   try {
-    assert.equal(await page.locator('canvas').count(), 0);
+    assert.equal(await page.locator('canvas:not(.j-gl)').count(), 0, 'only the light journey draws on a canvas');
     assert.equal(await page.locator('.overview').count(), 5);
     assert.equal(await page.locator('.stage .frame img').count(), 5);
     const en = await page.textContent('#water .overview');
@@ -80,7 +80,7 @@ test('every product has a full overview in both languages, and photos instead of
     assert.ok(ar.includes('العقود والأقساط'));
     assert.ok(!(await page.textContent('body')).includes('undefined'));
     await page.click('#lang');
-    assert.ok((await page.textContent('#hero-h')).includes('Run the whole company'));
+    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'Software you can see working.');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });

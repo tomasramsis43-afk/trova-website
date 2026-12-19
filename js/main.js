@@ -4,6 +4,7 @@ import { renderStructure, applyLang } from './render.js';
 import { initContact, updateContactLinks } from './contact.js';
 import { initMotion } from './motion.js';
 import { initCinema } from './cinema.js';
+import { initJourney } from './journey.js';
 import { initFlow } from './flow.js';
 import { initScenes } from './scenes.js';
 
@@ -16,7 +17,8 @@ let lang = LANGS.includes(stored()) ? stored() : DEFAULT_LANG;
 const setLang = (l) => {
   lang = l;
   applyLang(doc, lang, CONFIG);
-  hero.setLang(lang);
+  journey.setLang(lang);
+  cinema.setLang(lang);
   updateContactLinks(doc, CONFIG, lang);
   try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ }
   win.ScrollTrigger?.refresh();
@@ -25,7 +27,8 @@ const setLang = (l) => {
 
 renderStructure(doc);
 
-const hero = initCinema(doc, win, { reduced });
+const journey = initJourney(doc, win, { reduced });
+const cinema = initCinema(doc, win, { reduced });
 const flow = initFlow(doc, win, { reduced });
 initScenes(doc, win, { reduced });
 setLang(lang);

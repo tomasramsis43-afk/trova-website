@@ -21,7 +21,7 @@ const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 
 
 // Shared parts, taken from the home page so they never drift apart.
 const nav = cut('<header class="nav">', '</header>')
-  .replace('<a class="brand" href="#hero">', '<a class="brand" href="./">')
+  .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
   .replace('href="#products" data-i18n="navProducts"', 'href="./#products" data-i18n="navProducts"')
   .replace('href="#why" data-i18n="navWhy"', 'href="#overview" data-i18n="overviewNav"')
   .replace('>Why us</a>', '>Overview</a>')
@@ -29,7 +29,7 @@ const nav = cut('<header class="nav">', '</header>')
   .replace('>Contact</a>', '>Modules</a>');
 const contact = cut('<section id="contact"', '</section>');
 const footer = cut('<footer class="foot">', '</footer>')
-  .replace('<a class="brand" href="#hero">', '<a class="brand" href="./">')
+  .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
   .replace(/href="#(why|steps|faq)"/g, 'href="./#$1"')
   .replace('<ul id="foot-products"></ul>', `<ul id="foot-products">${PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join('')}</ul>`)
   .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
