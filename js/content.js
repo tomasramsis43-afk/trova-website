@@ -28,27 +28,27 @@ export const UI = {
     ovKicker: 'Full overview', fullPage: 'Full product page', home: 'Home', products: 'Products', modulesH: 'Everything inside', highlightsH: 'Highlights', otherH: 'More from Trova org', pageCta: 'Want to see it running on your own data?', overviewNav: 'Overview', statGroups: 'Areas covered', statPlatforms: 'Platforms', modulesNav: 'Modules', ovModules: 'modules inside', ovRuns: 'Runs on',
   },
   ar: {
-    title: 'Trova org — برمجيات تشغّل مؤسستك',
+    title: 'Trova org — برمجيات تدير مؤسستك بثقة',
     navProducts: 'المنتجات', navWhy: 'ليه إحنا', navContact: 'تواصل', navCta: 'اطلب عرض', langBtn: 'EN', langLabel: 'Switch to English',
-    heroKicker: 'خمس منتجات، عالم واحد',
+    heroKicker: 'خمس منتجات. منظومة واحدة.',
     heroTitleA: 'برمجيات', heroTitleB: 'تشغّل مؤسستك', heroTitleC: 'من أول يوم',
     heroLead: 'مستشفيات، مراكز تدريب، شركات بفروع، وشاشات ترفيه: لكل واحد منهم نظام متصمم له، شغال على الويب والموبايل وسطح المكتب والتلفزيون.',
     ctaExplore: 'اكتشف المنتجات', ctaTalk: 'كلّمنا', scrollHint: 'انزل للمنتجات', prevProduct: 'المنتج السابق', nextProduct: 'المنتج التالي',
-    productsH: 'اختار العالم اللي يناسبك', discover: 'اكتشف', demoFor: 'اطلب عرض', trialFree: 'ابدأ مجاناً (١٤ يوم)', dlFree: 'تحميل مجاني (APK)', dlNote: 'مجاني للجميع · أندرويد · اسمح بالتثبيت من هذا المصدر لما يسألك',
-    whyH: 'ليه Trova org؟',
-    reelKicker: 'شوفه وهو شغال', reelH: 'متصمم للناس اللي بتدير المكان.', reelLead: 'الفرق بتخطط وتقرر وتتحرك أسرع لما كل الأرقام تبقى في مكان واحد.', pause: 'إيقاف الفيديو', play: 'تشغيل الفيديو',
-    peopleKicker: 'في الواقع', peopleH: 'فرق حقيقية. شغل حقيقي.', peopleLead: 'أطباء ومدربين وفرق حسابات وعائلات بيستخدموا Trova كل يوم. مرّر أو اضغط على أي قصة.', open: 'شوف المنتج',
-    stepsKicker: 'طريقة شغلنا', stepsH: 'من أول مكالمة لحد التشغيل', faqH: 'أسئلة شائعة',
-    ctaBandH: 'يلا نبني الفصل الجاي لمؤسستك.', ctaBandLead: 'فريق واحد، خمس منتجات، متصممين على طريقة شغلك.',
+    productsH: 'اختار عالمك، والباقي علينا', discover: 'اكتشف', demoFor: 'اطلب عرض', trialFree: 'ابدأ مجاناً (١٤ يوم)', dlFree: 'تحميل مجاني (APK)', dlNote: 'مجاني للجميع · أندرويد · اسمح بالتثبيت من هذا المصدر لما يسألك',
+    whyH: 'ليه تختار Trova org؟',
+    reelKicker: 'شوفه وهو شغال', reelH: 'متصمم للي ماسكين الدفة.', reelLead: 'لما كل أرقامك قدامك في مكان واحد، قرارك بيبقى أسرع وأدق.', pause: 'إيقاف الفيديو', play: 'تشغيل الفيديو',
+    peopleKicker: 'في الواقع', peopleH: 'فرق حقيقية. نتايج حقيقية.', peopleLead: 'أطباء ومدربين وفرق حسابات وعائلات بيستخدموا Trova كل يوم. مرّر أو اضغط على أي قصة.', open: 'شوف المنتج',
+    stepsKicker: 'طريقة شغلنا', stepsH: 'من أول مكالمة لحد ما نظامك يشتغل', faqH: 'أسئلة شائعة',
+    ctaBandH: 'يلا نكتب الفصل الجاي لمؤسستك.', ctaBandLead: 'فريق واحد وخمس منتجات، متفصّلين على مقاس شغلك.',
     footProducts: 'المنتجات', footCompany: 'الشركة', footContact: 'تواصل', capabilities: 'الإمكانيات',
-    contactH: 'جاهز تشوف النظام شغال؟', contactLead: 'ابعتلنا اسمك والمنتج اللي يهمك، ونرتب معاك عرض حي على بياناتك.',
+    contactH: 'جاهز تشوف نظامك شغال قدامك؟', contactLead: 'ابعتلنا اسمك والمنتج اللي يهمك، ونوريك عرض حي على بياناتك انت.',
     whatsapp: 'واتساب', email: 'بريد',
     fName: 'الاسم', fPhone: 'رقم الموبايل', fProduct: 'المنتج', fMessage: 'رسالتك', fSubmit: 'ابعت على واتساب',
     fErr: 'من فضلك اكتب اسمك.', fReady: 'الرسالة جاهزة — اضغط هنا لفتح واتساب',
     rights: 'كل الحقوق محفوظة', note: 'الشاشات المعروضة رسومات توضيحية. الصور: Pexels.',
     waHello: 'مرحباً، عاوز أعرف أكتر عن', waIam: 'مرحباً، أنا', waInterest: 'مهتم بـ:', waPhone: 'رقمي:',
     shotPrefix: 'شاشة توضيحية: ',
-    ovKicker: 'شرح كامل', fullPage: 'صفحة المنتج كاملة', home: 'الرئيسية', products: 'المنتجات', modulesH: 'كل اللي جوّه النظام', highlightsH: 'أهم المميزات', otherH: 'منتجات تانية من Trova org', pageCta: 'عايز تشوفه شغال على بياناتك؟', overviewNav: 'نظرة عامة', statGroups: 'مجالات بيغطيها', statPlatforms: 'منصات', modulesNav: 'الوحدات', ovModules: 'وحدة جوّه النظام', ovRuns: 'بيشتغل على',
+    ovKicker: 'شرح كامل', fullPage: 'صفحة المنتج كاملة', home: 'الرئيسية', products: 'المنتجات', modulesH: 'كل اللي جوّه النظام', highlightsH: 'أهم المميزات', otherH: 'منتجات تانية من Trova org', pageCta: 'عايز تشوفه شغال على بياناتك انت؟', overviewNav: 'نظرة عامة', statGroups: 'مجالات بيغطيها', statPlatforms: 'منصات', modulesNav: 'الوحدات', ovModules: 'وحدة جوّه النظام', ovRuns: 'بيشتغل على',
   },
 };
 
@@ -66,7 +66,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · كل الأقسام متزامنة',
-      name: 'Trova Hospital', kicker: 'للمستشفيات والمراكز الطبية', tagline: 'مستشفاك كله في شاشة واحدة',
+      name: 'Trova Hospital', kicker: 'للمستشفيات والمراكز الطبية', tagline: 'مستشفاك كله تحت إيدك في شاشة واحدة',
       desc: 'من لحظة دخول المريض للاستقبال لحد خروجه: كل قسم متصل بالتاني لحظياً، والخزنة والحسابات بتتقفل لوحدها.',
       features: ['استقبال وحجز وخزنة متصلين لحظة بلحظة', 'ملف طبي إلكتروني مع المعمل والأشعة والصيدلية', 'طوارئ وعمليات وإقامة داخلية بمتابعة كاملة', 'موارد بشرية ومرتبات ومحاسبة متكاملة', 'تطبيق أندرويد للأطباء والتمريض'],
       platforms: ['ويب', 'أندرويد'],
@@ -86,7 +86,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · محاضرات وحضور النهارده',
-      name: 'Trova Training Center', kicker: 'لمراكز التدريب', tagline: 'اعرف نبض مركزك التدريبي في ثوانٍ',
+      name: 'Trova Training Center', kicker: 'لمراكز التدريب', tagline: 'نبض مركزك التدريبي قدامك في ثواني',
       desc: 'مركز قيادة مالي وتشغيلي: صافي المركز، التدفقات الداخلة والخارجة، وكل اللي محتاج انتباهك النهارده.',
       features: ['مركز قيادة مالي: صافي المركز والتدفقات لحظياً', 'عملاء ودورات وحقائب وشركات في مساحة واحدة', 'خزنة وفواتير ومشتريات وقيود يومية متوازنة', 'تقارير ومقارنات بين الفترات وتصدير بنقرة', 'دخول بالبصمة وتحقق ثنائي لحماية بياناتك'],
       platforms: ['ويب', 'سطح المكتب'],
@@ -106,7 +106,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · المخزون في كل الفروع',
-      name: 'Trova ERP', kicker: 'للشركات متعددة الفروع', tagline: 'كل مؤسستك بكل فروعها في نظام واحد',
+      name: 'Trova ERP', kicker: 'للشركات متعددة الفروع', tagline: 'كل فروعك تحت سيطرتك في نظام واحد',
       desc: 'محاسبة ومخزون وخزينة وموارد بشرية بصلاحيات دقيقة لكل دور وفرع، على الويب والموبايل وسطح المكتب.',
       features: ['محاسبة بقيود متوازنة دائماً ومحرك حسابات دقيق', 'مخزون وتقييم أصناف وتحويلات بين الفروع', 'خزينة وشيكات ومرتبات وصلاحيات لكل دور', 'تطبيق للمناديب يشتغل بدون إنترنت ويتزامن تلقائياً', 'نفس البيانات على الويب والموبايل وسطح المكتب'],
       platforms: ['ويب', 'موبايل', 'سطح المكتب'],
@@ -126,7 +126,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · الشمع المستحق الأسبوع ده',
-      name: 'Trova Water', kicker: 'لشركات فلاتر المياه', tagline: 'العقود والأقساط وزيارات الشمع، كلها محسوبة',
+      name: 'Trova Water', kicker: 'لشركات فلاتر المياه', tagline: 'عقودك وأقساطك وزيارات الشمع، ولا جنيه بيضيع',
       desc: 'من توقيع عقد الفلتر وتقسيط المبلغ، لزيارة تغيير الشمع وعهدة الفني، لحد القيد في الحسابات.',
       features: ['عقود شراء وعقود صيانة بمقدم وأقساط شهرية', 'موديلات فلاتر 5 و7 مراحل بجدول تلقائي لتغيير الشمع', 'خطط زيارات للفنيين وعهدة بضاعة ونقدية وتقفيل يومي', 'تحصيل الأقساط في الميدان أو في المكتب، والقيد تلقائي', 'ERP كامل من تحت: مبيعات ومخزون وخزينة ومحاسبة وموارد بشرية'],
       platforms: ['ويب', 'أندرويد', 'سطح المكتب'],
@@ -146,7 +146,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · على كل شاشة في البيت',
-      name: 'Trova IPTV', kicker: 'للمشاهدة والترفيه', tagline: 'قنواتك وأفلامك ومسلسلاتك على كل شاشة',
+      name: 'Trova IPTV', kicker: 'للمشاهدة والترفيه', tagline: 'كل قنواتك وأفلامك ومسلسلاتك، على أي شاشة',
       desc: 'تطبيق مشاهدة سريع للموبايل وأندرويد TV: بث مباشر ودليل برامج وتسجيلات ومشاهدة متعددة.',
       features: ['بث مباشر وأفلام ومسلسلات في واجهة سهلة', 'دليل برامج وتسجيلات واستكمال من حيث توقفت', 'مشاهدة متعددة: أكثر من قناة في نفس الوقت', 'مفضلة وبحث سريع وقفل أبوي برقم سري', 'تحديثات تلقائية وبيانات دخول مشفّرة'],
       platforms: ['أندرويد', 'Android TV'],
@@ -160,16 +160,16 @@ export const PRODUCTS = [
 export const HERO = [
   { id: 'erp', img: 'assets/hero/erp.webp', c1: '#7480D2', c2: '#AEB5EF',
     en: { h: 'Run the whole company', s: 'Sales, stock, treasury, accounting and HR in one system.' },
-    ar: { h: 'شغّل شركتك كلها', s: 'المبيعات والمخزون والخزينة والحسابات والموارد البشرية في نظام واحد.' } },
+    ar: { h: 'شركتك كلها في إيدك', s: 'المبيعات والمخزون والخزينة والحسابات والموارد البشرية في نظام واحد.' } },
   { id: 'water', img: 'assets/hero/water.webp', c1: '#62B0C8', c2: '#A9DCEA',
     en: { h: 'Every contract, every cartridge', s: 'Installments, technician visits and filter changes, handled.' },
     ar: { h: 'كل عقد وكل شمعة', s: 'الأقساط وزيارات الفنيين وتغيير الفلاتر، كله متنظّم.' } },
   { id: 'hospital', img: 'assets/hero/hospital.webp', c1: '#8AB2E6', c2: '#E6F2FB',
     en: { h: 'Care without the paperwork', s: 'Patients, clinics, pharmacy and billing in one place.' },
-    ar: { h: 'رعاية من غير ورق', s: 'المرضى والعيادات والصيدلية والفواتير في مكان واحد.' } },
+    ar: { h: 'رعاية بلا ورق ولا تأخير', s: 'المرضى والعيادات والصيدلية والفواتير في مكان واحد.' } },
   { id: 'nabd', img: 'assets/hero/nabd.webp', c1: '#E5A07C', c2: '#F7CDB0',
     en: { h: 'Fill every class', s: 'Clients, courses, payments and attendance, together.' },
-    ar: { h: 'املا كل دورة', s: 'العملاء والدورات والمدفوعات والحضور مع بعض.' } },
+    ar: { h: 'كل دورة كاملة العدد', s: 'العملاء والدورات والمدفوعات والحضور مع بعض.' } },
   { id: 'iptv', img: 'assets/hero/iptv.webp', c1: '#1F1745', c2: '#4B3095',
     en: { h: 'Every channel, one app', s: 'Live TV and on-demand for the whole family.' },
     ar: { h: 'كل القنوات في تطبيق واحد', s: 'بث مباشر وحسب الطلب لكل العيلة.' } },
@@ -183,16 +183,12 @@ export const STATS = [
 ];
 
 export const WHY = [
-  { en: ['Built for any market', 'Multi-language, multi-currency and left-to-right or right-to-left interfaces — ready for teams anywhere in the world.'], ar: ['جاهز لأي سوق', 'لغات وعملات متعددة، وواجهات من الشمال لليمين أو من اليمين للشمال، جاهزة لفرق في أي مكان في العالم.'] },
+  { en: ['Built for any market', 'Multi-language, multi-currency and left-to-right or right-to-left interfaces — ready for teams anywhere in the world.'], ar: ['جاهز لأي سوق في العالم', 'لغات وعملات متعددة، وواجهات من الشمال لليمين أو من اليمين للشمال، جاهزة لفرق في أي مكان في العالم.'] },
   { en: ['Bank-grade security', 'Two-factor login, encryption of sensitive data, and precise permissions for every user.'], ar: ['أمان على مستوى البنوك', 'تحقق ثنائي، تشفير البيانات الحساسة، وصلاحيات دقيقة لكل مستخدم.'] },
-  { en: ['Works everywhere', 'Web, mobile, desktop and TV — one set of data, always in sync.'], ar: ['يشتغل في كل مكان', 'ويب وموبايل وسطح مكتب وتلفزيون، ببيانات واحدة متزامنة.'] },
-  { en: ['Accounts you can trust', 'Always-balanced entries and audit-ready reports at any moment.'], ar: ['حسابات مضبوطة', 'قيود متوازنة دائماً وتقارير جاهزة للمراجعة في أي لحظة.'] },
+  { en: ['Works everywhere', 'Web, mobile, desktop and TV — one set of data, always in sync.'], ar: ['معاك في كل مكان', 'ويب وموبايل وسطح مكتب وتلفزيون، ببيانات واحدة متزامنة.'] },
+  { en: ['Accounts you can trust', 'Always-balanced entries and audit-ready reports at any moment.'], ar: ['حسابات مضبوطة بالمليم', 'قيود متوازنة دائماً وتقارير جاهزة للمراجعة في أي لحظة.'] },
 ];
 
-export const MARQUEE = {
-  en: ['Electronic medical records', 'Lab & radiology', 'Pharmacy', 'Payroll', 'Double-entry accounting', 'Inventory valuation', 'Multi-branch', 'Offline field app', 'Biometric login', 'Two-factor auth', 'Live TV', 'Program guide', 'Multi-view', 'Reports & export', 'Role-based access', 'Desktop app'],
-  ar: ['ملف طبي إلكتروني', 'معمل وأشعة', 'صيدلية', 'مرتبات', 'محاسبة قيد مزدوج', 'تقييم مخزون', 'فروع متعددة', 'تطبيق ميداني بدون إنترنت', 'دخول بالبصمة', 'تحقق ثنائي', 'بث مباشر', 'دليل برامج', 'مشاهدة متعددة', 'تقارير وتصدير', 'صلاحيات حسب الدور', 'تطبيق سطح مكتب'],
-};
 
 export const STEPS = [
   { en: ['Discover', 'We study your workflow, branches and reports in a short discovery session.'], ar: ['نفهم شغلك', 'نقعد معاك جلسة قصيرة نفهم فيها طريقة الشغل والفروع والتقارير.'] },
@@ -211,8 +207,8 @@ export const FAQ = [
 
 // Home-page manifesto: the words light up one by one as the visitor scrolls.
 export const MANIFESTO = {
-  en: 'We build the software that runs real organizations: clinics, schools, shops and utilities. Every screen answers the question someone asked this morning.',
-  ar: 'نبني البرامج اللي بتشغّل مؤسسات حقيقية: عيادات ومدارس ومحلات ومرافق. كل شاشة بتجاوب على سؤال حد سأله الصبح.',
+  en: 'Software that runs real hospitals, schools and businesses. Every single day.',
+  ar: 'برمجيات بتشغّل مستشفيات ومدارس وشركات حقيقية. كل يوم، من غير توقف.',
 };
 
 // Home-page light journey: the opening line, the finale and the short names on the chapter rail.
@@ -225,9 +221,9 @@ export const JOURNEY = {
     short: { hospital: 'Hospital', nabd: 'Training', erp: 'ERP', water: 'Water', iptv: 'IPTV' },
   },
   ar: {
-    h: 'برمجيات *تشوفها* وهي شغالة.', hint: 'انزل وادخل',
-    fin: 'خمس عوالم. فريق *واحد*.', finLead: 'كل منتج بيشتغل لوحده، وكلهم بيتكلموا نفس اللغة.',
-    again: 'شوفها تاني', start: 'البداية', end: 'مع بعض', chapters: 'الفصول',
+    h: 'برمجيات *تشوفها* بعينك وهي شغالة.', hint: 'انزل وابدأ الرحلة',
+    fin: 'خمس عوالم. فريق *واحد*.', finLead: 'كل منتج قوي لوحده، ومع بعض بيتكلموا لغة واحدة.',
+    again: 'شوف الرحلة تاني', start: 'البداية', end: 'مع بعض', chapters: 'الفصول',
     short: { hospital: 'المستشفى', nabd: 'التدريب', erp: 'ERP', water: 'المياه', iptv: 'IPTV' },
   },
 };

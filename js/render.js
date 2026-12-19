@@ -1,5 +1,5 @@
 import { mockupSVG, iconSVG } from './mockups.js';
-import { UI, PRODUCTS, STATS, WHY, MARQUEE, STEPS, FAQ, HERO } from './content.js';
+import { UI, PRODUCTS, STATS, WHY, STEPS, FAQ, HERO } from './content.js';
 import { DETAILS } from './details.js';
 
 const obj = (id) => HERO.find((h) => h.id === id);
@@ -16,7 +16,6 @@ export function lookup(path, lang) {
   if (kind === 'w') return WHY[a][lang][b];
   if (kind === 'st') return STEPS[a][lang][b];
   if (kind === 'q') return FAQ[a][lang][b];
-  if (kind === 'm') return MARQUEE[lang][a];
   if (kind === 'd') return path.split('.').slice(2).reduce((v, k) => v[k], DETAILS[a][lang]);
   return '';
 }
@@ -87,8 +86,6 @@ export function renderStructure(doc) {
       <img src="${p.photo}" alt="" data-alt="${p.id}" loading="lazy" decoding="async">${p.video ? `<video src="${p.video}" poster="${p.photo}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}
       <span class="cap"><small data-t="p.${p.id}.kicker"></small><b><bdi data-t="p.${p.id}.name"></bdi></b><em data-t="p.${p.id}.tagline"></em><span class="more"><span data-i18n="open"></span> <span class="arr" aria-hidden="true">→</span></span></span>
     </a>`).join('');
-  const m = MARQUEE.en.map((_, i) => `<span data-t="m.${i}"></span>`).join('');
-  doc.getElementById('marquee').innerHTML = `<div class="row">${m}</div><div class="row" aria-hidden="true">${m}</div>`;
   doc.getElementById('steps-list').innerHTML = STEPS.map((_, i) => `
     <li class="reveal"><span class="sn">${i + 1}</span><h3 data-t="st.${i}.0"></h3><p data-t="st.${i}.1"></p></li>`).join('');
   doc.getElementById('faq-list').innerHTML = FAQ.map((_, i) => `
