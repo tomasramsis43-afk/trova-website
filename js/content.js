@@ -177,7 +177,7 @@ export const HERO = [
 
 export const STATS = [
   { value: 5, suffix: '', en: 'Integrated products', ar: 'منتجات متكاملة' },
-  { value: 15, suffix: '+', en: 'Modules in Trova Hospital', ar: 'وحدة في Trova Hospital' },
+  { value: 26, suffix: '', en: 'Modules in Trova Hospital', ar: 'وحدة في Trova Hospital' },
   { value: 4, suffix: '', en: 'Platforms: web, mobile, desktop & TV', ar: 'منصات: ويب وموبايل وسطح مكتب وتلفزيون' },
   { value: 24, suffix: '/7', en: 'Cloud or on-premise, always available', ar: 'سحابي أو على سيرفرك، شغال على طول' },
 ];

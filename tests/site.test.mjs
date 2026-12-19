@@ -89,7 +89,7 @@ test('reduced motion: content and final numbers visible immediately', async () =
   const { page, close } = await openPage({ reducedMotion: 'reduce' });
   try {
     await page.waitForTimeout(500);
-    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['5', '15+', '4', '24/7']);
+    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['5', '26', '4', '24/7']);
     assert.ok(await page.$$eval('.reveal', (e) => e.every((x) => getComputedStyle(x).opacity === '1')));
   } finally { await close(); }
 });

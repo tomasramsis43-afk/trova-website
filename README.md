@@ -1,6 +1,6 @@
 # Trova org — website
 
-Promotional website for Trova Hospital, Trova ERP, Trova IPTV and Trova Training Center.
+Promotional website for Trova Hospital, Trova Training Center, Trova ERP, Trova Water and Trova IPTV.
 
 Static site, no build step. To run locally:
 
@@ -8,7 +8,7 @@ Static site, no build step. To run locally:
 npx serve .        # or: python3 -m http.server
 ```
 
-Product pages (`hospital.html`, `training.html`, `erp.html`, `iptv.html`) are generated from `js/content.js` and `js/details.js`.
+Product pages (`hospital.html`, `training.html`, `erp.html`, `water.html`, `iptv.html`) are generated from `js/content.js` and `js/details.js`.
 After changing product text, run `node tools/build-pages.mjs` and commit the result.
 
 Tests: `npm test` (needs Playwright).
