@@ -540,3 +540,22 @@ body.cin-cursor,body.cin-cursor a,body.cin-cursor button,body.cin-cursor .produc
 [dir=rtl] body.cin .hero-bg img.on{rotate:0deg}
 [dir=rtl] body.cin .hero-h{text-align:start}
 @media(max-width:820px){[dir=rtl] body.cin .hero-bg img{left:-10vw;right:auto}}
+
+/* product pages in the cinematic style (body.cin.ppage) */
+body.cin.ppage .p-hero{background:radial-gradient(60vmax 60vmax at 85% 10%,color-mix(in srgb,var(--c1) 38%,transparent),transparent 62%),radial-gradient(50vmax 50vmax at 5% 100%,color-mix(in srgb,var(--p) 14%,transparent),transparent 60%),var(--bg)}
+body.cin.ppage .p-hero h1{font-size:clamp(56px,8vw,128px);letter-spacing:-.055em;color:var(--ink)}
+body.cin.ppage .p-hero h1 .tl{color:var(--muted)}
+body.cin.ppage .overview,body.cin.ppage .p-group,body.cin.ppage .p-overview,body.cin.ppage .p-others{background:var(--card);box-shadow:none}
+body.cin.ppage .p-overview,body.cin.ppage .p-others{background:transparent}
+body.cin.ppage .overview{border-color:rgba(255,255,255,.1)}
+body.cin.ppage .p-group{border-color:rgba(255,255,255,.09)}
+body.cin.ppage .p-group .pn{background:color-mix(in srgb,var(--p) 22%,transparent);color:var(--p)}
+body.cin.ppage .p-group li svg,body.cin.ppage .p-group li{color:var(--ink)}
+body.cin.ppage .p-group li svg{color:var(--p)}
+body.cin.ppage .p-stats b,body.cin.ppage .ov-count b,body.cin.ppage .ov-link,body.cin.ppage .p-ov .eyebrow,body.cin.ppage .ov-head .eyebrow{color:var(--p)}
+body.cin.ppage .ov-link{color:var(--p)}
+body.cin.ppage .p-stats,body.cin.ppage .ov-head,body.cin.ppage .ov-runs{border-color:rgba(255,255,255,.1)}
+body.cin.ppage .run{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.12)}
+body.cin.ppage .run svg{color:var(--p)}
+body.cin.ppage .p-modules h2,body.cin.ppage .p-high h2,body.cin.ppage .p-others h2{color:var(--ink)}
+body.cin.ppage .p-media{box-shadow:0 50px 100px -40px rgba(0,0,0,.7)}

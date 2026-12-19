@@ -53,7 +53,7 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
     .replace(/<meta name="claude:search" content="[^"]*">\n/, '')
     .replace('<meta name="theme-color" content="#8DB9F0">', `<meta name="theme-color" content="${p.color.primary}">`)}
 </head>
-<body class="ppage" data-product="${p.id}" data-pid="${p.id}">
+<body class="ppage cin" data-product="${p.id}" data-pid="${p.id}">
 <div class="progress" aria-hidden="true"></div>
 
 ${nav}
