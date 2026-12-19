@@ -31,7 +31,7 @@ function overview(p) {
         <div class="ov-head">
           <p class="eyebrow"><span data-i18n="ovKicker"></span> · <bdi data-t="p.${p.id}.name"></bdi></p>
           <p class="ov-intro" data-t="d.${p.id}.intro"></p>
-          <p class="ov-count"><b>${total}</b> <span data-i18n="ovModules"></span><a class="ov-link" href="${p.slug}"><span data-i18n="fullPage"></span> →</a></p>
+          <p class="ov-count"><b>${total}</b> <span data-i18n="ovModules"></span><a class="ov-link" href="${p.slug}"><span data-i18n="fullPage"></span> <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
         <div class="ov-groups">${d.groups.map((g, i) => `
           <div class="grp"><h3 data-t="d.${p.id}.groups.${i}.t"></h3><ul>${g.items.map((_, j) => `<li data-t="d.${p.id}.groups.${i}.items.${j}"></li>`).join('')}</ul></div>`).join('')}
@@ -77,7 +77,7 @@ export function renderStructure(doc) {
     </section>`).join('');
 
   doc.getElementById('stats-list').innerHTML = STATS.map((s, i) => `
-    <div class="stat reveal"><b><span data-count="${s.value}" data-suffix="${s.suffix}">${s.value}${s.suffix}</span></b><span data-t="s.${i}"></span></div>`).join('');
+    <div class="stat reveal"><b><span data-count="${s.value}" data-suffix="${s.suffix}" dir="ltr">${s.value}${s.suffix}</span></b><span data-t="s.${i}"></span></div>`).join('');
 
   doc.getElementById('why-list').innerHTML = WHY.map((_, i) => `
     <article class="reveal"><i></i><h3 data-t="w.${i}.0"></h3><p data-t="w.${i}.1"></p></article>`).join('');

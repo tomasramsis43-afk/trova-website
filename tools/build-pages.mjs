@@ -12,6 +12,8 @@ import { iconSVG } from '../js/mockups.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+// Public address of the site, for link previews (Open Graph) and canonical links.
+const SITE = 'https://trova-website-taupe.vercel.app';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = (from, to) => { const a = index.indexOf(from); const b = index.indexOf(to, a) + to.length; return index.slice(a, b); };
 
@@ -52,6 +54,14 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta name="claude:search" content="[^"]*">\n/, '')
     .replace('<meta name="theme-color" content="#8DB9F0">', `<meta name="theme-color" content="${p.color.primary}">`)}
+<link rel="canonical" href="${SITE}/${p.slug}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trova org">
+<meta property="og:title" content="${esc(p.en.name)} — ${esc(p.en.tagline)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}/${p.slug}">
+<meta property="og:image" content="${SITE}/brand/app-icon.png">
+<meta name="twitter:card" content="summary">
 </head>
 <body class="ppage cin" data-product="${p.id}" data-pid="${p.id}">
 <div class="progress" aria-hidden="true"></div>

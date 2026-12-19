@@ -1,6 +1,6 @@
 import { HERO } from './content.js';
 
-// Two scenes: product cards open as a portal in the product's colour, and the numbers count and draw rings as you scroll.
+// Two scenes: product cards open as a portal in the product's colour, and the numbers count up and draw rings once they come on screen.
 export function initScenes(doc, win, { reduced }) {
   // 1. portal from a product card
   let wipe = null;
@@ -38,12 +38,25 @@ export function initScenes(doc, win, { reduced }) {
     s.fg.style.strokeDashoffset = String(C * (1 - p));
     if (s.num) s.num.textContent = Math.round(Number(s.num.dataset.count) * p) + (s.num.dataset.suffix || '');
   };
+  // Once a number comes on screen it counts up to its real value by itself, so a visitor who stops scrolling
+  // never sees a half-way figure such as "20/7".
+  const run = (s, i) => {
+    s.started = true;
+    const t0 = win.performance.now() + i * 120;
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 1400));
+      paint(s, p * p * (3 - 2 * p));
+      if (p < 1) win.requestAnimationFrame(step);
+    };
+    win.requestAnimationFrame(step);
+  };
   const update = () => {
     const vh = win.innerHeight;
     stats.forEach((s, i) => {
+      if (s.started) return;
+      if (reduced) { s.started = true; paint(s, 1); return; }
       const r = s.getBoundingClientRect();
-      const p = reduced ? 1 : Math.min(1, Math.max(0, (vh * 0.95 - r.top - i * 24) / (vh * 0.5)));
-      paint(s, p * p * (3 - 2 * p));
+      if (r.top < vh * 0.9 && r.bottom > 0) run(s, i); else paint(s, 0);
     });
   };
   let q = 0;
