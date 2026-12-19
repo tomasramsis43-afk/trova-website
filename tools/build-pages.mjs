@@ -36,6 +36,7 @@ const footer = cut('<footer class="foot">', '</footer>')
   .replace('<ul id="foot-products"></ul>', `<ul id="foot-products">${PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join('')}</ul>`)
   .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
 const fab = cut('<a class="whatsapp-fab"', '</a>');
+const backdrop = cut('<div class="bgv"', '</div>');
 const head = cut('<link rel="icon"', '<link rel="stylesheet" href="css/main.css">');
 
 function page(p) {
@@ -62,6 +63,7 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
 <meta name="twitter:card" content="summary">
 </head>
 <body class="ppage cin" data-product="${p.id}" data-pid="${p.id}">
+${backdrop}
 <div class="progress" aria-hidden="true"></div>
 
 ${nav}

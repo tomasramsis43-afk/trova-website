@@ -5,6 +5,7 @@ import { applyLang } from './render.js';
 import { initContact, updateContactLinks } from './contact.js';
 import { initMotion } from './motion.js';
 import { initProductJourney } from './product-journey.js';
+import { initBackdrop } from './backdrop.js';
 
 const doc = document, win = window;
 const reduced = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +25,7 @@ const setLang = (l) => {
   win.ScrollTrigger?.refresh();
 };
 
+initBackdrop(doc, win, { reduced });
 journey = initProductJourney(doc, win, { pid: p.id, reduced });
 setLang(lang);
 doc.getElementById('f-product').value = p.id;
