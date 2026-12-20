@@ -6,7 +6,7 @@ export const DEFAULT_LANG = 'en';
 export const UI = {
   en: {
     title: 'Trova org — Software that runs your organization',
-    navProducts: 'Products', navWhy: 'Why us', navContact: 'Contact', navCta: 'Book a demo', langBtn: 'عربي', langLabel: 'Switch to Arabic',
+    navProducts: 'Products', navWhy: 'Why us', navContact: 'Contact', navCta: 'Book a demo', langBtn: 'AR', langLabel: 'Switch to Arabic',
     heroKicker: 'Five products, one world',
     heroTitleA: 'Software that', heroTitleB: 'runs your organization', heroTitleC: 'from day one',
     heroLead: 'Hospitals, training centers, multi-branch companies and entertainment screens, anywhere in the world — each gets a system built for it, on web, mobile, desktop and TV.',
