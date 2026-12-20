@@ -20,24 +20,7 @@ export function lookup(path, lang) {
   return '';
 }
 
-const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// The full overview of one product: intro, every module grouped, and where it runs.
-function overview(p) {
-  const d = DETAILS[p.id].en;
-  const total = d.groups.reduce((n, g) => n + g.items.length, 0);
-  return `<div class="wrap"><div class="overview reveal">
-        <div class="ov-head">
-          <p class="eyebrow"><span data-i18n="ovKicker"></span> · <bdi data-t="p.${p.id}.name"></bdi></p>
-          <p class="ov-intro" data-t="d.${p.id}.intro"></p>
-          <p class="ov-count"><b>${total}</b> <span data-i18n="ovModules"></span><a class="ov-link" href="${p.slug}"><span data-i18n="fullPage"></span> <span class="arr" aria-hidden="true">→</span></a></p>
-        </div>
-        <div class="ov-groups">${d.groups.map((g, i) => `
-          <div class="grp"><h3 data-t="d.${p.id}.groups.${i}.t"></h3><ul>${g.items.map((_, j) => `<li data-t="d.${p.id}.groups.${i}.items.${j}"></li>`).join('')}</ul></div>`).join('')}
-        </div>
-        <div class="ov-runs"><span class="lbl" data-i18n="ovRuns"></span>${d.runs.map((_, i) => `<span class="run">${CHECK}<span data-t="d.${p.id}.runs.${i}"></span></span>`).join('')}</div>
-      </div></div>`;
-}
 
 // Builds the structure once; all text is filled by applyLang so switching language never rebuilds the page.
 export function renderStructure(doc) {
@@ -53,27 +36,6 @@ export function renderStructure(doc) {
         <span class="go"><span data-i18n="discover"></span> <span class="arr" aria-hidden="true">→</span></span>
       </a>
     </div>`).join('');
-
-  doc.getElementById('product-sections').innerHTML = PRODUCTS.map((p) => `
-    <section class="product" id="${p.id}" data-product="${p.id}" data-pid="${p.id}" aria-labelledby="h-${p.id}">
-      <div class="wrap">
-        <div class="txt">
-          <span class="tag reveal" data-t="p.${p.id}.kicker"></span>
-          <h2 id="h-${p.id}" class="reveal"><bdi data-t="p.${p.id}.name"></bdi><span class="tl" data-t="p.${p.id}.tagline"></span></h2>
-          <p class="lead reveal" data-t="p.${p.id}.desc"></p>
-          <div class="chips reveal">${p.en.platforms.map((_, i) => `<span><bdi data-t="p.${p.id}.platforms.${i}"></bdi></span>`).join('')}</div>
-          <div class="ctas reveal">${p.download ? `<a class="btn dl" href="${p.download}" rel="noopener" download><span data-i18n="dlFree"></span></a>` : ''}${p.trial ? `<a class="btn dl" href="${p.trial}" rel="noopener"><span data-i18n="trialFree"></span></a>` : ''}<a class="btn${p.download || p.trial ? ' ghost' : ''}" href="${p.slug}"><span data-i18n="fullPage"></span> <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#contact" data-pick="${p.id}"><span data-i18n="demoFor"></span></a></div>
-        </div>
-        <div class="stage reveal" data-device="${p.device}">
-          <div class="frame"><img src="${p.stage}" alt="" loading="lazy" decoding="async"></div>
-          <span class="live"><i aria-hidden="true"></i><span data-t="p.${p.id}.live"></span></span>
-          <div class="shot" data-shot="${p.id}"></div>
-          <span class="obj" aria-hidden="true"><img src="${obj(p.id).img}" alt="" loading="lazy" decoding="async"></span>
-        </div>
-      </div>
-      <div class="wrap"><ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span data-t="p.${p.id}.features.${i}"></span></li>`).join('')}</ul></div>
-      ${overview(p)}
-    </section>`).join('');
 
   doc.getElementById('stats-list').innerHTML = STATS.map((s, i) => `
     <div class="stat reveal"><b><span data-count="${s.value}" data-suffix="${s.suffix}" dir="ltr">${s.value}${s.suffix}</span></b><span data-t="s.${i}"></span></div>`).join('');
@@ -111,7 +73,6 @@ export function applyLang(doc, lang, CONFIG) {
 
   const btn = doc.getElementById('lang');
   btn.textContent = UI[lang].langBtn;
-  btn.lang = lang === 'ar' ? 'en' : 'ar';
   btn.setAttribute('aria-label', UI[lang].langLabel);
 
   const sel = doc.getElementById('f-product');

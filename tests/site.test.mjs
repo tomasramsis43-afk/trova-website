@@ -8,7 +8,6 @@ test('English is the default, LTR, with the five Trova products', async () => {
   try {
     assert.equal(await page.getAttribute('html', 'lang'), 'en');
     assert.equal(await page.getAttribute('html', 'dir'), 'ltr');
-    assert.deepEqual(await page.$$eval('section[data-product]', (s) => s.map((x) => x.dataset.product)), ['hospital', 'nabd', 'erp', 'water', 'iptv']);
     assert.deepEqual(await page.$$eval('#cards h3', (h) => h.map((x) => x.textContent.trim())), ['Trova Hospital', 'Trova Training Center', 'Trova ERP', 'Trova Water', 'Trova IPTV']);
     assert.match(await page.getAttribute('.whatsapp-fab', 'href'), /^https:\/\/wa\.me\/201559287757\?text=/);
     assert.deepEqual(errors, []);
@@ -66,21 +65,29 @@ test('language switch turns the page Arabic and RTL', async () => {
   } finally { await close(); }
 });
 
-test('every product has a full overview in both languages, and photos instead of 3D', async () => {
+test('home stays short: products are cards that link to their pages, and no 3D', async () => {
   const { page, errors, close } = await openPage({ args: ['--disable-webgl', '--disable-3d-apis'] });
   try {
     assert.equal(await page.locator('canvas:not(.j-gl)').count(), 0, 'only the light journey draws on a canvas');
-    assert.equal(await page.locator('.overview').count(), 5);
-    assert.equal(await page.locator('.stage .frame img').count(), 5);
-    const en = await page.textContent('#water .overview');
-    assert.ok(en.includes('Contracts & installments'));
-    assert.ok(!(await page.textContent('#erp .overview')).includes('installments'), 'contracts belong to Trova Water, not Trova ERP');
-    await page.click('#lang');
-    const ar = await page.textContent('#water .overview');
-    assert.ok(ar.includes('العقود والأقساط'));
+    assert.equal(await page.locator('section.product').count(), 0, 'the long product sections live on the product pages now');
+    assert.equal(await page.locator('.overview').count(), 0);
+    assert.deepEqual(await page.$$eval('#cards .product-card a', (as) => as.map((a) => a.getAttribute('href'))), ['hospital', 'training', 'erp', 'water', 'iptv']);
     assert.ok(!(await page.textContent('body')).includes('undefined'));
-    await page.click('#lang');
     assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'Software you can see working.');
+    assert.deepEqual(errors, []);
+  } finally { await close(); }
+});
+
+test('each product page keeps the full explanation: photo stage, highlights and every module, in both languages', async () => {
+  const { page, errors, close } = await openPage({ path: 'water' });
+  try {
+    assert.equal(await page.locator('.p-high .stage .frame img').count(), 1);
+    assert.equal(await page.textContent('.p-high .live'), 'Live · cartridges due this week');
+    assert.ok(await page.locator('.p-high .shot svg').count() >= 1, 'the screen mockup is drawn');
+    assert.ok((await page.textContent('#modules')).includes('Contracts & installments'));
+    await page.click('#lang');
+    assert.ok((await page.textContent('#modules')).includes('العقود والأقساط'));
+    assert.ok(!(await page.textContent('body')).includes('undefined'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
@@ -185,7 +192,7 @@ test('IPTV offers a free APK download on the home page and its own page', async 
   for (const path of ['/', '/iptv']) {
     const { page, close } = await openPage({ path: path.slice(1) });
     try {
-      const href = await page.locator('a.dl[href$=".apk"]').first().getAttribute('href');
+      const href = await page.locator('a[href$=".apk"]').first().getAttribute('href');
       assert.match(href, /trova-iptv\/releases\/latest\/download\/.+\.apk$/);
     } finally { await close(); }
   }
@@ -195,7 +202,7 @@ test('ERP offers a free-trial signup link on the home page and its own page', as
   for (const path of ['/', '/erp']) {
     const { page, close } = await openPage({ path: path.slice(1) });
     try {
-      const href = await page.locator('a.dl[href$="/signup"]').first().getAttribute('href');
+      const href = await page.locator('a[href$="/signup"]').first().getAttribute('href');
       assert.match(href, /^https:\/\/.+\/signup$/);
     } finally { await close(); }
   }

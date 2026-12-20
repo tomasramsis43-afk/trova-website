@@ -4,7 +4,7 @@
   --bg:#F6F5FD;--card:rgba(255,255,255,.72);
   --peach-ink:#B4583A;--blue-ink:#2F6DB5;
   --radius:24px;--shadow:0 24px 60px -24px rgba(46,42,107,.35);
-  --font:Manrope,Tajawal,system-ui,sans-serif;--head:Manrope,Cairo,system-ui,sans-serif;
+  --font:Manrope,'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;--head:Manrope,Alexandria,Cairo,system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -12,7 +12,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 [dir=rtl] body{line-height:1.8}
 h1,h2,h3,h4{font-family:var(--head);line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.02em}
-[dir=rtl] :is(h1,h2,h3,h4){letter-spacing:0;line-height:1.25;font-weight:900}
+[dir=rtl] :is(h1,h2,h3,h4){letter-spacing:0;line-height:1.25;font-weight:800}
 h2{font-size:clamp(32px,4.6vw,56px)}
 h3{font-size:21px}
 p{margin:0 0 1em}
@@ -62,7 +62,7 @@ bdi{unicode-bidi:isolate}
 .hs-txt{position:relative;z-index:2;max-width:760px}
 .hs-tag{display:inline-block;font:700 13px var(--head);padding:7px 14px;border-radius:999px;background:var(--chip);margin-bottom:20px}
 .hs-h{font:800 clamp(42px,7.6vw,118px)/.95 var(--head);letter-spacing:-.04em;text-wrap:balance}
-[dir=rtl] .hs-h{letter-spacing:0;line-height:1.1;font-weight:900}
+[dir=rtl] .hs-h{letter-spacing:0;line-height:1.1;font-weight:800}
 .hs-h span{display:inline-block;will-change:transform,opacity}
 .hs-sub{margin:22px 0 0;font-size:clamp(15px,1.5vw,20px);line-height:1.55;color:var(--fg2);max-width:34ch}
 .hero-pin .btn{background:var(--hb);color:var(--hbf);box-shadow:none}
@@ -339,6 +339,7 @@ section{position:relative}
 .p-group li svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--pi)}
 .p-high{padding:60px 0 100px}
 .p-high .bento{margin-top:36px}
+.p-high .stage{max-width:820px;margin:36px auto 0}
 .p-high .ov-runs{border-top:0;padding-top:0}
 .p-others{padding:90px 0;background:#fff}
 .cards.others{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}

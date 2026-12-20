@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRODUCTS, UI } from '../js/content.js';
+import { PRODUCTS, UI, HERO } from '../js/content.js';
 import { DETAILS } from '../js/details.js';
 import { lookup } from '../js/render.js';
 import { iconSVG } from '../js/mockups.js';
@@ -124,6 +124,12 @@ ${nav}
   <section class="p-high" aria-labelledby="high-h">
     <div class="wrap">
       <h2 id="high-h" class="reveal" ${I('highlightsH')}</h2>
+      <div class="stage reveal" data-device="${p.device}">
+        <div class="frame"><img src="${p.stage}" alt="" loading="lazy" decoding="async"></div>
+        <span class="live"><i aria-hidden="true"></i><span ${T(`p.${p.id}.live`)}</span></span>
+        <div class="shot" data-shot="${p.id}"></div>
+        <span class="obj" aria-hidden="true"><img src="${HERO.find((h) => h.id === p.id).img}" alt="" loading="lazy" decoding="async"></span>
+      </div>
       <ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span ${T(`p.${p.id}.features.${i}`)}</span></li>`).join('')}</ul>
     </div>
   </section>
