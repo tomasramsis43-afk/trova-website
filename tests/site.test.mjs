@@ -157,7 +157,7 @@ test('reduced motion: showreel does not autoplay', async () => {
 
 for (const [slug, id, name, item, itemAr] of [
   ['hospital', 'hospital', 'Trova Hospital', 'Blood bank', 'بنك الدم'],
-  ['training', 'nabd', 'Trova Training Center', 'Search by ID', 'بحث بالرقم القومي'],
+  ['training', 'training', 'Trova Training Center', 'Search by ID', 'بحث بالرقم القومي'],
   ['erp', 'erp', 'Trova ERP', 'Commission rules', 'قواعد العمولات'],
   ['water', 'water', 'Trova Water', '5-stage and 7-stage filter models', 'موديلات فلاتر 5 مراحل و7 مراحل'],
   ['iptv', 'iptv', 'Trova IPTV', 'M3U playlists', 'قوائم M3U'],
@@ -232,6 +232,19 @@ test('privacy and terms pages load in both languages and are linked from the foo
       assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
       assert.ok(['سياسة الخصوصية', 'شروط الاستخدام'].includes((await page.textContent('#legal h1')).trim()));
       assert.deepEqual(errors, []);
+    } finally { await close(); }
+  }
+});
+
+test('the old "Nabd / نبض / Pulse" wording appears nowhere, in either language', async () => {
+  for (const path of ['', 'training']) {
+    const { page, close } = await openPage({ path });
+    try {
+      for (let i = 0; i < 2; i++) {
+        const html = await page.content();
+        assert.ok(!/نبض|nabd|pulse/i.test(html), `found the old wording on /${path}`);
+        await page.click('#lang');
+      }
     } finally { await close(); }
   }
 });

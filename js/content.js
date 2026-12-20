@@ -74,11 +74,11 @@ export const PRODUCTS = [
     },
   },
   {
-    id: 'nabd', slug: 'training', stage: 'assets/stage/training.webp', photo: 'assets/video/training.webp', video: 'assets/video/training.mp4', alt: { en: 'A trainer presenting to a class', ar: 'مدرب بيشرح لمجموعة متدربين' }, device: 'laptop',
+    id: 'training', slug: 'training', stage: 'assets/stage/training.webp', photo: 'assets/video/training.webp', video: 'assets/video/training.mp4', alt: { en: 'A trainer presenting to a class', ar: 'مدرب بيشرح لمجموعة متدربين' }, device: 'laptop',
     color: { primary: '#F5B69E', secondary: '#8DB9F0', ink: '#B4583A' },
     en: {
       live: "Live · today's sessions and attendance",
-      name: 'Trova Training Center', kicker: 'For training centers', tagline: 'Feel the pulse of your training center in seconds',
+      name: 'Trova Training Center', kicker: 'For training centers', tagline: 'Your whole training center, at a glance',
       desc: 'A financial and operational command center: net position, money in and out, and everything that needs your attention today.',
       features: ['Financial cockpit: net position and cash flow, live', 'Clients, courses, packages and companies in one workspace', 'Treasury, invoices, purchases and always-balanced journals', 'Period-over-period reports with one-click export', 'Biometric login and two-factor authentication'],
       platforms: ['Web', 'Desktop'],
@@ -86,7 +86,7 @@ export const PRODUCTS = [
     },
     ar: {
       live: 'مباشر · محاضرات وحضور النهارده',
-      name: 'Trova Training Center', kicker: 'لمراكز التدريب', tagline: 'نبض مركزك التدريبي قدامك في ثواني',
+      name: 'Trova Training Center', kicker: 'لمراكز التدريب', tagline: 'مركزك التدريبي كله قدامك في ثواني',
       desc: 'مركز قيادة مالي وتشغيلي: صافي المركز، التدفقات الداخلة والخارجة، وكل اللي محتاج انتباهك النهارده.',
       features: ['مركز قيادة مالي: صافي المركز والتدفقات لحظياً', 'عملاء ودورات وحقائب وشركات في مساحة واحدة', 'خزنة وفواتير ومشتريات وقيود يومية متوازنة', 'تقارير ومقارنات بين الفترات وتصدير بنقرة', 'دخول بالبصمة وتحقق ثنائي لحماية بياناتك'],
       platforms: ['ويب', 'سطح المكتب'],
@@ -167,7 +167,7 @@ export const HERO = [
   { id: 'hospital', img: 'assets/hero/hospital.webp', c1: '#8AB2E6', c2: '#E6F2FB',
     en: { h: 'Care without the paperwork', s: 'Patients, clinics, pharmacy and billing in one place.' },
     ar: { h: 'رعاية بلا ورق ولا تأخير', s: 'المرضى والعيادات والصيدلية والفواتير في مكان واحد.' } },
-  { id: 'nabd', img: 'assets/hero/nabd.webp', c1: '#E5A07C', c2: '#F7CDB0',
+  { id: 'training', img: 'assets/hero/training.webp', c1: '#E5A07C', c2: '#F7CDB0',
     en: { h: 'Fill every class', s: 'Clients, courses, payments and attendance, together.' },
     ar: { h: 'كل دورة كاملة العدد', s: 'العملاء والدورات والمدفوعات والحضور مع بعض.' } },
   { id: 'iptv', img: 'assets/hero/iptv.webp', c1: '#1F1745', c2: '#4B3095',
@@ -218,13 +218,13 @@ export const JOURNEY = {
     h: 'Software you can *see* working.', hint: 'Scroll to enter',
     fin: 'Five worlds. *One* team.', finLead: 'Every product runs on its own, and they all speak the same language.',
     again: 'Watch again', start: 'Start', end: 'Together', chapters: 'Chapters',
-    short: { hospital: 'Hospital', nabd: 'Training', erp: 'ERP', water: 'Water', iptv: 'IPTV' },
+    short: { hospital: 'Hospital', training: 'Training', erp: 'ERP', water: 'Water', iptv: 'IPTV' },
   },
   ar: {
     h: 'برمجيات *تشوفها* بعينك وهي شغالة.', hint: 'انزل وابدأ الرحلة',
     fin: 'خمس عوالم. فريق *واحد*.', finLead: 'كل منتج قوي لوحده، ومع بعض بيتكلموا لغة واحدة.',
     again: 'شوف الرحلة تاني', start: 'البداية', end: 'مع بعض', chapters: 'الفصول',
-    short: { hospital: 'المستشفى', nabd: 'التدريب', erp: 'ERP', water: 'المياه', iptv: 'IPTV' },
+    short: { hospital: 'المستشفى', training: 'التدريب', erp: 'ERP', water: 'المياه', iptv: 'IPTV' },
   },
 };
 
@@ -234,7 +234,7 @@ export const PJOURNEY = {
   en: {
     hint: 'Scroll to look inside', start: 'Start', overview: 'Overview', end: 'Together', area: 'Area', of: 'of', chapters: 'Chapters',
     hospital: { fin: 'One hospital. *One* screen.', finLead: 'Every department sees the same patient, the same stock and the same money, the moment it changes.' },
-    nabd: { fin: 'Every course. *One* dashboard.', finLead: 'Trainees, courses, money and reports in one place, always up to date.' },
+    training: { fin: 'Every course. *One* dashboard.', finLead: 'Trainees, courses, money and reports in one place, always up to date.' },
     erp: { fin: 'Every branch. *One* system.', finLead: 'Sales, stock, delivery, money and people, with every branch in sync.' },
     water: { fin: 'Every filter. Every *installment*.', finLead: 'From signing the contract to the last cartridge change, nothing slips through.' },
     iptv: { fin: 'Every channel. Every *screen*.', finLead: 'Live TV, films and series for the whole family, on the phone and on the TV.' },
@@ -242,7 +242,7 @@ export const PJOURNEY = {
   ar: {
     hint: 'انزل وشوف جوّه', start: 'البداية', overview: 'نظرة عامة', end: 'مع بعض', area: 'مجال', of: 'من', chapters: 'الفصول',
     hospital: { fin: 'مستشفى واحد. شاشة *واحدة*.', finLead: 'كل قسم شايف نفس المريض ونفس المخزون ونفس الفلوس، في نفس اللحظة اللي بتتغير فيها.' },
-    nabd: { fin: 'كل الدورات. لوحة *واحدة*.', finLead: 'المتدربين والدورات والفلوس والتقارير في مكان واحد، ومحدّثة على طول.' },
+    training: { fin: 'كل الدورات. لوحة *واحدة*.', finLead: 'المتدربين والدورات والفلوس والتقارير في مكان واحد، ومحدّثة على طول.' },
     erp: { fin: 'كل الفروع. نظام *واحد*.', finLead: 'المبيعات والمخزون والتوزيع والفلوس والموظفين، وكل الفروع متزامنة.' },
     water: { fin: 'كل فلتر. وكل *قسط*.', finLead: 'من توقيع العقد لحد آخر تغيير شمع، ولا حاجة بتفوت.' },
     iptv: { fin: 'كل القنوات. على كل *شاشة*.', finLead: 'بث مباشر وأفلام ومسلسلات لكل العيلة، على الموبايل والتلفزيون.' },
