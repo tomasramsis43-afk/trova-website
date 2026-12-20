@@ -23,7 +23,7 @@ export const DETAILS = {
       runs: ['شاشات ويب لكل قسم', 'تطبيق أندرويد للأطباء والتمريض', 'تحديث لحظي بين الأقسام', 'بيانات منفصلة لكل فرع، ودور لكل مستخدم'],
     },
   },
-  nabd: {
+  training: {
     en: {
       intro: 'Trova Training Center runs the whole business of a training center: trainees and corporate clients, courses and packages, invoices and payments, and the accounts behind them. A live financial cockpit shows where the money is, and every report can be printed or exported in one click.',
       groups: [

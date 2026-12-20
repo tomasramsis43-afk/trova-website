@@ -8,7 +8,7 @@ import { DETAILS } from './details.js';
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-const MAIN = { hospital: ['#8DB9F0', '#E6F2FB'], nabd: ['#F5B69E', '#FFE2D2'], erp: ['#8F98F0', '#D9DCFF'], water: ['#62C3DE', '#C9F1FB'], iptv: ['#A47CF5', '#F0B8FF'] };
+const MAIN = { hospital: ['#8DB9F0', '#E6F2FB'], training: ['#F5B69E', '#FFE2D2'], erp: ['#8F98F0', '#D9DCFF'], water: ['#62C3DE', '#C9F1FB'], iptv: ['#A47CF5', '#F0B8FF'] };
 const AREA = ['#8DB9F0', '#B9B6F2', '#7CC9DE', '#F5B69E', '#A9E3C0'];
 
 // ---- icons, drawn on a 64 x 64 grid in white; light is sampled from what is drawn ---------------------------
@@ -71,7 +71,7 @@ const ICON = {
 // mark, overview, then one per area (in the order of DETAILS[id].en.groups); the finale returns to the mark
 const STORY = {
   hospital: ['cross', 'building', 'person', 'heart', 'money', 'chart'],
-  nabd: ['cap', 'dashboard', 'people', 'book', 'money', 'chart'],
+  training: ['cap', 'dashboard', 'people', 'book', 'money', 'chart'],
   erp: ['grid', 'branches', 'cart', 'box', 'truck', 'money', 'people'],
   water: ['drop', 'house', 'contract', 'filter', 'wrench', 'chat', 'grid'],
   iptv: ['tv', 'devices', 'play', 'list', 'home', 'shield'],

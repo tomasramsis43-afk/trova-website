@@ -4,7 +4,7 @@
 // The CSP forbids style="" in markup, so every per-element value is set from script.
 import { PRODUCTS, UI, JOURNEY } from './content.js';
 
-const COL = { hospital: ['#8DB9F0', '#E6F2FB'], nabd: ['#F5B69E', '#FFE2D2'], erp: ['#8F98F0', '#D9DCFF'], water: ['#62C3DE', '#C9F1FB'], iptv: ['#A47CF5', '#F0B8FF'] };
+const COL = { hospital: ['#8DB9F0', '#E6F2FB'], training: ['#F5B69E', '#FFE2D2'], erp: ['#8F98F0', '#D9DCFF'], water: ['#62C3DE', '#C9F1FB'], iptv: ['#A47CF5', '#F0B8FF'] };
 const INTRO = ['#B9B6F2', '#8DB9F0'], FINALE = ['#F5B69E', '#B9B6F2'];
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -97,7 +97,7 @@ export function initJourney(doc, win, { reduced }) {
   const fillP = (x, d) => x.fill(new Path2D(d));
   const GLYPH = {
     hospital: [(x) => fillP(x, 'M25 8h14v17h17v14H39v17H25V39H8V25h17z'), 0.35],
-    nabd: [(x) => { fillP(x, 'M32 12L2 26l30 14 30-14z'); fillP(x, 'M14 33v11c10 8 26 8 36 0V33l-18 8z'); x.lineWidth = 2.2; x.beginPath(); x.moveTo(56, 28); x.lineTo(56, 46); x.stroke(); x.beginPath(); x.arc(56, 48, 3, 0, 7); x.fill(); }, 0.3],
+    training: [(x) => { fillP(x, 'M32 12L2 26l30 14 30-14z'); fillP(x, 'M14 33v11c10 8 26 8 36 0V33l-18 8z'); x.lineWidth = 2.2; x.beginPath(); x.moveTo(56, 28); x.lineTo(56, 46); x.stroke(); x.beginPath(); x.arc(56, 48, 3, 0, 7); x.fill(); }, 0.3],
     erp: [(x) => { [[8, 34], [21, 22], [34, 28], [47, 10]].forEach(([l, t]) => { x.beginPath(); x.roundRect(l, t, 10, 56 - t, 2); x.fill(); }); }, 0.45],
     water: [(x) => fillP(x, 'M32 5C44 21 52 31 52 41a20 20 0 0 1-40 0C12 31 20 21 32 5z'), 0.4],
     iptv: [(x) => { x.lineWidth = 4; x.beginPath(); x.roundRect(6, 12, 52, 34, 5); x.stroke(); fillP(x, 'M27 21v16l13-8z'); x.fillRect(22, 52, 20, 3.5); x.fillRect(30.5, 46, 3, 7); }, 0.25],
