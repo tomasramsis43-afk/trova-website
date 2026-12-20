@@ -495,6 +495,13 @@ body.cin .bento li{background:var(--card);border-color:rgba(255,255,255,.08);box
 body.cin .bento li:nth-child(1){background:linear-gradient(135deg,color-mix(in srgb,var(--p) 30%,transparent),var(--card))}
 body.cin .bento .n{background:rgba(255,255,255,.1);color:var(--p)}
 body.cin .stage .frame{box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset}
+/* product stage on the dark theme: readable live pill, a clean round badge instead of a soft blob, no edge clipping */
+body.cin .live{background:rgba(10,10,28,.72);border:1px solid rgba(255,255,255,.16);color:var(--ink);box-shadow:0 14px 34px -14px rgba(0,0,0,.8);max-width:calc(100% - 10%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.cin .live>span{overflow:hidden;text-overflow:ellipsis}
+body.cin .shot{width:52%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+body.cin .stage .obj{width:34%;inset-block-end:2%;inset-inline-end:-2%;filter:none}
+body.cin .stage .obj img{-webkit-mask-image:none;mask-image:none;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 8px rgba(10,10,28,.55),0 30px 60px -20px rgba(0,0,0,.8)}
+@media(max-width:900px){body.cin .stage .obj{width:30%;inset-inline-end:0}}
 body.cin .why article,body.cin .steps li,body.cin .faq details{background:var(--card);border-color:rgba(255,255,255,.09);box-shadow:none;color:var(--ink)}
 body.cin .why article h3,body.cin .steps h3,body.cin .faq summary{color:var(--ink)}
 body.cin .steps li{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
