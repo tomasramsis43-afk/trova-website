@@ -1,7 +1,7 @@
 // Bilingual content. English is the default; Arabic is the second language.
 // Numbers describe product capabilities, never client counts.
 export const LANGS = ['en', 'ar'];
-export const DEFAULT_LANG = 'en';
+export const DEFAULT_LANG = 'ar';
 
 export const UI = {
   en: {

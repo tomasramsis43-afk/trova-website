@@ -641,3 +641,7 @@ body.cin #cards .product-card .ic .icon{width:26px;height:26px}
 .google small a{color:inherit;text-decoration:underline}
 .google .or{margin:4px 0 0;font-size:14px}
 .google a.google-btn,.google a.google-btn span{color:#1f1f1f}
+/* phones hide the menu, so the way in stays in the bar as a plain link */
+.nav-login{display:none}
+@media(max-width:820px){.nav-login{display:block;margin-inline-start:auto;color:var(--ink);font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap;padding:10px 0}.nav-login+.lang{margin-inline-start:0}}
+@media(max-width:430px){.nav .brand bdi{display:none}.nav .btn-sm,.nav .brand{white-space:nowrap}}

@@ -21,7 +21,6 @@ const setLang = (l) => {
   journey.setLang(lang);
   cinema.setLang(lang);
   updateContactLinks(doc, CONFIG, lang);
-  try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ }
   win.ScrollTrigger?.refresh();
   flow.refresh();
 };
@@ -35,7 +34,7 @@ const flow = initFlow(doc, win, { reduced });
 initScenes(doc, win, { reduced });
 setLang(lang);
 initContact(doc, win, CONFIG, () => lang);
-doc.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+doc.getElementById('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ } });
 
 // GSAP is loaded with defer; wait for it.
 const startMotion = () => { doc.documentElement.classList.add('js'); initMotion(doc, win, { reduced }); };

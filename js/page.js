@@ -21,7 +21,6 @@ const setLang = (l) => {
   journey?.setLang(lang);
   doc.title = `${p[lang].name} — ${p[lang].tagline} | ${CONFIG.brandName}`;
   updateContactLinks(doc, CONFIG, lang);
-  try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ }
   win.ScrollTrigger?.refresh();
 };
 
@@ -30,7 +29,7 @@ journey = initProductJourney(doc, win, { pid: p.id, reduced });
 setLang(lang);
 if (p.id !== 'erp') doc.getElementById('f-product').value = p.id;
 initContact(doc, win, CONFIG, () => lang);
-doc.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+doc.getElementById('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ } });
 
 
 const startMotion = () => { doc.documentElement.classList.add('js'); initMotion(doc, win, { reduced }); };

@@ -16,7 +16,6 @@ const setLang = (l) => {
   renderLegal(doc, page, lang);
   doc.title = `${LEGAL[page][lang].title} | ${CONFIG.brandName}`;
   updateContactLinks(doc, CONFIG, lang);
-  try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ }
 };
 setLang(lang);
-doc.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+doc.getElementById('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ } });
