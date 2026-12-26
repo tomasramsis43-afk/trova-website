@@ -14,7 +14,7 @@ export const LEGAL = {
         { h: 'Who we are', p: [`Trova org, operated by [legal company name], commercial registration [number], [address]. You can reach us on WhatsApp at ${WA} or by email at [email].`] },
         { h: 'What we collect', p: [
           'Contact form: your name, and if you choose, your mobile number, the product you are interested in and a message. The website does not store these. When you press Send, your WhatsApp opens with a prepared message, and nothing reaches us until you send it there.',
-          'Sign-up page: your email and password, sent directly to the Trova program to create your account. The website itself does not store them.',
+          'Sign-up page: your email and password, sent directly to the Trova program to create your account. The website itself does not store them. If you continue with Google instead, Google gives the program your email address, and no password.',
           'Language choice: your browser remembers whether you picked English or Arabic, stored only on your device (local storage).',
           'Technical logs: our hosting provider keeps standard server logs (such as IP address, browser type and the page requested) for security and to keep the site running.',
           'We use no cookies, no analytics, no advertising trackers and no embedded third-party content on this website.',
@@ -44,7 +44,7 @@ export const LEGAL = {
         { h: 'من نحن', p: [`Trova org، ويديرها [الاسم القانوني للشركة]، سجل تجاري رقم [الرقم]، العنوان [العنوان]. يمكنك التواصل معنا عبر واتساب على ${WA} أو عبر البريد الإلكتروني [البريد].`] },
         { h: 'ما الذي نجمعه', p: [
           'نموذج التواصل: اسمك، وإن أردت رقم جوالك والمنتج الذي يهمك ورسالتك. لا يحفظ الموقع هذه البيانات، فعند الضغط على "إرسال" يُفتح واتساب برسالة جاهزة، ولا يصلنا شيء إلا بعد أن ترسلها بنفسك.',
-          'صفحة إنشاء الحساب: بريدك الإلكتروني وكلمة المرور، ويُرسلان مباشرة إلى برنامج Trova لإنشاء حسابك. ولا يحفظهما الموقع نفسه.',
+          'صفحة إنشاء الحساب: بريدك الإلكتروني وكلمة المرور، ويُرسلان مباشرة إلى برنامج Trova لإنشاء حسابك. ولا يحفظهما الموقع نفسه. وإذا اخترت المتابعة بحساب Google فإن Google ترسل للبرنامج بريدك الإلكتروني فقط، دون كلمة مرور.',
           'اختيار اللغة: يتذكر متصفحك اختيارك للعربية أو الإنجليزية، ويُحفظ ذلك على جهازك فقط (التخزين المحلي).',
           'السجلات الفنية: يحتفظ مزوّد الاستضافة بسجلات خادم معتادة (مثل عنوان IP ونوع المتصفح والصفحة المطلوبة) لأغراض الأمان وتشغيل الموقع.',
           'لا يستخدم هذا الموقع ملفات تعريف الارتباط (الكوكيز)، ولا أدوات تحليل، ولا أدوات تتبع إعلانية، ولا محتوى مضمّناً من جهات خارجية.',

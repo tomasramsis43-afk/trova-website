@@ -635,3 +635,9 @@ body.cin #cards .product-card a{border-color:transparent;background:
   linear-gradient(170deg,color-mix(in srgb,var(--p) 75%,transparent),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04)) border-box}
 body.cin #cards .product-card .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--p)}
 body.cin #cards .product-card .ic .icon{width:26px;height:26px}
+.google{display:grid;gap:10px;margin:18px 0;text-align:center}
+.google[hidden]{display:none}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;background:#fff;color:#1f1f1f;font-weight:700;text-decoration:none}
+.google small a{color:inherit;text-decoration:underline}
+.google .or{margin:4px 0 0;font-size:14px}
+.google a.google-btn,.google a.google-btn span{color:#1f1f1f}
