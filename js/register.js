@@ -22,6 +22,7 @@ const setLang = (l) => {
   applyLang(doc, lang, CONFIG);
   doc.title = `${UI[lang].regTitle} | ${CONFIG.brandName}`;
   showError(error);
+  $('r-google-link').href = `https://trova-mt-web.vercel.app/v1/auth/google/start${lang === 'en' ? '?locale=en' : ''}`;
   $('r-picked').hidden = !activity;
   $('r-activity').textContent = activity ? activity[lang].name : '';
   updateContactLinks(doc, CONFIG, lang);
@@ -48,6 +49,7 @@ $('r-form').addEventListener('submit', async (e) => {
     if (res.status === 202) {
       $('r-password').value = '';
       $('r-form').hidden = true;
+      $('r-google').hidden = true;
       $('r-done').hidden = false;
     } else {
       showError(res.status === 429 ? 'regTooMany' : res.status === 400 ? 'regBadEmail' : 'regFail');

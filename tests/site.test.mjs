@@ -136,6 +136,7 @@ test('sign-up happens on this site: no log-in button, and the form posts to the 
     assert.equal(await page.locator('#cards a[href="register?activity=restaurant"]').count(), 1);
   } finally { await close(); }
   const reg = await openPage({ path: 'register?activity=restaurant' });
+  assert.equal(await reg.page.locator('#r-google-link').getAttribute('href'), 'https://trova-mt-web.vercel.app/v1/auth/google/start?locale=en');
   assert.equal(await reg.page.textContent('#r-activity'), 'Restaurant or café');
   try {
     const sent = [];
