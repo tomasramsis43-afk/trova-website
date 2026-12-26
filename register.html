@@ -34,12 +34,12 @@
     <p class="picked" id="r-picked" hidden><span data-i18n="regPicked">You chose:</span> <b id="r-activity"></b> · <a href="./#products" data-i18n="regChange">Change</a></p>
     <form class="form" id="r-form" method="post" novalidate>
       <label><span data-i18n="regEmail">Email</span><input id="r-email" type="email" autocomplete="email" dir="ltr" required></label>
-      <label><span data-i18n="regPassword">Password</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" required><small class="muted" data-i18n="regHint">At least 10 characters.</small></label>
+      <label><span data-i18n="regPassword">Password</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" maxlength="200" required><small class="muted" data-i18n="regHint">At least 10 characters.</small></label>
       <label class="consent"><input type="checkbox" id="r-consent"><span><span data-i18n="regConsent">I agree to the terms and the privacy policy, and that my email is used to create my account.</span> <a href="terms" data-i18n="terms">Terms of use</a> · <a href="privacy" data-i18n="privacy">Privacy policy</a></span></label>
       <p class="err" id="r-err" role="alert" hidden></p>
       <button class="btn" id="r-submit" type="submit" data-i18n="regSubmit">Create account</button>
     </form>
-    <div class="form" id="r-done" role="status" hidden><h2 data-i18n="regDoneH">Check your email</h2><p data-i18n="regDone">We sent you a confirmation link. It works for 24 hours. After confirming, you sign in to the program.</p></div>
+    <div class="form" id="r-done" role="status" hidden><h2 data-i18n="regDoneH">Check your email</h2><p data-i18n="regDone">We sent you a confirmation link. It works for 24 hours. If it does not arrive, check your spam folder. After confirming, you sign in to the program.</p></div>
     <p class="foot-line"><span data-i18n="regHave">Already have an account?</span> <a href="https://trova-mt-web.vercel.app/login" data-i18n="regSignIn">Sign in</a></p>
   </div>
 </main>

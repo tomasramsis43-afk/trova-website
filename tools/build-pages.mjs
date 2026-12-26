@@ -237,7 +237,7 @@ ${navHome}
     <p class="picked" id="r-picked" hidden><span ${t('regPicked')}</span> <b id="r-activity"></b> · <a href="./#products" ${t('regChange')}</a></p>
     <form class="form" id="r-form" method="post" novalidate>
       <label><span ${t('regEmail')}</span><input id="r-email" type="email" autocomplete="email" dir="ltr" required></label>
-      <label><span ${t('regPassword')}</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" required><small class="muted" ${t('regHint')}</small></label>
+      <label><span ${t('regPassword')}</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" maxlength="200" required><small class="muted" ${t('regHint')}</small></label>
       <label class="consent"><input type="checkbox" id="r-consent"><span><span ${t('regConsent')}</span> <a href="terms" ${t('terms')}</a> · <a href="privacy" ${t('privacy')}</a></span></label>
       <p class="err" id="r-err" role="alert" hidden></p>
       <button class="btn" id="r-submit" type="submit" ${t('regSubmit')}</button>
