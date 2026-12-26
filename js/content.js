@@ -274,8 +274,8 @@ export const ACTIVITIES = [
 ];
 
 export const SCREENS = [
-  {"id": "today", "tone": "erp", "photo": "assets/app/today.webp", "en": {"name": "Today", "tagline": "Money you have, what you are owed and what is coming due"}, "ar": {"name": "شاشة «اليوم»", "tagline": "اللي معاك، واللي ليك وعليك، واللي جاي ميعاده"}},
-  {"id": "pos", "tone": "water", "photo": "assets/app/pos.webp", "en": {"name": "Cashier", "tagline": "Sell, take payment and print, even offline"}, "ar": {"name": "الكاشير", "tagline": "بيع وحصّل واطبع، حتى من غير إنترنت"}},
-  {"id": "tables", "tone": "training", "photo": "assets/app/tables.webp", "en": {"name": "Tables and orders", "tagline": "See busy tables, ready dishes and unsent orders"}, "ar": {"name": "الطاولات والطلبات", "tagline": "الطاولة المشغولة، والطبق الجاهز، والطلب اللي لسه ما اتبعتش"}},
-  {"id": "projects", "tone": "iptv", "photo": "assets/app/projects.webp", "en": {"name": "Projects", "tagline": "Which project makes money and which one loses"}, "ar": {"name": "المشاريع", "tagline": "أنهي مشروع بيكسب وأنهي بيخسر"}},
+  {"id": "today", "tone": "erp", "photo": "assets/app/today.webp", "width": 780, "height": 1400, "en": {"name": "Today", "tagline": "Money you have, what you are owed and what is coming due"}, "ar": {"name": "شاشة «اليوم»", "tagline": "اللي معاك، واللي ليك وعليك، واللي جاي ميعاده"}},
+  {"id": "pos", "tone": "water", "photo": "assets/app/pos.webp", "width": 762, "height": 606, "en": {"name": "Cashier", "tagline": "Sell, take payment and print, even offline"}, "ar": {"name": "الكاشير", "tagline": "بيع وحصّل واطبع، حتى من غير إنترنت"}},
+  {"id": "tables", "tone": "training", "photo": "assets/app/tables.webp", "width": 780, "height": 1400, "en": {"name": "Tables and orders", "tagline": "See busy tables, ready dishes and unsent orders"}, "ar": {"name": "الطاولات والطلبات", "tagline": "الطاولة المشغولة، والطبق الجاهز، والطلب اللي لسه ما اتبعتش"}},
+  {"id": "projects", "tone": "iptv", "photo": "assets/app/projects.webp", "width": 780, "height": 1164, "en": {"name": "Projects", "tagline": "Which project makes money and which one loses"}, "ar": {"name": "المشاريع", "tagline": "أنهي مشروع بيكسب وأنهي بيخسر"}},
 ];

@@ -48,7 +48,7 @@ export function renderStructure(doc) {
   doc.getElementById('gallery').innerHTML = SCREENS.map((x) => `
     <article class="show reveal" data-pid="${x.tone}">
       <div class="show-txt"><h3 data-t="sc.${x.id}.name"></h3><p data-t="sc.${x.id}.tagline"></p></div>
-      <div class="device${x.id === 'pos' ? ' wide' : ''}"><img src="${x.photo}" alt="" data-screen="${x.id}" loading="lazy" decoding="async"></div>
+      <div class="device${x.id === 'pos' ? ' wide' : ''}"><img src="${x.photo}" alt="" data-screen="${x.id}" width="${x.width}" height="${x.height}" loading="lazy" decoding="async"></div>
     </article>`).join('');
   doc.getElementById('steps-list').innerHTML = STEPS.map((_, i) => `
     <li class="reveal"><span class="sn">${i + 1}</span><h3 data-t="st.${i}.0"></h3><p data-t="st.${i}.1"></p></li>`).join('');
