@@ -12,7 +12,7 @@ export function lookup(path, lang) {
     return c === undefined ? v : v[c];
   }
   if (kind === 'a') { const v = AREAS.find((x) => x.id === a)[lang][b]; return c === undefined ? v : v[c]; }
-  if (kind === 'ac') return ACTIVITIES.find((x) => x.id === a)[lang][b];
+  if (kind === 'ac') { const v = ACTIVITIES.find((x) => x.id === a)[lang][b]; return c === undefined ? v : v[c]; }
   if (kind === 'sc') return SCREENS.find((x) => x.id === a)[lang][b];
   if (kind === 's') return STATS[a][lang];
   if (kind === 'w') return WHY[a][lang][b];
@@ -28,12 +28,13 @@ export function lookup(path, lang) {
 export function renderStructure(doc) {
   doc.getElementById('cards').innerHTML = ACTIVITIES.map((a) => `
     <div class="product-card reveal" data-pid="${a.tone}">
-      <a href="erp">
+      <a href="register?activity=${a.id}">
         <span class="shine"></span>
         <span class="ic">${iconSVG(a.id)}</span>
         <h3 data-t="ac.${a.id}.name"></h3>
         <p data-t="ac.${a.id}.tagline"></p>
-        <span class="go"><span data-i18n="details"></span> <span class="arr" aria-hidden="true">→</span></span>
+        <ul class="sections">${a.en.sections.map((_, i) => `<li data-t="ac.${a.id}.sections.${i}"></li>`).join('')}</ul>
+        <span class="go"><span data-i18n="startActivity"></span> <span class="arr" aria-hidden="true">→</span></span>
       </a>
     </div>`).join('');
 
@@ -43,16 +44,17 @@ export function renderStructure(doc) {
   doc.getElementById('why-list').innerHTML = WHY.map((_, i) => `
     <article class="reveal"><i></i><h3 data-t="w.${i}.0"></h3><p data-t="w.${i}.1"></p></article>`).join('');
 
-  doc.getElementById('gallery').innerHTML = SCREENS.map((x, i) => `
-    <a class="panel${i === 0 ? ' on' : ''}" href="erp" data-pid="${x.tone}">
-      <img src="${x.photo}" alt="" data-screen="${x.id}" loading="lazy" decoding="async">
-      <span class="cap"><b data-t="sc.${x.id}.name"></b><em data-t="sc.${x.id}.tagline"></em></span>
-    </a>`).join('');
+  // The program's own screens, each in a device frame beside what it answers.
+  doc.getElementById('gallery').innerHTML = SCREENS.map((x) => `
+    <article class="show reveal" data-pid="${x.tone}">
+      <div class="show-txt"><h3 data-t="sc.${x.id}.name"></h3><p data-t="sc.${x.id}.tagline"></p></div>
+      <div class="device${x.id === 'pos' ? ' wide' : ''}"><img src="${x.photo}" alt="" data-screen="${x.id}" loading="lazy" decoding="async"></div>
+    </article>`).join('');
   doc.getElementById('steps-list').innerHTML = STEPS.map((_, i) => `
     <li class="reveal"><span class="sn">${i + 1}</span><h3 data-t="st.${i}.0"></h3><p data-t="st.${i}.1"></p></li>`).join('');
   doc.getElementById('faq-list').innerHTML = FAQ.map((_, i) => `
     <details class="reveal"${i === 0 ? ' open' : ''}><summary data-t="q.${i}.0"></summary><p data-t="q.${i}.1"></p></details>`).join('');
-  doc.getElementById('foot-products').innerHTML = ACTIVITIES.map((a) => `<li><a href="erp" data-t="ac.${a.id}.name"></a></li>`).join('');
+  doc.getElementById('foot-products').innerHTML = ACTIVITIES.map((a) => `<li><a href="register?activity=${a.id}" data-t="ac.${a.id}.name"></a></li>`).join('');
   doc.querySelectorAll('#year').forEach((el) => { el.textContent = new Date().getFullYear(); });
 }
 

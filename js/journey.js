@@ -39,7 +39,8 @@ export function initJourney(doc, win, { reduced }) {
   const intro = `<div class="j-ch center" data-k="0"><div class="j-in">
       <span class="j-badge j-up"><span class="j-dot" aria-hidden="true"></span><bdi data-bind="brandName">Trova org</bdi> · <span data-i18n="homeKicker"></span></span>
       <h1 class="j-h1" id="j-h1"></h1>
-      <p class="j-lead j-up" data-i18n="homeLead"></p></div>
+      <p class="j-lead j-up" data-i18n="homeLead"></p>
+      <div class="j-acts j-up"><a class="j-btn" href="#products" data-i18n="pickActivity"></a></div></div>
       <div class="j-hint j-up" aria-hidden="true"><span id="j-hint"></span><i></i></div></div>`;
   const prods = AREAS.map((p, i) => `<section class="j-ch" data-k="${i + 1}" aria-labelledby="j-h-${p.id}">
       <div class="j-ghost" aria-hidden="true" data-short="${p.id}"></div>

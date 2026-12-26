@@ -32,5 +32,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/v1/auth/register",
+      "destination": "https://trova-mt-web.vercel.app/v1/auth/register"
+    }
   ]
 }

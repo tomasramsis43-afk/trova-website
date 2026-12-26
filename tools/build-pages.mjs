@@ -29,7 +29,7 @@ const cutFrom = (html, from, to) => { const a = html.indexOf(from); const b = ht
 function shellOf(html, footList) {
   const nav = cutFrom(html, '<header class="nav">', '</header>')
     .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
-    .replace(/href="#products"/, 'href="./#products"')
+    .replace(/href="#products"/g, 'href="./#products"')
     .replace(/href="#why" data-i18n="\w+">[^<]*/, `href="#overview" data-go="1" data-i18n="overviewNav">${UI.en.overviewNav}`)
     .replace(/href="#contact" data-i18n="navContact">[^<]*/, `href="#modules" data-go="2" data-i18n="modulesNav">${UI.en.modulesNav}`);
   const contact = cutFrom(html, '<section id="contact"', '</section>');
@@ -40,7 +40,7 @@ function shellOf(html, footList) {
     .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
   return { nav, contact, footer };
 }
-const home = shellOf(index, ACTIVITIES.map((a) => `<li><a href="erp" data-t="ac.${a.id}.name">${esc(a.en.name)}</a></li>`).join(''));
+const home = shellOf(index, ACTIVITIES.map((a) => `<li><a href="register?activity=${a.id}" data-t="ac.${a.id}.name">${esc(a.en.name)}</a></li>`).join(''));
 const old = shellOf(other, PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join(''));
 const footer = home.footer;
 const fab = cut('<a class="whatsapp-fab"', '</a>');
@@ -178,7 +178,7 @@ ${fab}
 
 // Legal pages (privacy.html, terms.html): the same nav, footer and backdrop, the text filled in English for
 // search engines and readers without JavaScript; js/legal-page.js switches the language.
-const navHome = cut('<header class="nav">', '</header>').replace('href="#journey"', 'href="./"').replace(/href="#(products|why|contact)"/g, 'href="./#$1"');
+const navHome = cut('<header class="nav">', '</header>').replace('href="#journey"', 'href="./"').replace('href="#products" data-i18n="navStart"', 'href="./#products" data-i18n="navStart"').replace(/href="#(products|why|contact)"/g, 'href="./#$1"');
 function legalPage(key) {
   const L = LEGAL[key].en;
   const body = [`<h1>${esc(L.title)}</h1>`, `<p class="legal-date">${esc(L.updated)}</p>`, `<p class="legal-intro">${esc(L.intro)}</p>`,
@@ -214,6 +214,49 @@ ${fab}
 </html>
 `;
 }
+// Sign-up page: the account is created here, then the visitor signs in to the program.
+const t = (k) => `data-i18n="${k}">${esc(UI.en[k])}`;
+function registerPage() {
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+${head.replace(/<title>.*<\/title>/, `<title>${esc(UI.en.regTitle)} | Trova org</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(UI.en.regLead)}">`)
+    .replace(/<meta name="claude:search" content="[^"]*">\n/, '')}
+<link rel="canonical" href="${SITE}/register">
+</head>
+<body class="cin legal-page">
+${backdrop}
+
+${navHome}
+
+<main>
+  <div class="wrap signup">
+    <h1 ${t('regTitle')}</h1>
+    <p class="muted" ${t('regLead')}</p>
+    <p class="picked" id="r-picked" hidden><span ${t('regPicked')}</span> <b id="r-activity"></b> · <a href="./#products" ${t('regChange')}</a></p>
+    <form class="form" id="r-form" method="post" novalidate>
+      <label><span ${t('regEmail')}</span><input id="r-email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label><span ${t('regPassword')}</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" required><small class="muted" ${t('regHint')}</small></label>
+      <label class="consent"><input type="checkbox" id="r-consent"><span><span ${t('regConsent')}</span> <a href="terms" ${t('terms')}</a> · <a href="privacy" ${t('privacy')}</a></span></label>
+      <p class="err" id="r-err" role="alert" hidden></p>
+      <button class="btn" id="r-submit" type="submit" ${t('regSubmit')}</button>
+    </form>
+    <div class="form" id="r-done" role="status" hidden><h2 ${t('regDoneH')}</h2><p ${t('regDone')}</p></div>
+    <p class="foot-line"><span ${t('regHave')}</span> <a href="https://trova-mt-web.vercel.app/login" ${t('regSignIn')}</a></p>
+  </div>
+</main>
+
+${footer}
+
+<script type="module" src="js/register.js"></script>
+</body>
+</html>
+`;
+}
+fs.writeFileSync(path.join(root, 'register.html'), registerPage());
+console.log('wrote register.html');
+
 for (const key of Object.keys(LEGAL)) {
   fs.writeFileSync(path.join(root, `${key}.html`), legalPage(key));
   console.log('wrote', `${key}.html`);

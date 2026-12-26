@@ -39,7 +39,7 @@ test('light journey: scrolling brings each part forward and lights its place on 
     await page.waitForFunction(() => document.querySelector('#j-rail button[data-k="3"]').hasAttribute('aria-current'), null, { timeout: 8000 });
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.j-ch[data-k="3"]')).visibility === 'visible', null, { timeout: 8000 });
     assert.equal(await page.$eval('.j-ch[data-k="1"]', (e) => getComputedStyle(e).visibility), 'hidden');
-    assert.equal(await page.locator('.j-ch[data-k="3"] a[href$="/register"]').count(), 1, 'each chapter offers the free trial');
+    assert.equal(await page.locator('.j-ch[data-k="3"] a[href="#products"]').count(), 1, 'each chapter sends the visitor to choose a business');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
@@ -71,7 +71,7 @@ test('home stays short: lines of business are cards that link to the feature pag
     assert.equal(await page.locator('canvas:not(.j-gl)').count(), 0, 'only the light journey draws on a canvas');
     assert.equal(await page.locator('section.product').count(), 0, 'the long product sections live on the product pages now');
     assert.equal(await page.locator('.overview').count(), 0);
-    assert.deepEqual(await page.$$eval('#cards .product-card a', (as) => as.map((a) => a.getAttribute('href'))), ['erp', 'erp', 'erp', 'erp', 'erp', 'erp']);
+    assert.deepEqual(await page.$$eval('#cards .product-card a', (as) => as.map((a) => a.getAttribute('href'))), ['shop', 'restaurant', 'contracting', 'factory', 'maintenance', 'online'].map((a) => `register?activity=${a}`));
     assert.ok(!(await page.textContent('body')).includes('undefined'));
     assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'Your whole company in one program.');
     assert.deepEqual(errors, []);
@@ -128,13 +128,32 @@ test('contact form: empty name shows an error, valid form builds a WhatsApp link
   } finally { await close(); }
 });
 
-test('the app log-in button sits on the program pages, not the other products', async () => {
-  for (const [path, count] of [['', 1], ['erp', 1], ['hospital', 0], ['privacy', 1]]) {
-    const { page, close } = await openPage({ path });
-    try {
-      assert.equal(await page.locator('.nav a[href="https://trova-mt-web.vercel.app/login"]').count(), count, path || 'home');
-    } finally { await close(); }
-  }
+test('sign-up happens on this site: no log-in button, and the form posts to the program', async () => {
+  const { page, errors, close } = await openPage();
+  try {
+    assert.equal(await page.locator('.nav a[href*="/login"]').count(), 0);
+    assert.equal(await page.getAttribute('.nav .btn', 'href'), '#products');
+    assert.equal(await page.locator('#cards a[href="register?activity=restaurant"]').count(), 1);
+  } finally { await close(); }
+  const reg = await openPage({ path: 'register?activity=restaurant' });
+  assert.equal(await reg.page.textContent('#r-activity'), 'Restaurant or café');
+  try {
+    const sent = [];
+    await reg.page.route('**/v1/auth/register', (route) => { sent.push(route.request().postDataJSON()); return route.fulfill({ status: 202, contentType: 'application/json', body: '{"status":"check_email"}' }); });
+    await reg.page.fill('#r-email', 'a@example.com');
+    await reg.page.fill('#r-password', 'short');
+    await reg.page.click('#r-submit');
+    assert.ok((await reg.page.textContent('#r-err')).includes('10'));
+    await reg.page.fill('#r-password', 'a long passphrase');
+    await reg.page.click('#r-submit');
+    assert.equal(sent.length, 0, 'nothing is sent before consent');
+    await reg.page.check('#r-consent');
+    await reg.page.click('#r-submit');
+    await reg.page.waitForSelector('#r-done:not([hidden])');
+    assert.deepEqual(sent, [{ email: 'a@example.com', password: 'a long passphrase', locale: 'en' }]);
+    assert.deepEqual(reg.errors, []);
+  } finally { await reg.close(); }
+  assert.deepEqual(errors, []);
 });
 
 test('buildWhatsAppUrl strips non-digits and encodes Arabic', () => {
@@ -206,12 +225,12 @@ test('IPTV offers a free APK download on its own page', async () => {
   }
 });
 
-test('ERP offers a free-trial signup link on the home page and its own page', async () => {
-  for (const path of ['/', '/erp']) {
+test('ERP offers a way from its own page to choosing a business', async () => {
+  for (const path of ['/erp']) {
     const { page, close } = await openPage({ path: path.slice(1) });
     try {
-      const href = await page.locator('a[href$="/register"]').first().getAttribute('href');
-      assert.match(href, /^https:\/\/.+\/register$/);
+      const href = await page.locator('#j-chapters a[href="./#products"]').first().getAttribute('href');
+      assert.equal(href, './#products');
     } finally { await close(); }
   }
 });
