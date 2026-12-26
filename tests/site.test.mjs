@@ -153,6 +153,7 @@ test('sign-up happens on this site: a quiet log-in link, and the form posts to t
   const reg = await openPage({ path: 'register?activity=restaurant' });
   assert.equal(await reg.page.locator('#r-google-link').getAttribute('href'), '/v1/auth/google/start?locale=en');
   assert.equal(await reg.page.textContent('#r-activity'), 'Restaurant or café');
+  assert.equal(await reg.page.evaluate(() => localStorage.getItem('trova-activity')), 'restaurant');
   try {
     const sent = [];
     await reg.page.route('**/v1/auth/register', (route) => { sent.push(route.request().postDataJSON()); return route.fulfill({ status: 202, contentType: 'application/json', body: '{"status":"check_email"}' }); });

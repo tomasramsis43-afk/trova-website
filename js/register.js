@@ -28,6 +28,8 @@ const setLang = (l) => {
   updateContactLinks(doc, CONFIG, lang);
 };
 setLang(lang);
+// The program is at the same address, and reads this when the company is created.
+if (activity) { try { win.localStorage.setItem('trova-activity', activity.id); } catch { /* private mode */ } }
 $('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ } });
 
 $('r-form').addEventListener('submit', async (e) => {
