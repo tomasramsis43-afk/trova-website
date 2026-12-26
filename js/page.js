@@ -28,7 +28,7 @@ const setLang = (l) => {
 initBackdrop(doc, win, { reduced });
 journey = initProductJourney(doc, win, { pid: p.id, reduced });
 setLang(lang);
-doc.getElementById('f-product').value = p.id;
+if (p.id !== 'erp') doc.getElementById('f-product').value = p.id;
 initContact(doc, win, CONFIG, () => lang);
 doc.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
 

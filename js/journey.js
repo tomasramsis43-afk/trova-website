@@ -2,9 +2,9 @@
 // and reform into a symbol for each product as the visitor scrolls (sphere, cross, cap, bars, drop, screen, the
 // Trova petals). Plain WebGL, no library. Without WebGL the chapters still read as text over a dark stage.
 // The CSP forbids style="" in markup, so every per-element value is set from script.
-import { PRODUCTS, UI, JOURNEY } from './content.js';
+import { AREAS, JOURNEY } from './content.js';
 
-const COL = { hospital: ['#8DB9F0', '#E6F2FB'], training: ['#F5B69E', '#FFE2D2'], erp: ['#8F98F0', '#D9DCFF'], water: ['#62C3DE', '#C9F1FB'], iptv: ['#A47CF5', '#F0B8FF'] };
+const COL = { sales: ['#8F98F0', '#D9DCFF'], stock: ['#62C3DE', '#C9F1FB'], money: ['#F5B69E', '#FFE2D2'], team: ['#A47CF5', '#F0B8FF'], work: ['#8DB9F0', '#E6F2FB'] };
 const INTRO = ['#B9B6F2', '#8DB9F0'], FINALE = ['#F5B69E', '#B9B6F2'];
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -30,24 +30,24 @@ export function initJourney(doc, win, { reduced }) {
   const wrap = doc.getElementById('j-chapters');
   const rail = doc.getElementById('j-rail');
   const cv = doc.getElementById('j-gl');
-  const CH = PRODUCTS.length + 2; // intro, the products, finale
+  const CH = AREAS.length + 2; // intro, the products, finale
   sec.style.setProperty('--chapters', CH + 1);
-  const cols = [INTRO[0], ...PRODUCTS.map((p) => COL[p.id][0]), FINALE[0]];
+  const cols = [INTRO[0], ...AREAS.map((p) => COL[p.id][0]), FINALE[0]];
   let lang = doc.documentElement.lang || 'en';
 
   // ---- chapters: built once, text filled by setLang --------------------------------------------------------
   const intro = `<div class="j-ch center" data-k="0"><div class="j-in">
-      <span class="j-badge j-up"><span class="j-dot" aria-hidden="true"></span><bdi data-bind="brandName">Trova org</bdi> · <span data-i18n="heroKicker"></span></span>
+      <span class="j-badge j-up"><span class="j-dot" aria-hidden="true"></span><bdi data-bind="brandName">Trova org</bdi> · <span data-i18n="homeKicker"></span></span>
       <h1 class="j-h1" id="j-h1"></h1>
-      <p class="j-lead j-up" data-i18n="heroLead"></p></div>
+      <p class="j-lead j-up" data-i18n="homeLead"></p>
+      <div class="j-acts j-up"><a class="j-btn" href="#products" data-i18n="pickActivity"></a></div></div>
       <div class="j-hint j-up" aria-hidden="true"><span id="j-hint"></span><i></i></div></div>`;
-  const prods = PRODUCTS.map((p, i) => `<section class="j-ch" data-k="${i + 1}" aria-labelledby="j-h-${p.id}">
+  const prods = AREAS.map((p, i) => `<section class="j-ch" data-k="${i + 1}" aria-labelledby="j-h-${p.id}">
       <div class="j-ghost" aria-hidden="true" data-short="${p.id}"></div>
-      <div class="j-in"><span class="j-kick" data-t="p.${p.id}.kicker"></span>
-      <h2 id="j-h-${p.id}"><bdi data-t="p.${p.id}.name"></bdi></h2><p class="j-tag" data-t="p.${p.id}.tagline"></p>
-      <ul>${p.en.features.slice(0, 3).map((_, j) => `<li data-t="p.${p.id}.features.${j}"></li>`).join('')}</ul>
-      <div class="j-row">${p.en.platforms.map((_, j) => `<span class="j-chip"><bdi data-t="p.${p.id}.platforms.${j}"></bdi></span>`).join('')}</div>
-      <div class="j-acts">${p.download ? `<a class="j-btn" href="${p.download}" rel="noopener" download><span data-i18n="dlFree"></span></a>` : ''}${p.trial ? `<a class="j-btn" href="${p.trial}" rel="noopener"><span data-i18n="trialFree"></span></a>` : ''}<a class="j-btn${p.download || p.trial ? ' ghost' : ''}" href="${p.slug}"><span data-i18n="fullPage"></span> ${ARROW}</a><a class="j-btn ghost" href="#contact" data-pick="${p.id}"><span data-i18n="demoFor"></span></a></div>
+      <div class="j-in"><span class="j-kick" data-t="a.${p.id}.kicker"></span>
+      <h2 id="j-h-${p.id}"><bdi data-t="a.${p.id}.name"></bdi></h2><p class="j-tag" data-t="a.${p.id}.tagline"></p>
+      <ul>${p.en.features.slice(0, 3).map((_, j) => `<li data-t="a.${p.id}.features.${j}"></li>`).join('')}</ul>
+      <div class="j-acts"><a class="j-btn" href="${p.trial}" rel="noopener"><span data-i18n="trialFree"></span></a><a class="j-btn ghost" href="${p.slug}"><span data-i18n="details"></span> ${ARROW}</a></div>
       </div></section>`).join('');
   const fin = `<div class="j-ch center j-fin" data-k="${CH - 1}"><div class="j-in">
       <h2 id="j-fin"></h2><p class="j-lead" id="j-fin-lead"></p>
@@ -69,7 +69,7 @@ export function initJourney(doc, win, { reduced }) {
     doc.getElementById('j-again').textContent = J.again;
     rail.setAttribute('aria-label', J.chapters);
     wrap.querySelectorAll('[data-short]').forEach((g) => { g.textContent = J.short[g.dataset.short]; });
-    const names = [J.start, ...PRODUCTS.map((p) => J.short[p.id]), J.end];
+    const names = [J.start, ...AREAS.map((p) => J.short[p.id]), J.end];
     railBtns.forEach((b, k) => { b.firstElementChild.textContent = names[k]; b.setAttribute('aria-label', names[k]); });
   }
 
@@ -95,12 +95,13 @@ export function initJourney(doc, win, { reduced }) {
     return out;
   };
   const fillP = (x, d) => x.fill(new Path2D(d));
+  const boxes = (x, list) => list.forEach(([l, t, w, h]) => { x.beginPath(); x.roundRect(l, t, w, h, 3); x.fill(); });
   const GLYPH = {
-    hospital: [(x) => fillP(x, 'M25 8h14v17h17v14H39v17H25V39H8V25h17z'), 0.35],
-    training: [(x) => { fillP(x, 'M32 12L2 26l30 14 30-14z'); fillP(x, 'M14 33v11c10 8 26 8 36 0V33l-18 8z'); x.lineWidth = 2.2; x.beginPath(); x.moveTo(56, 28); x.lineTo(56, 46); x.stroke(); x.beginPath(); x.arc(56, 48, 3, 0, 7); x.fill(); }, 0.3],
-    erp: [(x) => { [[8, 34], [21, 22], [34, 28], [47, 10]].forEach(([l, t]) => { x.beginPath(); x.roundRect(l, t, 10, 56 - t, 2); x.fill(); }); }, 0.45],
-    water: [(x) => fillP(x, 'M32 5C44 21 52 31 52 41a20 20 0 0 1-40 0C12 31 20 21 32 5z'), 0.4],
-    iptv: [(x) => { x.lineWidth = 4; x.beginPath(); x.roundRect(6, 12, 52, 34, 5); x.stroke(); fillP(x, 'M27 21v16l13-8z'); x.fillRect(22, 52, 20, 3.5); x.fillRect(30.5, 46, 3, 7); }, 0.25],
+    sales: [(x) => { boxes(x, [[8, 10, 48, 30]]); boxes(x, [[14, 44, 36, 6], [20, 54, 24, 5]]); x.clearRect(14, 17, 36, 6); x.clearRect(14, 28, 22, 5); }, 0.3],
+    stock: [(x) => boxes(x, [[6, 36, 24, 22], [34, 36, 24, 22], [20, 10, 24, 22]]), 0.4],
+    money: [(x) => boxes(x, [[8, 34, 10, 22], [21, 22, 10, 34], [34, 28, 10, 28], [47, 10, 10, 46]]), 0.45],
+    team: [(x) => { [[32, 18, 10], [12, 28, 7], [52, 28, 7]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); boxes(x, [[20, 32, 24, 24], [4, 38, 13, 18], [47, 38, 13, 18]]); }, 0.3],
+    work: [(x) => boxes(x, [[6, 6, 24, 24], [34, 6, 24, 24], [6, 34, 24, 24], [34, 34, 24, 24]]), 0.35],
   };
   const sphere = new Float32Array(N * 3);
   for (let n = 0; n < N; n++) {
@@ -111,8 +112,8 @@ export function initJourney(doc, win, { reduced }) {
     const pet = new Path2D('M30 30C30 15 19 4 4 4C4 19 15 30 30 30Z');
     for (let r = 0; r < 4; r++) { x.save(); x.translate(32, 32); x.rotate(r * Math.PI / 2); x.translate(-32, -32); x.fill(pet); x.restore(); }
   }, 0.3);
-  const SHAPES = [sphere, ...PRODUCTS.map((p) => sample(...(GLYPH[p.id] || GLYPH.hospital))), petals];
-  const PAL = [INTRO, ...PRODUCTS.map((p) => COL[p.id] || INTRO), FINALE].map((pair) => pair.map(hex));
+  const SHAPES = [sphere, ...AREAS.map((p) => sample(...(GLYPH[p.id] || GLYPH.work))), petals];
+  const PAL = [INTRO, ...AREAS.map((p) => COL[p.id] || INTRO), FINALE].map((pair) => pair.map(hex));
   const seed = new Float32Array(N * 4);
   for (let n = 0; n < N * 4; n++) seed[n] = rnd();
 

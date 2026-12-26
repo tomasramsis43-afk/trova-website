@@ -19,12 +19,12 @@
 <header class="nav">
   <a class="brand" href="./"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
-    <a href="./#products" data-i18n="navProducts">Products</a>
-    <a href="./#why" data-i18n="navWhy">Why us</a>
+    <a href="./#products" data-i18n="navActivities">Your business</a>
+    <a href="./#why" data-i18n="navWhyApp">Why Trova</a>
     <a href="./#contact" data-i18n="navContact">Contact</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">AR</button>
-  <a class="btn btn-sm" href="./#contact" data-i18n="navCta">Book a demo</a>
+  <a class="btn btn-sm" href="./#products" data-i18n="navStart">Start free</a>
 </header>
 
 <main>
@@ -38,17 +38,21 @@
       <p>Trova org, operated by [legal company name], commercial registration [number], [address]. You can reach us on WhatsApp at +201559287757 or by email at [email].</p>
       <h2>What we collect</h2>
       <p>Contact form: your name, and if you choose, your mobile number, the product you are interested in and a message. The website does not store these. When you press Send, your WhatsApp opens with a prepared message, and nothing reaches us until you send it there.</p>
+      <p>Sign-up page: your email and password, sent directly to the Trova program to create your account. The website itself does not store them.</p>
       <p>Language choice: your browser remembers whether you picked English or Arabic, stored only on your device (local storage).</p>
       <p>Technical logs: our hosting provider keeps standard server logs (such as IP address, browser type and the page requested) for security and to keep the site running.</p>
       <p>We use no cookies, no analytics, no advertising trackers and no embedded third-party content on this website.</p>
       <h2>Why we use it</h2>
       <p>To answer you, arrange a demo and follow up on your request. We rely on your consent, which you give by ticking the box on the form and sending the message, and on taking steps you asked for before a possible contract.</p>
+      <p>When you sign up, we use your email and password to create your account, send you the confirmation email and run the program for you.</p>
       <h2>Who receives it</h2>
       <p>WhatsApp (Meta) carries the messages you send us, under its own terms and privacy policy, and may process them outside your country.</p>
       <p>Our hosting provider (Vercel) serves the website and keeps its logs, and may also do so outside your country.</p>
+      <p>Sign-up details go to the Trova program, which runs on Vercel (web), Render (server) and Neon (database), and sends its emails through Resend. They may process them outside your country. Your password is stored only as a one-way hash, not as text.</p>
       <p>We do not sell your information or share it for advertising.</p>
       <h2>How long we keep it</h2>
       <p>We keep your messages for as long as we need them to answer and follow up on your request, and no longer than [24 months] unless you become a customer or the law requires longer.</p>
+      <p>We keep your account details while the account exists, or until you ask us to delete it, unless the law requires longer.</p>
       <h2>Your rights</h2>
       <p>You can ask to see the information we hold about you, correct it, delete it, or withdraw your consent at any time, by messaging us on WhatsApp or email. We will answer within [30] days.</p>
       <p>If you are in Saudi Arabia, the Personal Data Protection Law applies and you can complain to the Saudi Data and AI Authority (SDAIA). If you are in Egypt, Law No. 151 of 2020 applies and you can complain to the Personal Data Protection Centre.</p>
@@ -66,16 +70,16 @@
   <div class="wrap cols">
     <div class="fbrand">
       <a class="brand" href="./"><img class="logo" src="brand/mark-petals-light.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
-      <p class="muted" data-i18n="heroKicker">Five products, one world</p>
+      <p class="muted" data-i18n="homeKicker">For companies in Saudi Arabia &amp; Egypt</p>
     </div>
-    <div><h4 data-i18n="footProducts">Products</h4><ul id="foot-products"><li><a href="hospital"><bdi data-t="p.hospital.name">Trova Hospital</bdi></a></li><li><a href="training"><bdi data-t="p.training.name">Trova Training Center</bdi></a></li><li><a href="erp"><bdi data-t="p.erp.name">Trova ERP</bdi></a></li><li><a href="water"><bdi data-t="p.water.name">Trova Water</bdi></a></li><li><a href="iptv"><bdi data-t="p.iptv.name">Trova IPTV</bdi></a></li></ul></div>
+    <div><h4 data-i18n="footActs">Your business</h4><ul id="foot-products"><li><a href="register?activity=shop" data-t="ac.shop.name">Shop or wholesale</a></li><li><a href="register?activity=restaurant" data-t="ac.restaurant.name">Restaurant or café</a></li><li><a href="register?activity=contracting" data-t="ac.contracting.name">Contracting</a></li><li><a href="register?activity=factory" data-t="ac.factory.name">Factory or workshop</a></li><li><a href="register?activity=maintenance" data-t="ac.maintenance.name">Maintenance</a></li><li><a href="register?activity=online" data-t="ac.online.name">Online store</a></li></ul></div>
     <div><h4 data-i18n="footCompany">Company</h4><ul><li><a href="./#why" data-i18n="navWhy">Why us</a></li><li><a href="./#steps" data-i18n="stepsKicker">How we work</a></li><li><a href="./#faq" data-i18n="faqH">FAQ</a></li></ul></div>
     <div><h4 data-i18n="footContact">Contact</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
   </div>
   <div class="wrap legal">
     <span>© <span id="year">2026</span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">All rights reserved</span></span>
     <span class="legal-links"><a href="privacy" data-i18n="privacy">Privacy policy</a><a href="terms" data-i18n="terms">Terms of use</a></span>
-    <span class="muted" data-i18n="note">Screens shown are illustrations.</span>
+    <span class="muted" data-i18n="noteHome">Program screens use sample data.</span>
   </div>
 </footer>
 

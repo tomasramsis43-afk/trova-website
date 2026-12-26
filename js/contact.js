@@ -1,9 +1,9 @@
-import { PRODUCTS, UI } from './content.js';
+import { PRODUCTS, ACTIVITIES, UI } from './content.js';
 
 export function buildWhatsAppUrl(number, { name = '', phone = '', product = '', message = '' } = {}, lang = 'en') {
   const digits = String(number).replace(/\D/g, '');
   const T = UI[lang];
-  const pname = PRODUCTS.find((p) => p.id === product)?.[lang].name || product;
+  const pname = [...PRODUCTS, ...ACTIVITIES].find((p) => p.id === product)?.[lang].name || product;
   const lines = [
     `${T.waIam} ${name.trim()}`,
     pname && `${T.waInterest} ${pname}`,

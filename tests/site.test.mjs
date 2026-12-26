@@ -3,35 +3,35 @@ import assert from 'node:assert/strict';
 import { openPage } from './helpers.mjs';
 import { buildWhatsAppUrl } from '../js/contact.js';
 
-test('English is the default, LTR, with the five Trova products', async () => {
+test('English is the default, LTR, with the six lines of business', async () => {
   const { page, errors, requests, close } = await openPage();
   try {
     assert.equal(await page.getAttribute('html', 'lang'), 'en');
     assert.equal(await page.getAttribute('html', 'dir'), 'ltr');
-    assert.deepEqual(await page.$$eval('#cards h3', (h) => h.map((x) => x.textContent.trim())), ['Trova Hospital', 'Trova Training Center', 'Trova ERP', 'Trova Water', 'Trova IPTV']);
+    assert.deepEqual(await page.$$eval('#cards h3', (h) => h.map((x) => x.textContent.trim())), ['Shop or wholesale', 'Restaurant or café', 'Contracting', 'Factory or workshop', 'Maintenance', 'Online store']);
     assert.match(await page.getAttribute('.whatsapp-fab', 'href'), /^https:\/\/wa\.me\/201559287757\?text=/);
     assert.deepEqual(errors, []);
     assert.ok(requests.every((u) => u.startsWith('http://127.0.0.1') || u.startsWith('data:')), 'no external requests');
   } finally { await close(); }
 });
 
-test('light journey: an opening, one chapter per product and a finale, in both languages', async () => {
+test('light journey: an opening, one chapter per part of the program and a finale, in both languages', async () => {
   const { page, errors, close } = await openPage();
   try {
     assert.equal(await page.locator('#j-chapters .j-ch').count(), 7);
     assert.equal(await page.locator('#j-rail button').count(), 7);
     assert.equal(await page.locator('canvas.j-gl').count(), 1);
-    assert.equal((await page.getAttribute('#j-h1', 'aria-label')), 'Software you can see working.');
-    assert.equal(await page.locator('#j-h1 em').textContent(), 'see');
-    assert.deepEqual(await page.$$eval('#j-chapters section h2', (h) => h.map((x) => x.textContent.trim())), ['Trova Hospital', 'Trova Training Center', 'Trova ERP', 'Trova Water', 'Trova IPTV']);
+    assert.equal((await page.getAttribute('#j-h1', 'aria-label')), 'Your whole company in one program.');
+    assert.equal(await page.locator('#j-h1 em').textContent(), 'one');
+    assert.deepEqual(await page.$$eval('#j-chapters section h2', (h) => h.map((x) => x.textContent.trim())), ['Sales and cashier', 'Purchasing and stock', 'Money and accounts', 'Employees and control', 'Your line of business']);
     await page.click('#lang');
-    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'برمجيات تشوفها بعينك وهي شغالة.');
-    assert.ok((await page.textContent('#j-rail')).includes('المستشفى'));
+    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'شركتك كلها في برنامج واحد.');
+    assert.ok((await page.textContent('#j-rail')).includes('المخزون'));
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
 
-test('light journey: scrolling brings each product forward and lights its place on the rail', async () => {
+test('light journey: scrolling brings each part forward and lights its place on the rail', async () => {
   const { page, errors, close } = await openPage();
   try {
     const go = (k) => page.evaluate((k) => { const j = document.getElementById('journey'); scrollTo(0, j.offsetTop + (j.offsetHeight - innerHeight) * k / 6); }, k);
@@ -39,7 +39,7 @@ test('light journey: scrolling brings each product forward and lights its place 
     await page.waitForFunction(() => document.querySelector('#j-rail button[data-k="3"]').hasAttribute('aria-current'), null, { timeout: 8000 });
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.j-ch[data-k="3"]')).visibility === 'visible', null, { timeout: 8000 });
     assert.equal(await page.$eval('.j-ch[data-k="1"]', (e) => getComputedStyle(e).visibility), 'hidden');
-    assert.equal(await page.locator('.j-ch[data-k="3"] a[href$="/signup"]').count(), 1, 'the ERP chapter keeps the free trial');
+    assert.equal(await page.locator('.j-ch[data-k="3"] a[href="#products"]').count(), 1, 'each chapter sends the visitor to choose a business');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
@@ -50,7 +50,7 @@ test('light journey: the rail jumps straight to a chapter', async () => {
     await page.evaluate(() => document.querySelector('#j-rail button[data-k="5"]').click());
     await page.waitForFunction(() => document.querySelector('#j-rail button[data-k="5"]').hasAttribute('aria-current'), null, { timeout: 5000 });
     assert.equal(await page.$eval('.j-ch[data-k="5"]', (e) => getComputedStyle(e).visibility), 'visible');
-    assert.equal(await page.locator('.j-ch[data-k="5"] a[href$=".apk"]').count(), 1, 'the IPTV chapter keeps the APK download');
+    assert.equal(await page.locator('.j-ch[data-k="5"] a[href="erp"]').count(), 1, 'the last part links to the full feature page');
   } finally { await close(); }
 });
 
@@ -59,21 +59,21 @@ test('language switch turns the page Arabic and RTL', async () => {
   try {
     await page.click('#lang');
     assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
-    assert.equal(await page.textContent('#products-h'), 'اختار عالمك، والباقي علينا');
+    assert.equal(await page.textContent('#products-h'), 'اختار نشاطك، واعرف بيقدّم لك إيه');
     assert.equal(await page.textContent('#lang'), 'EN');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
 
-test('home stays short: products are cards that link to their pages, and no 3D', async () => {
+test('home stays short: lines of business are cards that link to the feature page, and no 3D', async () => {
   const { page, errors, close } = await openPage({ args: ['--disable-webgl', '--disable-3d-apis'] });
   try {
     assert.equal(await page.locator('canvas:not(.j-gl)').count(), 0, 'only the light journey draws on a canvas');
     assert.equal(await page.locator('section.product').count(), 0, 'the long product sections live on the product pages now');
     assert.equal(await page.locator('.overview').count(), 0);
-    assert.deepEqual(await page.$$eval('#cards .product-card a', (as) => as.map((a) => a.getAttribute('href'))), ['hospital', 'training', 'erp', 'water', 'iptv']);
+    assert.deepEqual(await page.$$eval('#cards .product-card a', (as) => as.map((a) => a.getAttribute('href'))), ['shop', 'restaurant', 'contracting', 'factory', 'maintenance', 'online'].map((a) => `register?activity=${a}`));
     assert.ok(!(await page.textContent('body')).includes('undefined'));
-    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'Software you can see working.');
+    assert.equal(await page.getAttribute('#j-h1', 'aria-label'), 'Your whole company in one program.');
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });
@@ -96,7 +96,7 @@ test('reduced motion: content and final numbers visible immediately', async () =
   const { page, close } = await openPage({ reducedMotion: 'reduce' });
   try {
     await page.waitForTimeout(500);
-    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['5', '26', '4', '2']);
+    assert.deepEqual(await page.$$eval('[data-count]', (e) => e.map((x) => x.textContent)), ['6', '2', '14', '2']);
     assert.ok(await page.$$eval('.reveal', (e) => e.every((x) => getComputedStyle(x).opacity === '1')));
   } finally { await close(); }
 });
@@ -116,7 +116,7 @@ test('contact form: empty name shows an error, valid form builds a WhatsApp link
     await page.click('#contact-form button[type=submit]');
     assert.equal(await page.isVisible('#f-err'), true);
     await page.fill('#f-name', 'Ahmed');
-    await page.selectOption('#f-product', 'erp');
+    await page.selectOption('#f-product', 'restaurant');
     await page.evaluate(() => { window.open = () => null; });
     await page.click('#contact-form button[type=submit]');
     assert.equal(await page.isVisible('#f-ready'), false); // nothing goes out before the consent box is ticked
@@ -124,8 +124,36 @@ test('contact form: empty name shows an error, valid form builds a WhatsApp link
     await page.check('#f-consent');
     await page.click('#contact-form button[type=submit]');
     const href = await page.getAttribute('#f-ready', 'href');
-    assert.ok(href.includes(encodeURIComponent('Trova ERP')));
+    assert.ok(href.includes(encodeURIComponent('Restaurant or café')));
   } finally { await close(); }
+});
+
+test('sign-up happens on this site: no log-in button, and the form posts to the program', async () => {
+  const { page, errors, close } = await openPage();
+  try {
+    assert.equal(await page.locator('.nav a[href*="/login"]').count(), 0);
+    assert.equal(await page.getAttribute('.nav .btn', 'href'), '#products');
+    assert.equal(await page.locator('#cards a[href="register?activity=restaurant"]').count(), 1);
+  } finally { await close(); }
+  const reg = await openPage({ path: 'register?activity=restaurant' });
+  assert.equal(await reg.page.textContent('#r-activity'), 'Restaurant or café');
+  try {
+    const sent = [];
+    await reg.page.route('**/v1/auth/register', (route) => { sent.push(route.request().postDataJSON()); return route.fulfill({ status: 202, contentType: 'application/json', body: '{"status":"check_email"}' }); });
+    await reg.page.fill('#r-email', 'a@example.com');
+    await reg.page.fill('#r-password', 'short');
+    await reg.page.click('#r-submit');
+    assert.ok((await reg.page.textContent('#r-err')).includes('10'));
+    await reg.page.fill('#r-password', 'a long passphrase');
+    await reg.page.click('#r-submit');
+    assert.equal(sent.length, 0, 'nothing is sent before consent');
+    await reg.page.check('#r-consent');
+    await reg.page.click('#r-submit');
+    await reg.page.waitForSelector('#r-done:not([hidden])');
+    assert.deepEqual(sent, [{ email: 'a@example.com', password: 'a long passphrase', locale: 'en' }]);
+    assert.deepEqual(reg.errors, []);
+  } finally { await reg.close(); }
+  assert.deepEqual(errors, []);
 });
 
 test('buildWhatsAppUrl strips non-digits and encodes Arabic', () => {
@@ -158,7 +186,7 @@ test('reduced motion: showreel does not autoplay', async () => {
 for (const [slug, id, name, item, itemAr] of [
   ['hospital', 'hospital', 'Trova Hospital', 'Blood bank', 'بنك الدم'],
   ['training', 'training', 'Trova Training Center', 'Search by ID', 'بحث بالرقم القومي'],
-  ['erp', 'erp', 'Trova ERP', 'Commission rules', 'قواعد العمولات'],
+  ['erp', 'erp', 'Trova ERP', 'progress claims', 'ومستخلصات'],
   ['water', 'water', 'Trova Water', '5-stage and 7-stage filter models', 'موديلات فلاتر 5 مراحل و7 مراحل'],
   ['iptv', 'iptv', 'Trova IPTV', 'M3U playlists', 'قوائم M3U'],
 ]) {
@@ -168,8 +196,8 @@ for (const [slug, id, name, item, itemAr] of [
       assert.equal(await page.getAttribute('body', 'data-product'), id);
       assert.ok((await page.textContent('h1')).includes(name));
       assert.ok((await page.textContent('#modules')).includes(item));
-      assert.equal(await page.inputValue('#f-product'), id);
-      assert.equal(await page.locator('.cards.others .product-card').count(), 4);
+      assert.equal(await page.inputValue('#f-product'), id === 'erp' ? 'shop' : id);
+      assert.equal(await page.locator('.cards.others .product-card').count(), id === 'erp' ? 0 : 4);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
       await page.click('#lang');
       assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
@@ -180,16 +208,15 @@ for (const [slug, id, name, item, itemAr] of [
   });
 }
 
-test('home page links every product to its own page', async () => {
+test('the home page is about the program only; the other products keep their pages', async () => {
   const { page, close } = await openPage();
   try {
-    const hrefs = await page.$$eval('#cards a', (as) => as.map((a) => a.getAttribute('href')));
-    assert.deepEqual(hrefs, ['hospital', 'training', 'erp', 'water', 'iptv']);
+    for (const slug of ['hospital', 'training', 'water', 'iptv']) assert.equal(await page.locator(`a[href="${slug}"]`).count(), 0, slug);
   } finally { await close(); }
 });
 
-test('IPTV offers a free APK download on the home page and its own page', async () => {
-  for (const path of ['/', '/iptv']) {
+test('IPTV offers a free APK download on its own page', async () => {
+  for (const path of ['/iptv']) {
     const { page, close } = await openPage({ path: path.slice(1) });
     try {
       const href = await page.locator('a[href$=".apk"]').first().getAttribute('href');
@@ -198,12 +225,12 @@ test('IPTV offers a free APK download on the home page and its own page', async 
   }
 });
 
-test('ERP offers a free-trial signup link on the home page and its own page', async () => {
-  for (const path of ['/', '/erp']) {
+test('ERP offers a way from its own page to choosing a business', async () => {
+  for (const path of ['/erp']) {
     const { page, close } = await openPage({ path: path.slice(1) });
     try {
-      const href = await page.locator('a[href$="/signup"]').first().getAttribute('href');
-      assert.match(href, /^https:\/\/.+\/signup$/);
+      const href = await page.locator('#j-chapters a[href="./#products"]').first().getAttribute('href');
+      assert.equal(href, './#products');
     } finally { await close(); }
   }
 });
