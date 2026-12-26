@@ -46,28 +46,24 @@ export const DETAILS = {
     },
   },
   erp: {
-    en: {
-      intro: 'Trova ERP is one system for a trading or distribution company with several branches: sales and point of sale, purchasing, stock, sales reps on the road, treasury, full accounting, HR and payroll, all on the same data. Accounting entries are always balanced, and every user only sees their own branch and role.',
+    en: { intro: "Trova ERP is one system for a company in Saudi Arabia or Egypt: sales and cashier, purchasing, stock, cash, full accounting, employees and payroll, all on the same data. You pick your line of business and see only the sections you need.",
       groups: [
-        { t: 'Sales & customers', items: ['Sales, returns and point of sale (POS)', 'Quotes and sales orders', 'E-commerce orders', 'Customer service: tickets, follow-ups and a 360° customer file'] },
-        { t: 'Purchasing & stock', items: ['Purchases, returns and purchase orders', 'Reading supplier invoices with AI (OCR)', 'Warehouses, units and categories', 'Batches and expiry dates', 'Stock counts and transfers between branches'] },
-        { t: 'Distribution', items: ['Sales reps with live monitoring', 'Commission rules', 'Vehicles and their expenses', 'Areas and delivery routes'] },
-        { t: 'Money', items: ['Cash boxes, banks and cheques', 'Double-entry accounting with always-balanced journals', 'Fixed assets, budgets and year-end closing', 'Financial statements with one-click export'] },
-        { t: 'People', items: ['Employee files and documents', 'Attendance, fingerprint import, shifts and leave', 'Payroll, advances, payslips and end of service', 'Recruitment and performance reviews'] },
+        { t: "Sales & customers", items: ["Quotes, sales orders, invoices and returns", "Cashier that works offline and prints receipts", "Price lists and recurring invoices", "Sales leads followed until they become customers", "Email marketing, a company website and an online store"] },
+        { t: "Purchasing & stock", items: ["Purchase requests, orders and goods receipts", "Supplier invoices, returns and payments", "Warehouses, transfers and stock counts", "Batches, serial numbers and expiry dates", "Import items and customers from Excel"] },
+        { t: "Your line of business", items: ["Restaurants: tables, kitchen screen and recipes", "Contracting: projects, progress claims and profit per project", "Manufacturing: recipes and production orders", "Maintenance: equipment, work orders and periodic plans"] },
+        { t: "Money", items: ["Cash boxes, banks and cheques", "Accounting entries that are always balanced", "Trial balance, income statement and balance sheet", "Fixed assets with monthly depreciation", "VAT and more than one currency"] },
+        { t: "People & control", items: ["Employees, leave and advances", "Payroll and payslips for Saudi Arabia and Egypt", "Roles, permissions and branches", "Approvals before big amounts go through", "Activity log and two-step sign-in"] },
       ],
-      runs: ['Web console you can install like an app', 'Android app for sales reps that syncs when back online', 'Windows desktop program', 'Arabic and English interfaces'],
-    },
-    ar: {
-      intro: 'Trova ERP نظام واحد لشركة تجارة أو توزيع بفروع: مبيعات ونقطة بيع، مشتريات، مخزون، مناديب في الشارع، خزينة، محاسبة كاملة، وموارد بشرية ومرتبات، كله على نفس البيانات. القيود المحاسبية متوازنة دايماً، وكل مستخدم شايف فرعه ودوره بس.',
+      runs: ["Runs in the browser, on computer and phone", "The cashier keeps selling without internet", "Arabic and English interfaces"] },
+    ar: { intro: "Trova ERP نظام واحد لشركتك في السعودية أو مصر: بيع وكاشير، مشتريات، مخزون، فلوس، محاسبة كاملة، وموظفين ومرتبات، كله على نفس البيانات. تختار نشاطك فتظهر لك الأقسام اللي تحتاجها بس.",
       groups: [
-        { t: 'المبيعات والعملاء', items: ['المبيعات والمرتجعات ونقطة البيع (POS)', 'عروض الأسعار وأوامر البيع', 'طلبات التجارة الإلكترونية', 'خدمة العملاء: شكاوى ومتابعات وملف عميل شامل'] },
-        { t: 'المشتريات والمخزون', items: ['المشتريات والمرتجعات وأوامر الشراء', 'قراءة فواتير الموردين بالذكاء الاصطناعي (OCR)', 'المخازن والوحدات والتصنيفات', 'الباتشات وتواريخ الصلاحية', 'الجرد والتحويل بين الفروع'] },
-        { t: 'التوزيع', items: ['المناديب ومتابعتهم لحظياً', 'قواعد العمولات', 'السيارات ومصروفاتها', 'المناطق وخطوط السير'] },
-        { t: 'الفلوس', items: ['الخزائن والبنوك والشيكات', 'محاسبة قيد مزدوج بقيود متوازنة دايماً', 'الأصول الثابتة والموازنات والإقفال السنوي', 'القوائم المالية مع تصدير بضغطة'] },
-        { t: 'الأفراد', items: ['ملفات الموظفين ومستنداتهم', 'الحضور وسحب البصمات والورديات والإجازات', 'المرتبات والسلف وقسائم المرتب ونهاية الخدمة', 'التوظيف وتقييم الأداء'] },
+        { t: "المبيعات والعملاء", items: ["عروض الأسعار وأوامر البيع والفواتير والمرتجعات", "كاشير بيشتغل من غير إنترنت ويطبع الإيصال", "قوائم أسعار وفواتير متكررة", "متابعة العملاء المحتملين لحد ما يشتروا", "تسويق بالبريد وموقع لشركتك ومتجر إلكتروني"] },
+        { t: "المشتريات والمخزون", items: ["طلبات وأوامر الشراء واستلام البضاعة", "فواتير الموردين والمرتجعات والسداد", "المخازن والتحويلات والجرد", "الدفعات والأرقام المسلسلة وتواريخ الصلاحية", "استيراد الأصناف والعملاء من Excel"] },
+        { t: "حسب نشاطك", items: ["المطاعم: طاولات وشاشة مطبخ ومقادير", "المقاولات: مشاريع ومستخلصات ومكسب كل مشروع", "التصنيع: وصفات وأوامر إنتاج", "الصيانة: أجهزة وأوامر شغل وخطط دورية"] },
+        { t: "الفلوس", items: ["الخزائن والبنوك والشيكات", "قيود محاسبية متوازنة دايماً", "ميزان المراجعة وقائمة الدخل والميزانية", "الأصول الثابتة بإهلاك شهري", "ضريبة القيمة المضافة وأكتر من عملة"] },
+        { t: "الأفراد والرقابة", items: ["الموظفين والإجازات والسلف", "المرتبات وكشوف الراتب للسعودية ومصر", "الأدوار والصلاحيات والفروع", "موافقتك قبل المبالغ الكبيرة", "سجل العمليات ودخول بخطوتين"] },
       ],
-      runs: ['لوحة ويب تتثبت كأنها تطبيق', 'تطبيق أندرويد للمناديب بيتزامن لما النت يرجع', 'برنامج ويندوز', 'واجهات عربي وإنجليزي'],
-    },
+      runs: ["بيشتغل من المتصفح على الكمبيوتر والموبايل", "الكاشير بيكمّل بيع من غير إنترنت", "واجهات عربي وإنجليزي"] },
   },
   water: {
     en: {

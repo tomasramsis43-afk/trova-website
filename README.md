@@ -1,6 +1,6 @@
 # Trova org — website
 
-Promotional website for Trova Hospital, Trova Training Center, Trova ERP, Trova Water and Trova IPTV.
+Promotional website for Trova, the company program (home page and /erp). The Hospital, Training Center, Water and IPTV pages stay at their own addresses and share `tools/product-shell.html`.
 
 Static site, no build step. To run locally:
 

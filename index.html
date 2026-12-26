@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-home>
 <head>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/app-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trova org — Software that runs your organization</title>
-<meta name="claude:search" content="Bilingual English and Arabic promotional website for a software company showing five products: Trova Hospital, Trova Training Center, Trova ERP, Trova Water and Trova IPTV. Dark cinematic home that opens like a film, then a scroll journey where points of light reform into a symbol for each product; each product page tells its story the same way, with light drawing an icon for every area, followed by product cards, real photos and videos, counters and a WhatsApp contact form. Similar to an award-style WebGL storytelling landing page.">
-<meta name="description" content="Trova org: Trova Hospital, Trova Training Center, Trova ERP, Trova Water and Trova IPTV — integrated software for organizations anywhere, in English and Arabic.">
+<title>Trova — sales, stock, accounts and payroll in one program</title>
+<meta name="description" content="Trova: sales and cashier, purchasing, stock, money, accounting, employees and payroll in one program for companies in Saudi Arabia and Egypt.">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/products.css">
@@ -16,8 +15,8 @@
 <link rel="canonical" href="https://trova-website-taupe.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
-<meta property="og:title" content="Trova org — Software that runs your organization">
-<meta property="og:description" content="Five products, one world: Trova Hospital, Trova Training Center, Trova ERP, Trova Water and Trova IPTV, in English and Arabic.">
+<meta property="og:title" content="Trova — your whole company in one program">
+<meta property="og:description" content="Trova: sales and cashier, purchasing, stock, money, accounting, employees and payroll in one program for companies in Saudi Arabia and Egypt.">
 <meta property="og:url" content="https://trova-website-taupe.vercel.app/">
 <meta property="og:image" content="https://trova-website-taupe.vercel.app/brand/app-icon.png">
 <meta name="twitter:card" content="summary">
@@ -29,16 +28,17 @@
 <header class="nav">
   <a class="brand" href="#journey"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
-    <a href="#products" data-i18n="navProducts">Products</a>
-    <a href="#why" data-i18n="navWhy">Why us</a>
+    <a href="#products" data-i18n="navActivities">Your business</a>
+    <a href="#why" data-i18n="navWhyApp">Why Trova</a>
     <a href="#contact" data-i18n="navContact">Contact</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">AR</button>
-  <a class="btn btn-sm" href="#contact" data-i18n="navCta">Book a demo</a>
+  <a class="app-login" href="https://trova-mt-web.vercel.app/login" data-i18n="navLogin">Log in</a>
+  <a class="btn btn-sm" href="https://trova-mt-web.vercel.app/register" data-i18n="navStart">Start free</a>
 </header>
 
 <main>
-  <section class="journey" id="journey" aria-label="Trova products">
+  <section class="journey" id="journey" aria-label="Trova">
     <div class="j-stage" id="j-stage">
       <canvas class="j-gl" id="j-gl" aria-hidden="true"></canvas>
       <div class="j-vig" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
 
   <section id="products" aria-labelledby="products-h">
     <div class="wrap">
-      <h2 id="products-h" class="reveal" data-i18n="productsH">Pick the world that fits you</h2>
+      <h2 id="products-h" class="reveal" data-i18n="actsH">Pick your business, see what you get</h2>
       <div class="cards" id="cards"></div>
     </div>
   </section>
@@ -66,7 +66,7 @@
         <video id="reel-video" src="assets/video/showreel.mp4" poster="assets/video/showreel.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <div class="reel-txt">
           <p class="eyebrow" data-i18n="reelKicker">See it in action</p>
-          <h2 id="reel-h" data-i18n="reelH">Built for the people who run the place.</h2>
+          <h2 id="reel-h" data-i18n="reelH2">Built for the people who run the place.</h2>
           <p data-i18n="reelLead"></p>
         </div>
         <button class="reel-btn" id="reel-btn" type="button" data-i18n-label="pause" aria-label="Pause video"><span class="ico" aria-hidden="true"></span></button>
@@ -76,9 +76,9 @@
 
   <section id="people" aria-labelledby="people-h">
     <div class="wrap">
-      <p class="eyebrow reveal" data-i18n="peopleKicker">In real life</p>
-      <h2 id="people-h" class="reveal" data-i18n="peopleH">Real teams. Real work.</h2>
-      <p class="lead reveal" data-i18n="peopleLead"></p>
+      <p class="eyebrow reveal" data-i18n="screensKicker">From the program</p>
+      <h2 id="people-h" class="reveal" data-i18n="screensH">This is what you work with.</h2>
+      <p class="lead reveal" data-i18n="screensLead"></p>
       <div class="gallery reveal" id="gallery"></div>
     </div>
   </section>
@@ -89,7 +89,7 @@
 
   <section id="why" aria-labelledby="why-h">
     <div class="wrap">
-      <h2 id="why-h" class="reveal" data-i18n="whyH">Why Trova org?</h2>
+      <h2 id="why-h" class="reveal" data-i18n="navWhyApp">Why Trova</h2>
       <div class="why" id="why-list"></div>
     </div>
   </section>
@@ -111,13 +111,13 @@
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap band reveal">
-      <h2 data-i18n="ctaBandH">Let’s build your organization’s next chapter.</h2>
-      <p data-i18n="ctaBandLead">One team, five products, built for the way you work.</p>
+      <h2 data-i18n="bandH">Try it on your own business, free for 14 days.</h2>
+      <p data-i18n="bandLead">Or send us your line of business and we will show you Trova on it.</p>
     </div>
     <div class="wrap contact">
       <div class="contact-txt reveal">
-        <h2 id="contact-h" data-i18n="contactH">Ready to see it live?</h2>
-        <p class="lead" data-i18n="contactLead">Send us your name and the product you care about, and we will set up a live demo on your own data.</p>
+        <h2 id="contact-h" data-i18n="contactH2">Want to see it first?</h2>
+        <p class="lead" data-i18n="contactLead2">Send us your name and your line of business, and we will set up a live demo.</p>
         <ul class="direct">
           <li><span data-i18n="whatsapp">WhatsApp</span>: <a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li>
         </ul>
@@ -125,7 +125,7 @@
       <form class="form reveal" id="contact-form" novalidate>
         <label><span data-i18n="fName">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
         <label><span data-i18n="fPhone">Mobile number</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
-        <label><span data-i18n="fProduct">Product</span><select id="f-product" name="product"></select></label>
+        <label><span data-i18n="fActivity">Your business</span><select id="f-product" name="product"></select></label>
         <label><span data-i18n="fMessage">Your message</span><textarea id="f-message" name="message" rows="3"></textarea></label>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes"><span><span data-i18n="consent">I agree that my details are sent to Trova org on WhatsApp to arrange a demo.</span> <a href="privacy" data-i18n="privacy">Privacy policy</a></span></label>
         <p class="err" id="f-err" role="alert" hidden></p>
@@ -140,16 +140,16 @@
   <div class="wrap cols">
     <div class="fbrand">
       <a class="brand" href="#journey"><img class="logo" src="brand/mark-petals-light.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
-      <p class="muted" data-i18n="heroKicker">Five products, one world</p>
+      <p class="muted" data-i18n="homeKicker">For companies in Saudi Arabia &amp; Egypt</p>
     </div>
-    <div><h4 data-i18n="footProducts">Products</h4><ul id="foot-products"></ul></div>
+    <div><h4 data-i18n="footActs">Your business</h4><ul id="foot-products"></ul></div>
     <div><h4 data-i18n="footCompany">Company</h4><ul><li><a href="#why" data-i18n="navWhy">Why us</a></li><li><a href="#steps" data-i18n="stepsKicker">How we work</a></li><li><a href="#faq" data-i18n="faqH">FAQ</a></li></ul></div>
     <div><h4 data-i18n="footContact">Contact</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
   </div>
   <div class="wrap legal">
     <span>© <span id="year"></span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">All rights reserved</span></span>
     <span class="legal-links"><a href="privacy" data-i18n="privacy">Privacy policy</a><a href="terms" data-i18n="terms">Terms of use</a></span>
-    <span class="muted" data-i18n="note">Screens shown are illustrations.</span>
+    <span class="muted" data-i18n="noteHome">Program screens use sample data.</span>
   </div>
 </footer>
 

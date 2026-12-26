@@ -69,6 +69,12 @@ export function mockupSVG(p, lang, prefix) {
 
 export function iconSVG(id) {
   const icons = {
+    shop: '<path d="M8 24l5-14h38l5 14c0 5-4 8-8 8s-8-3-8-8c0 5-4 8-8 8s-8-3-8-8c0 5-4 8-8 8s-8-3-8-8zM12 36h40v20H12z" fill="currentColor"/>',
+    restaurant: '<path d="M16 6v18a6 6 0 0 0 4 6v28h6V30a6 6 0 0 0 4-6V6h-4v16h-2V6h-2v16h-2V6zM46 6c-6 3-10 11-10 22h8v30h6V6z" fill="currentColor"/>',
+    contracting: '<path d="M10 58V20l22-12v50zM36 58V26l18 8v24z" fill="currentColor"/>',
+    factory: '<path d="M6 58V26l16 10V26l16 10V8h14l4 50z" fill="currentColor"/>',
+    maintenance: '<path d="M44 6a14 14 0 0 0-13 19L8 48a6 6 0 0 0 8 8l23-23a14 14 0 0 0 19-17l-9 9-8-2-2-8 9-9z" fill="currentColor"/>',
+    online: '<path d="M4 8h10l5 30h30l8-22H18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="52" r="6" fill="currentColor"/><circle cx="46" cy="52" r="6" fill="currentColor"/>',
     hospital: '<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z" fill="currentColor"/>',
     training: '<path d="M32 10 4 22l28 12 28-12zM14 27v12c0 4 8 9 18 9s18-5 18-9V27l-18 8z" fill="currentColor"/><path d="M58 22v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
     erp: '<g fill="currentColor"><rect x="6" y="6" width="22" height="22" rx="5"/><rect x="36" y="6" width="22" height="22" rx="5" opacity=".6"/><rect x="6" y="36" width="22" height="22" rx="5" opacity=".6"/><rect x="36" y="36" width="22" height="22" rx="5"/></g>',

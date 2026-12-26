@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-home>
 <head>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/app-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trova ERP — Your whole company, every branch, one system | Trova org</title>
-<meta name="description" content="Trova ERP: Your whole company, every branch, one system. Accounting, inventory, treasury and HR with precise permissions for every role and branch — on web, mobile and desktop.">
+<title>Trova ERP — Know where your money will stand before the month ends | Trova org</title>
+<meta name="description" content="Trova ERP: Know where your money will stand before the month ends. Sales, stock, payroll and accounts in one place. Record a sale once and the stock, the books and the tax update themselves.">
 <meta name="theme-color" content="#7F8CE8">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/products.css">
@@ -15,8 +15,8 @@
 <link rel="canonical" href="https://trova-website-taupe.vercel.app/erp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
-<meta property="og:title" content="Trova ERP — Your whole company, every branch, one system">
-<meta property="og:description" content="Trova ERP: Your whole company, every branch, one system. Accounting, inventory, treasury and HR with precise permissions for every role and branch — on web, mobile and desktop.">
+<meta property="og:title" content="Trova ERP — Know where your money will stand before the month ends">
+<meta property="og:description" content="Trova ERP: Know where your money will stand before the month ends. Sales, stock, payroll and accounts in one place. Record a sale once and the stock, the books and the tax update themselves.">
 <meta property="og:url" content="https://trova-website-taupe.vercel.app/erp">
 <meta property="og:image" content="https://trova-website-taupe.vercel.app/brand/app-icon.png">
 <meta name="twitter:card" content="summary">
@@ -28,12 +28,13 @@
 <header class="nav">
   <a class="brand" href="./"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
-    <a href="./#products" data-i18n="navProducts">Products</a>
+    <a href="./#products" data-i18n="navActivities">Your business</a>
     <a href="#overview" data-go="1" data-i18n="overviewNav">Overview</a>
     <a href="#modules" data-go="2" data-i18n="modulesNav">Modules</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">AR</button>
-  <a class="btn btn-sm" href="#contact" data-i18n="navCta">Book a demo</a>
+  <a class="app-login" href="https://trova-mt-web.vercel.app/login" data-i18n="navLogin">Log in</a>
+  <a class="btn btn-sm" href="https://trova-mt-web.vercel.app/register" data-i18n="navStart">Start free</a>
 </header>
 
 <main>
@@ -46,63 +47,63 @@
           <div class="j-ghost" aria-hidden="true" data-short="erp"></div>
           <div class="j-in">
             <nav class="pj-crumbs" aria-label="Breadcrumb"><a href="./" data-i18n="home">Home</a><span aria-hidden="true">/</span><a href="./#products" data-i18n="products">Products</a></nav>
-            <span class="j-kick" data-t="p.erp.kicker">For multi-branch companies</span>
+            <span class="j-kick" data-t="p.erp.kicker">For companies in Saudi Arabia &amp; Egypt</span>
             <h1 class="pj-h1"><bdi data-t="p.erp.name">Trova ERP</bdi></h1>
-            <p class="j-tag" data-t="p.erp.tagline">Your whole company, every branch, one system</p>
-            <p class="pj-desc" data-t="p.erp.desc">Accounting, inventory, treasury and HR with precise permissions for every role and branch — on web, mobile and desktop.</p>
-            <div class="j-row"><span class="j-chip"><bdi data-t="p.erp.platforms.0">Web</bdi></span><span class="j-chip"><bdi data-t="p.erp.platforms.1">Mobile</bdi></span><span class="j-chip"><bdi data-t="p.erp.platforms.2">Desktop</bdi></span></div>
-            <div class="j-acts"><a class="j-btn dl" href="https://trova-erp.vercel.app/signup" rel="noopener"><span data-i18n="trialFree">Start free (14 days)</span></a><a class="j-btn ghost" href="#contact" data-i18n="demoFor">Request a demo</a><a class="j-btn ghost" href="#modules" data-go="1"><span data-i18n="modulesH">Everything inside</span></a></div>
+            <p class="j-tag" data-t="p.erp.tagline">Know where your money will stand before the month ends</p>
+            <p class="pj-desc" data-t="p.erp.desc">Sales, stock, payroll and accounts in one place. Record a sale once and the stock, the books and the tax update themselves.</p>
+            <div class="j-row"><span class="j-chip"><bdi data-t="p.erp.platforms.0">Web</bdi></span><span class="j-chip"><bdi data-t="p.erp.platforms.1">Mobile browser</bdi></span></div>
+            <div class="j-acts"><a class="j-btn dl" href="https://trova-mt-web.vercel.app/register" rel="noopener"><span data-i18n="trialFree">Start free (14 days)</span></a><a class="j-btn ghost" href="#contact" data-i18n="demoFor">Request a demo</a><a class="j-btn ghost" href="#modules" data-go="1"><span data-i18n="modulesH">Everything inside</span></a></div>
           </div>
           <div class="j-hint" aria-hidden="true"><span id="pj-hint"></span><i></i></div>
         </div>
         <div class="j-ch pj-ov" data-k="1" id="overview">
           <div class="j-in">
             <span class="j-kick" data-i18n="ovKicker">Full overview</span>
-            <p class="pj-intro" data-t="d.erp.intro">Trova ERP is one system for a trading or distribution company with several branches: sales and point of sale, purchasing, stock, sales reps on the road, treasury, full accounting, HR and payroll, all on the same data. Accounting entries are always balanced, and every user only sees their own branch and role.</p>
+            <p class="pj-intro" data-t="d.erp.intro">Trova ERP is one system for a company in Saudi Arabia or Egypt: sales and cashier, purchasing, stock, cash, full accounting, employees and payroll, all on the same data. You pick your line of business and see only the sections you need.</p>
             <div class="pj-stats">
-              <div><b>21</b><span data-i18n="ovModules">modules inside</span></div>
+              <div><b>24</b><span data-i18n="ovModules">modules inside</span></div>
               <div><b>5</b><span data-i18n="statGroups">Areas covered</span></div>
-              <div><b>3</b><span data-i18n="statPlatforms">Platforms</span></div>
+              <div><b>2</b><span data-i18n="statPlatforms">Platforms</span></div>
             </div>
           </div>
         </div>
         <div class="pj-areas" id="modules">
           <section class="j-ch" data-k="2" aria-labelledby="pj-g0">
-            <div class="j-ghost" aria-hidden="true">4</div>
+            <div class="j-ghost" aria-hidden="true">5</div>
             <div class="j-in"><span class="j-kick" data-area="0">Area 1 of 5</span>
               <h2 id="pj-g0" data-t="d.erp.groups.0.t">Sales &amp; customers</h2>
-              <ul><li data-t="d.erp.groups.0.items.0">Sales, returns and point of sale (POS)</li><li data-t="d.erp.groups.0.items.1">Quotes and sales orders</li><li data-t="d.erp.groups.0.items.2">E-commerce orders</li><li data-t="d.erp.groups.0.items.3">Customer service: tickets, follow-ups and a 360° customer file</li></ul></div>
+              <ul><li data-t="d.erp.groups.0.items.0">Quotes, sales orders, invoices and returns</li><li data-t="d.erp.groups.0.items.1">Cashier that works offline and prints receipts</li><li data-t="d.erp.groups.0.items.2">Price lists and recurring invoices</li><li data-t="d.erp.groups.0.items.3">Sales leads followed until they become customers</li><li data-t="d.erp.groups.0.items.4">Email marketing, a company website and an online store</li></ul></div>
           </section>
           <section class="j-ch" data-k="3" aria-labelledby="pj-g1">
             <div class="j-ghost" aria-hidden="true">5</div>
             <div class="j-in"><span class="j-kick" data-area="1">Area 2 of 5</span>
               <h2 id="pj-g1" data-t="d.erp.groups.1.t">Purchasing &amp; stock</h2>
-              <ul><li data-t="d.erp.groups.1.items.0">Purchases, returns and purchase orders</li><li data-t="d.erp.groups.1.items.1">Reading supplier invoices with AI (OCR)</li><li data-t="d.erp.groups.1.items.2">Warehouses, units and categories</li><li data-t="d.erp.groups.1.items.3">Batches and expiry dates</li><li data-t="d.erp.groups.1.items.4">Stock counts and transfers between branches</li></ul></div>
+              <ul><li data-t="d.erp.groups.1.items.0">Purchase requests, orders and goods receipts</li><li data-t="d.erp.groups.1.items.1">Supplier invoices, returns and payments</li><li data-t="d.erp.groups.1.items.2">Warehouses, transfers and stock counts</li><li data-t="d.erp.groups.1.items.3">Batches, serial numbers and expiry dates</li><li data-t="d.erp.groups.1.items.4">Import items and customers from Excel</li></ul></div>
           </section>
           <section class="j-ch" data-k="4" aria-labelledby="pj-g2">
             <div class="j-ghost" aria-hidden="true">4</div>
             <div class="j-in"><span class="j-kick" data-area="2">Area 3 of 5</span>
-              <h2 id="pj-g2" data-t="d.erp.groups.2.t">Distribution</h2>
-              <ul><li data-t="d.erp.groups.2.items.0">Sales reps with live monitoring</li><li data-t="d.erp.groups.2.items.1">Commission rules</li><li data-t="d.erp.groups.2.items.2">Vehicles and their expenses</li><li data-t="d.erp.groups.2.items.3">Areas and delivery routes</li></ul></div>
+              <h2 id="pj-g2" data-t="d.erp.groups.2.t">Your line of business</h2>
+              <ul><li data-t="d.erp.groups.2.items.0">Restaurants: tables, kitchen screen and recipes</li><li data-t="d.erp.groups.2.items.1">Contracting: projects, progress claims and profit per project</li><li data-t="d.erp.groups.2.items.2">Manufacturing: recipes and production orders</li><li data-t="d.erp.groups.2.items.3">Maintenance: equipment, work orders and periodic plans</li></ul></div>
           </section>
           <section class="j-ch" data-k="5" aria-labelledby="pj-g3">
-            <div class="j-ghost" aria-hidden="true">4</div>
+            <div class="j-ghost" aria-hidden="true">5</div>
             <div class="j-in"><span class="j-kick" data-area="3">Area 4 of 5</span>
               <h2 id="pj-g3" data-t="d.erp.groups.3.t">Money</h2>
-              <ul><li data-t="d.erp.groups.3.items.0">Cash boxes, banks and cheques</li><li data-t="d.erp.groups.3.items.1">Double-entry accounting with always-balanced journals</li><li data-t="d.erp.groups.3.items.2">Fixed assets, budgets and year-end closing</li><li data-t="d.erp.groups.3.items.3">Financial statements with one-click export</li></ul></div>
+              <ul><li data-t="d.erp.groups.3.items.0">Cash boxes, banks and cheques</li><li data-t="d.erp.groups.3.items.1">Accounting entries that are always balanced</li><li data-t="d.erp.groups.3.items.2">Trial balance, income statement and balance sheet</li><li data-t="d.erp.groups.3.items.3">Fixed assets with monthly depreciation</li><li data-t="d.erp.groups.3.items.4">VAT and more than one currency</li></ul></div>
           </section>
           <section class="j-ch" data-k="6" aria-labelledby="pj-g4">
-            <div class="j-ghost" aria-hidden="true">4</div>
+            <div class="j-ghost" aria-hidden="true">5</div>
             <div class="j-in"><span class="j-kick" data-area="4">Area 5 of 5</span>
-              <h2 id="pj-g4" data-t="d.erp.groups.4.t">People</h2>
-              <ul><li data-t="d.erp.groups.4.items.0">Employee files and documents</li><li data-t="d.erp.groups.4.items.1">Attendance, fingerprint import, shifts and leave</li><li data-t="d.erp.groups.4.items.2">Payroll, advances, payslips and end of service</li><li data-t="d.erp.groups.4.items.3">Recruitment and performance reviews</li></ul></div>
+              <h2 id="pj-g4" data-t="d.erp.groups.4.t">People &amp; control</h2>
+              <ul><li data-t="d.erp.groups.4.items.0">Employees, leave and advances</li><li data-t="d.erp.groups.4.items.1">Payroll and payslips for Saudi Arabia and Egypt</li><li data-t="d.erp.groups.4.items.2">Roles, permissions and branches</li><li data-t="d.erp.groups.4.items.3">Approvals before big amounts go through</li><li data-t="d.erp.groups.4.items.4">Activity log and two-step sign-in</li></ul></div>
           </section>
         </div>
         <div class="j-ch center j-fin" data-k="7">
           <div class="j-in">
             <h2 id="pj-fin"></h2>
             <p class="j-lead" id="pj-fin-lead"></p>
-            <div class="j-row pj-runs"><span class="j-chip" data-t="d.erp.runs.0">Web console you can install like an app</span><span class="j-chip" data-t="d.erp.runs.1">Android app for sales reps that syncs when back online</span><span class="j-chip" data-t="d.erp.runs.2">Windows desktop program</span><span class="j-chip" data-t="d.erp.runs.3">Arabic and English interfaces</span></div>
+            <div class="j-row pj-runs"><span class="j-chip" data-t="d.erp.runs.0">Runs in the browser, on computer and phone</span><span class="j-chip" data-t="d.erp.runs.1">The cashier keeps selling without internet</span><span class="j-chip" data-t="d.erp.runs.2">Arabic and English interfaces</span></div>
             <div class="j-acts"><a class="j-btn" href="#contact"><span data-i18n="ctaTalk">Talk to us</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           </div>
         </div>
@@ -117,71 +118,25 @@
       <h2 id="high-h" class="reveal" data-i18n="highlightsH">Highlights</h2>
       <div class="stage reveal" data-device="phone">
         <div class="frame"><img src="assets/stage/erp.webp" alt="" loading="lazy" decoding="async"></div>
-        <span class="live"><i aria-hidden="true"></i><span data-t="p.erp.live">Live · stock across every branch</span></span>
+        <span class="live"><i aria-hidden="true"></i><span data-t="p.erp.live">Live · today's sales and money</span></span>
         <div class="shot" data-shot="erp"></div>
         <span class="obj" aria-hidden="true"><img src="assets/hero/erp.webp" alt="" loading="lazy" decoding="async"></span>
       </div>
-      <ul class="bento"><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.0">Accounting with always-balanced entries and a precise ledger engine</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.1">Inventory, item valuation and inter-branch transfers</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.2">Treasury, cheques, payroll and role-based permissions</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.3">Sales-rep field app that works offline and syncs automatically</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.4">The same data on web, mobile and desktop</span></li></ul>
+      <ul class="bento"><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.0">Invoices and a cashier that keeps selling when the internet drops</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.1">Each sale updates stock, accounting entries and VAT on its own</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.2">A Today screen: money you have, what you are owed, and what is coming due</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.3">Sections that match your business: shop, restaurant, contracting, factory, maintenance or online store</span></li><li class="reveal"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-t="p.erp.features.4">Roles and permissions, approvals, an activity log and two-step sign-in</span></li></ul>
     </div>
   </section>
 
-  <section class="p-others" aria-labelledby="others-h">
-    <div class="wrap">
-      <h2 id="others-h" class="reveal" data-i18n="otherH">More from Trova org</h2>
-      <div class="cards others">
-        <div class="product-card reveal" data-pid="hospital">
-          <a href="hospital">
-            <span class="shine"></span>
-            <span class="ic"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z" fill="currentColor"/></svg></span>
-            <small data-t="p.hospital.kicker">For hospitals &amp; medical centers</small>
-            <h3><bdi data-t="p.hospital.name">Trova Hospital</bdi></h3>
-            <p data-t="p.hospital.tagline">Your entire hospital on one screen</p>
-            <span class="go"><span data-i18n="discover">Discover</span> <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-        <div class="product-card reveal" data-pid="training">
-          <a href="training">
-            <span class="shine"></span>
-            <span class="ic"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 4 22l28 12 28-12zM14 27v12c0 4 8 9 18 9s18-5 18-9V27l-18 8z" fill="currentColor"/><path d="M58 22v16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
-            <small data-t="p.training.kicker">For training centers</small>
-            <h3><bdi data-t="p.training.name">Trova Training Center</bdi></h3>
-            <p data-t="p.training.tagline">Your whole training center, at a glance</p>
-            <span class="go"><span data-i18n="discover">Discover</span> <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-        <div class="product-card reveal" data-pid="water">
-          <a href="water">
-            <span class="shine"></span>
-            <span class="ic"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C24 18 14 28 14 40a18 18 0 0 0 36 0C50 28 40 18 32 6z" fill="currentColor"/><path d="M24 42a8 8 0 0 0 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg></span>
-            <small data-t="p.water.kicker">For water-filter companies</small>
-            <h3><bdi data-t="p.water.name">Trova Water</bdi></h3>
-            <p data-t="p.water.tagline">Contracts, installments and cartridge visits, all accounted for</p>
-            <span class="go"><span data-i18n="discover">Discover</span> <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-        <div class="product-card reveal" data-pid="iptv">
-          <a href="iptv">
-            <span class="shine"></span>
-            <span class="ic"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><path d="M26 20l14 9-14 9z" fill="currentColor"/><path d="M20 56h24" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
-            <small data-t="p.iptv.kicker">For watching &amp; entertainment</small>
-            <h3><bdi data-t="p.iptv.name">Trova IPTV</bdi></h3>
-            <p data-t="p.iptv.tagline">Your channels, movies and series on every screen</p>
-            <span class="go"><span data-i18n="discover">Discover</span> <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap band reveal">
-      <h2 data-i18n="ctaBandH">Let’s build your organization’s next chapter.</h2>
-      <p data-i18n="ctaBandLead">One team, five products, built for the way you work.</p>
+      <h2 data-i18n="bandH">Try it on your own business, free for 14 days.</h2>
+      <p data-i18n="bandLead">Or send us your line of business and we will show you Trova on it.</p>
     </div>
     <div class="wrap contact">
       <div class="contact-txt reveal">
-        <h2 id="contact-h" data-i18n="contactH">Ready to see it live?</h2>
-        <p class="lead" data-i18n="contactLead">Send us your name and the product you care about, and we will set up a live demo on your own data.</p>
+        <h2 id="contact-h" data-i18n="contactH2">Want to see it first?</h2>
+        <p class="lead" data-i18n="contactLead2">Send us your name and your line of business, and we will set up a live demo.</p>
         <ul class="direct">
           <li><span data-i18n="whatsapp">WhatsApp</span>: <a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li>
         </ul>
@@ -189,7 +144,7 @@
       <form class="form reveal" id="contact-form" novalidate>
         <label><span data-i18n="fName">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
         <label><span data-i18n="fPhone">Mobile number</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
-        <label><span data-i18n="fProduct">Product</span><select id="f-product" name="product"></select></label>
+        <label><span data-i18n="fActivity">Your business</span><select id="f-product" name="product"></select></label>
         <label><span data-i18n="fMessage">Your message</span><textarea id="f-message" name="message" rows="3"></textarea></label>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes"><span><span data-i18n="consent">I agree that my details are sent to Trova org on WhatsApp to arrange a demo.</span> <a href="privacy" data-i18n="privacy">Privacy policy</a></span></label>
         <p class="err" id="f-err" role="alert" hidden></p>
@@ -204,16 +159,16 @@
   <div class="wrap cols">
     <div class="fbrand">
       <a class="brand" href="./"><img class="logo" src="brand/mark-petals-light.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
-      <p class="muted" data-i18n="heroKicker">Five products, one world</p>
+      <p class="muted" data-i18n="homeKicker">For companies in Saudi Arabia &amp; Egypt</p>
     </div>
-    <div><h4 data-i18n="footProducts">Products</h4><ul id="foot-products"><li><a href="hospital"><bdi data-t="p.hospital.name">Trova Hospital</bdi></a></li><li><a href="training"><bdi data-t="p.training.name">Trova Training Center</bdi></a></li><li><a href="erp"><bdi data-t="p.erp.name">Trova ERP</bdi></a></li><li><a href="water"><bdi data-t="p.water.name">Trova Water</bdi></a></li><li><a href="iptv"><bdi data-t="p.iptv.name">Trova IPTV</bdi></a></li></ul></div>
+    <div><h4 data-i18n="footActs">Your business</h4><ul id="foot-products"><li><a href="erp" data-t="ac.shop.name">Shop or wholesale</a></li><li><a href="erp" data-t="ac.restaurant.name">Restaurant or café</a></li><li><a href="erp" data-t="ac.contracting.name">Contracting</a></li><li><a href="erp" data-t="ac.factory.name">Factory or workshop</a></li><li><a href="erp" data-t="ac.maintenance.name">Maintenance</a></li><li><a href="erp" data-t="ac.online.name">Online store</a></li></ul></div>
     <div><h4 data-i18n="footCompany">Company</h4><ul><li><a href="./#why" data-i18n="navWhy">Why us</a></li><li><a href="./#steps" data-i18n="stepsKicker">How we work</a></li><li><a href="./#faq" data-i18n="faqH">FAQ</a></li></ul></div>
     <div><h4 data-i18n="footContact">Contact</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
   </div>
   <div class="wrap legal">
     <span>© <span id="year">2026</span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">All rights reserved</span></span>
     <span class="legal-links"><a href="privacy" data-i18n="privacy">Privacy policy</a><a href="terms" data-i18n="terms">Terms of use</a></span>
-    <span class="muted" data-i18n="note">Screens shown are illustrations.</span>
+    <span class="muted" data-i18n="noteHome">Program screens use sample data.</span>
   </div>
 </footer>
 

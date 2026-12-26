@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRODUCTS, UI, HERO } from '../js/content.js';
+import { PRODUCTS, ACTIVITIES, UI, HERO } from '../js/content.js';
 import { DETAILS } from '../js/details.js';
 import { lookup } from '../js/render.js';
 import { iconSVG } from '../js/mockups.js';
@@ -22,32 +22,41 @@ const T = (p) => `data-t="${p}">${esc(lookup(p, 'en'))}`;
 const I = (k) => `data-i18n="${k}">${esc(UI.en[k])}`;
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// Shared parts, taken from the home page so they never drift apart.
-const nav = cut('<header class="nav">', '</header>')
-  .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
-  .replace('href="#products" data-i18n="navProducts"', 'href="./#products" data-i18n="navProducts"')
-  .replace('href="#why" data-i18n="navWhy"', 'href="#overview" data-go="1" data-i18n="overviewNav"')
-  .replace('>Why us</a>', '>Overview</a>')
-  .replace('href="#contact" data-i18n="navContact"', 'href="#modules" data-go="2" data-i18n="modulesNav"')
-  .replace('>Contact</a>', '>Modules</a>');
-const contact = cut('<section id="contact"', '</section>');
-const footer = cut('<footer class="foot">', '</footer>')
-  .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
-  .replace(/href="#(why|steps|faq)"/g, 'href="./#$1"')
-  .replace('<ul id="foot-products"></ul>', `<ul id="foot-products">${PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join('')}</ul>`)
-  .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
+// Shared parts. The ERP page and the legal pages take them from the home page; the other products keep the ones
+// they were published with (tools/product-shell.html), since the home page now describes the program alone.
+const other = fs.readFileSync(path.join(root, 'tools/product-shell.html'), 'utf8');
+const cutFrom = (html, from, to) => { const a = html.indexOf(from); const b = html.indexOf(to, a) + to.length; return html.slice(a, b); };
+function shellOf(html, footList) {
+  const nav = cutFrom(html, '<header class="nav">', '</header>')
+    .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
+    .replace(/href="#products"/, 'href="./#products"')
+    .replace(/href="#why" data-i18n="\w+">[^<]*/, `href="#overview" data-go="1" data-i18n="overviewNav">${UI.en.overviewNav}`)
+    .replace(/href="#contact" data-i18n="navContact">[^<]*/, `href="#modules" data-go="2" data-i18n="modulesNav">${UI.en.modulesNav}`);
+  const contact = cutFrom(html, '<section id="contact"', '</section>');
+  const footer = cutFrom(html, '<footer class="foot">', '</footer>')
+    .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
+    .replace(/href="#(why|steps|faq)"/g, 'href="./#$1"')
+    .replace('<ul id="foot-products"></ul>', `<ul id="foot-products">${footList}</ul>`)
+    .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
+  return { nav, contact, footer };
+}
+const home = shellOf(index, ACTIVITIES.map((a) => `<li><a href="erp" data-t="ac.${a.id}.name">${esc(a.en.name)}</a></li>`).join(''));
+const old = shellOf(other, PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join(''));
+const footer = home.footer;
 const fab = cut('<a class="whatsapp-fab"', '</a>');
 const backdrop = cut('<div class="bgv"', '</div>');
 const head = cut('<link rel="icon"', '<link rel="stylesheet" href="css/main.css">');
 
 function page(p) {
+  const erp = p.id === 'erp';
+  const shell = erp ? home : old;
   const d = DETAILS[p.id].en;
   const total = d.groups.reduce((n, g) => n + g.items.length, 0);
   const others = PRODUCTS.filter((x) => x.id !== p.id);
   const desc = `${p.en.name}: ${p.en.tagline}. ${p.en.desc}`;
 
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr"${erp ? ' data-home' : ''}>
 <head>
 ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.tagline)} | Trova org</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
@@ -67,7 +76,7 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
 ${backdrop}
 <div class="progress" aria-hidden="true"></div>
 
-${nav}
+${shell.nav}
 
 <main>
   <section class="journey pj" id="journey" aria-label="${esc(p.en.name)}">
@@ -134,7 +143,7 @@ ${nav}
     </div>
   </section>
 
-  <section class="p-others" aria-labelledby="others-h">
+  ${erp ? '' : `  <section class="p-others" aria-labelledby="others-h">
     <div class="wrap">
       <h2 id="others-h" class="reveal" ${I('otherH')}</h2>
       <div class="cards others">${others.map((x) => `
@@ -150,12 +159,12 @@ ${nav}
         </div>`).join('')}
       </div>
     </div>
-  </section>
+  </section>`}
 
-  ${contact}
+  ${shell.contact}
 </main>
 
-${footer}
+${shell.footer}
 
 ${fab}
 
