@@ -1,9 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openPage } from './helpers.mjs';
+import { readFile } from 'node:fs/promises';
 import { buildWhatsAppUrl } from '../js/contact.js';
 
-test('English is the default, LTR, with the six lines of business', async () => {
+test('a first visit is Arabic and stores no language until the button is pressed', async () => {
+  // 'trova-lang' is also the program's key, and both are served from one address
+  for (const path of ['', 'hospital', 'privacy', 'register']) {
+    const { page, close } = await openPage({ path, lang: null });
+    try {
+      assert.equal(await page.getAttribute('html', 'dir'), 'rtl', path);
+      assert.equal(await page.evaluate(() => localStorage.getItem('trova-lang')), null, path);
+      await page.click('#lang');
+      assert.equal(await page.evaluate(() => localStorage.getItem('trova-lang')), 'en', path);
+    } finally { await close(); }
+  }
+});
+
+test('the English page is LTR, with the six lines of business', async () => {
   const { page, errors, requests, close } = await openPage();
   try {
     assert.equal(await page.getAttribute('html', 'lang'), 'en');
@@ -128,15 +142,16 @@ test('contact form: empty name shows an error, valid form builds a WhatsApp link
   } finally { await close(); }
 });
 
-test('sign-up happens on this site: no log-in button, and the form posts to the program', async () => {
+test('sign-up happens on this site: a quiet log-in link, and the form posts to the program', async () => {
   const { page, errors, close } = await openPage();
   try {
-    assert.equal(await page.locator('.nav a[href*="/login"]').count(), 0);
+    assert.equal(await page.locator('.nav nav a[href="/login"]').count(), 1);
+    assert.equal(await page.locator('.nav .btn[href*="login"]').count(), 0);
     assert.equal(await page.getAttribute('.nav .btn', 'href'), '#products');
     assert.equal(await page.locator('#cards a[href="register?activity=restaurant"]').count(), 1);
   } finally { await close(); }
   const reg = await openPage({ path: 'register?activity=restaurant' });
-  assert.equal(await reg.page.locator('#r-google-link').getAttribute('href'), 'https://trova-mt-web.vercel.app/v1/auth/google/start?locale=en');
+  assert.equal(await reg.page.locator('#r-google-link').getAttribute('href'), '/v1/auth/google/start?locale=en');
   assert.equal(await reg.page.textContent('#r-activity'), 'Restaurant or café');
   try {
     const sent = [];
@@ -275,4 +290,9 @@ test('the old "Nabd / نبض / Pulse" wording appears nowhere, in either languag
       }
     } finally { await close(); }
   }
+});
+
+test('the old address sends every page to the program, and only that host', async () => {
+  const { redirects } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.deepEqual(redirects, [{ source: '/(.*)', has: [{ type: 'host', value: 'trova-org.vercel.app' }], destination: 'https://trova-mt-web.vercel.app/$1', permanent: false }]);
 });

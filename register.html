@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/app-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Create your account | Trova org</title>
-<meta name="description" content="Try Trova free for 14 days.">
+<title>اعمل حسابك | Trova org</title>
+<meta name="description" content="جرّب تروفا ١٤ يوم مجاناً.">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/products.css">
 <link rel="stylesheet" href="css/main.css">
-<link rel="canonical" href="https://trova-website-taupe.vercel.app/register">
+<link rel="canonical" href="https://trova-mt-web.vercel.app/register">
 </head>
 <body class="cin legal-page">
 <div class="bgv" aria-hidden="true"><video id="bgv" muted loop playsinline preload="auto" poster="assets/bg/backdrop.webp"><source src="assets/bg/backdrop.webm" type="video/webm"><source src="assets/bg/backdrop.mp4" type="video/mp4"></video></div>
@@ -19,33 +19,35 @@
 <header class="nav">
   <a class="brand" href="./"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
-    <a href="./#products" data-i18n="navActivities">Your business</a>
-    <a href="./#why" data-i18n="navWhyApp">Why Trova</a>
-    <a href="./#contact" data-i18n="navContact">Contact</a>
+    <a href="./#products" data-i18n="navActivities">نشاطك</a>
+    <a href="./#why" data-i18n="navWhyApp">ليه تروفا</a>
+    <a href="./#contact" data-i18n="navContact">تواصل</a>
+    <a href="/login" data-i18n="navLogin">تسجيل الدخول</a>
   </nav>
-  <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">AR</button>
-  <a class="btn btn-sm" href="./#products" data-i18n="navStart">Start free</a>
+  <a class="nav-login" href="/login" data-i18n="navLogin">تسجيل الدخول</a>
+  <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+  <a class="btn btn-sm" href="./#products" data-i18n="navStart">ابدأ مجاناً</a>
 </header>
 
 <main>
   <div class="wrap signup">
-    <h1 data-i18n="regTitle">Create your account</h1>
-    <p class="muted" data-i18n="regLead">Try Trova free for 14 days.</p>
-    <p class="picked" id="r-picked" hidden><span data-i18n="regPicked">You chose:</span> <b id="r-activity"></b> · <a href="./#products" data-i18n="regChange">Change</a></p>
+    <h1 data-i18n="regTitle">اعمل حسابك</h1>
+    <p class="muted" data-i18n="regLead">جرّب تروفا ١٤ يوم مجاناً.</p>
+    <p class="picked" id="r-picked" hidden><span data-i18n="regPicked">اخترت:</span> <b id="r-activity"></b> · <a href="./#products" data-i18n="regChange">غيّر</a></p>
     <div class="google" id="r-google">
-      <a class="google-btn" id="r-google-link" href="https://trova-mt-web.vercel.app/v1/auth/google/start"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="regGoogle">Continue with Google</span></a>
-      <small class="muted"><span data-i18n="regGoogleNote">By continuing you agree to the terms and privacy policy.</span> <a href="terms" data-i18n="terms">Terms of use</a> · <a href="privacy" data-i18n="privacy">Privacy policy</a></small>
-      <p class="muted or" data-i18n="regOr">or with email</p>
+      <a class="google-btn" id="r-google-link" href="/v1/auth/google/start"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="regGoogle">المتابعة بحساب Google</span></a>
+      <small class="muted"><span data-i18n="regGoogleNote">بالمتابعة إنت موافق على الشروط وسياسة الخصوصية.</span> <a href="terms" data-i18n="terms">شروط الاستخدام</a> · <a href="privacy" data-i18n="privacy">سياسة الخصوصية</a></small>
+      <p class="muted or" data-i18n="regOr">أو بالبريد الإلكتروني</p>
     </div>
     <form class="form" id="r-form" method="post" novalidate>
-      <label><span data-i18n="regEmail">Email</span><input id="r-email" type="email" autocomplete="email" dir="ltr" required></label>
-      <label><span data-i18n="regPassword">Password</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" maxlength="200" required><small class="muted" data-i18n="regHint">At least 10 characters.</small></label>
-      <label class="consent"><input type="checkbox" id="r-consent"><span><span data-i18n="regConsent">I agree to the terms and the privacy policy, and that my email is used to create my account.</span> <a href="terms" data-i18n="terms">Terms of use</a> · <a href="privacy" data-i18n="privacy">Privacy policy</a></span></label>
+      <label><span data-i18n="regEmail">البريد الإلكتروني</span><input id="r-email" type="email" autocomplete="email" dir="ltr" required></label>
+      <label><span data-i18n="regPassword">كلمة المرور</span><input id="r-password" type="password" autocomplete="new-password" dir="ltr" minlength="10" maxlength="200" required><small class="muted" data-i18n="regHint">١٠ حروف على الأقل.</small></label>
+      <label class="consent"><input type="checkbox" id="r-consent"><span><span data-i18n="regConsent">موافق على الشروط وسياسة الخصوصية، وعلى استخدام بريدي لإنشاء حسابي.</span> <a href="terms" data-i18n="terms">شروط الاستخدام</a> · <a href="privacy" data-i18n="privacy">سياسة الخصوصية</a></span></label>
       <p class="err" id="r-err" role="alert" hidden></p>
-      <button class="btn" id="r-submit" type="submit" data-i18n="regSubmit">Create account</button>
+      <button class="btn" id="r-submit" type="submit" data-i18n="regSubmit">إنشاء الحساب</button>
     </form>
-    <div class="form" id="r-done" role="status" hidden><h2 data-i18n="regDoneH">Check your email</h2><p data-i18n="regDone">We sent you a confirmation link. It works for 24 hours. If it does not arrive, check your spam folder. After confirming, you sign in to the program.</p></div>
-    <p class="foot-line"><span data-i18n="regHave">Already have an account?</span> <a href="https://trova-mt-web.vercel.app/login" data-i18n="regSignIn">Sign in</a></p>
+    <div class="form" id="r-done" role="status" hidden><h2 data-i18n="regDoneH">افتح بريدك</h2><p data-i18n="regDone">بعتنالك رابط تأكيد، صالح ٢٤ ساعة. لو ماوصلش، بص في البريد غير المرغوب فيه. بعد التأكيد تدخل على البرنامج.</p></div>
+    <p class="foot-line"><span data-i18n="regHave">عندك حساب؟</span> <a href="/login" data-i18n="regSignIn">ادخل</a></p>
   </div>
 </main>
 
@@ -53,16 +55,16 @@
   <div class="wrap cols">
     <div class="fbrand">
       <a class="brand" href="./"><img class="logo" src="brand/mark-petals-light.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
-      <p class="muted" data-i18n="homeKicker">For companies in Saudi Arabia &amp; Egypt</p>
+      <p class="muted" data-i18n="homeKicker">للشركات في السعودية ومصر</p>
     </div>
-    <div><h4 data-i18n="footActs">Your business</h4><ul id="foot-products"><li><a href="register?activity=shop" data-t="ac.shop.name">Shop or wholesale</a></li><li><a href="register?activity=restaurant" data-t="ac.restaurant.name">Restaurant or café</a></li><li><a href="register?activity=contracting" data-t="ac.contracting.name">Contracting</a></li><li><a href="register?activity=factory" data-t="ac.factory.name">Factory or workshop</a></li><li><a href="register?activity=maintenance" data-t="ac.maintenance.name">Maintenance</a></li><li><a href="register?activity=online" data-t="ac.online.name">Online store</a></li></ul></div>
-    <div><h4 data-i18n="footCompany">Company</h4><ul><li><a href="./#why" data-i18n="navWhy">Why us</a></li><li><a href="./#steps" data-i18n="stepsKicker">How we work</a></li><li><a href="./#faq" data-i18n="faqH">FAQ</a></li></ul></div>
-    <div><h4 data-i18n="footContact">Contact</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
+    <div><h4 data-i18n="footActs">نشاطك</h4><ul id="foot-products"><li><a href="register?activity=shop" data-t="ac.shop.name">محل أو جملة</a></li><li><a href="register?activity=restaurant" data-t="ac.restaurant.name">مطعم أو كافيه</a></li><li><a href="register?activity=contracting" data-t="ac.contracting.name">مقاولات</a></li><li><a href="register?activity=factory" data-t="ac.factory.name">مصنع أو ورشة</a></li><li><a href="register?activity=maintenance" data-t="ac.maintenance.name">صيانة</a></li><li><a href="register?activity=online" data-t="ac.online.name">متجر إلكتروني</a></li></ul></div>
+    <div><h4 data-i18n="footCompany">الشركة</h4><ul><li><a href="./#why" data-i18n="navWhy">ليه إحنا</a></li><li><a href="./#steps" data-i18n="stepsKicker">طريقة شغلنا</a></li><li><a href="./#faq" data-i18n="faqH">أسئلة شائعة</a></li></ul></div>
+    <div><h4 data-i18n="footContact">تواصل</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
   </div>
   <div class="wrap legal">
-    <span>© <span id="year">2026</span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">All rights reserved</span></span>
-    <span class="legal-links"><a href="privacy" data-i18n="privacy">Privacy policy</a><a href="terms" data-i18n="terms">Terms of use</a></span>
-    <span class="muted" data-i18n="noteHome">Program screens use sample data.</span>
+    <span>© <span id="year">2026</span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">كل الحقوق محفوظة</span></span>
+    <span class="legal-links"><a href="privacy" data-i18n="privacy">سياسة الخصوصية</a><a href="terms" data-i18n="terms">شروط الاستخدام</a></span>
+    <span class="muted" data-i18n="noteHome">شاشات البرنامج ببيانات للتوضيح. الصور من Pexels للتوضيح فقط.</span>
   </div>
 </footer>
 

@@ -22,7 +22,7 @@ export function serve() {
   return new Promise((r) => server.listen(0, '127.0.0.1', () => r({ server, url: `http://127.0.0.1:${server.address().port}/` })));
 }
 
-export async function openPage({ viewport = { width: 1440, height: 900 }, reducedMotion = 'no-preference', args = [], hash = '', path = '' } = {}) {
+export async function openPage({ viewport = { width: 1440, height: 900 }, reducedMotion = 'no-preference', args = [], hash = '', path = '', lang = 'en' } = {}) {
   const { chromium } = require('playwright');
   const { server, url } = await serve();
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...args] });
@@ -32,6 +32,8 @@ export async function openPage({ viewport = { width: 1440, height: 900 }, reduce
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => requests.push(r.url()));
   page.on('response', async (r) => { try { bytes.total += (await r.body()).length; } catch {} });
+  // a visitor who already picked a language; lang: null is a first visit
+  if (lang) await page.addInitScript((l) => { try { if (!localStorage.getItem('trova-lang')) localStorage.setItem('trova-lang', l); } catch {} }, lang);
   await page.goto(url + path + hash, { waitUntil: 'load' });
   await page.waitForTimeout(800);
   const close = async () => { await browser.close(); server.close(); };

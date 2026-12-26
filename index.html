@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-home>
+<html lang="ar" dir="rtl" data-home>
 <head>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/app-icon.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trova — sales, stock, accounts and payroll in one program</title>
-<meta name="description" content="Trova: sales and cashier, purchasing, stock, money, accounting, employees and payroll in one program for companies in Saudi Arabia and Egypt.">
+<title>Trova — البيع والمخزون والحسابات والمرتبات في برنامج واحد</title>
+<meta name="description" content="تروفا: البيع والكاشير والمشتريات والمخزون والخزينة والحسابات والموظفين والمرتبات في برنامج واحد للشركات في السعودية ومصر.">
 <meta name="theme-color" content="#8DB9F0">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/products.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/journey.css">
-<link rel="canonical" href="https://trova-website-taupe.vercel.app/">
+<link rel="canonical" href="https://trova-mt-web.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
-<meta property="og:title" content="Trova — your whole company in one program">
-<meta property="og:description" content="Trova: sales and cashier, purchasing, stock, money, accounting, employees and payroll in one program for companies in Saudi Arabia and Egypt.">
-<meta property="og:url" content="https://trova-website-taupe.vercel.app/">
-<meta property="og:image" content="https://trova-website-taupe.vercel.app/brand/app-icon.png">
+<meta property="og:title" content="Trova — البيع والمخزون والحسابات والمرتبات في برنامج واحد">
+<meta property="og:description" content="تروفا: البيع والكاشير والمشتريات والمخزون والخزينة والحسابات والموظفين والمرتبات في برنامج واحد للشركات في السعودية ومصر.">
+<meta property="og:url" content="https://trova-mt-web.vercel.app/">
+<meta property="og:image" content="https://trova-mt-web.vercel.app/brand/app-icon.png">
 <meta name="twitter:card" content="summary">
 </head>
 <body class="cin">
@@ -28,12 +28,14 @@
 <header class="nav">
   <a class="brand" href="#journey"><img class="logo" src="brand/mark-petals.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
   <nav aria-label="Page">
-    <a href="#products" data-i18n="navActivities">Your business</a>
-    <a href="#why" data-i18n="navWhyApp">Why Trova</a>
-    <a href="#contact" data-i18n="navContact">Contact</a>
+    <a href="#products" data-i18n="navActivities">نشاطك</a>
+    <a href="#why" data-i18n="navWhyApp">ليه تروفا</a>
+    <a href="#contact" data-i18n="navContact">تواصل</a>
+    <a href="/login" data-i18n="navLogin">تسجيل الدخول</a>
   </nav>
-  <button class="lang" id="lang" type="button" aria-label="Switch to Arabic">AR</button>
-  <a class="btn btn-sm" href="#products" data-i18n="navStart">Start free</a>
+  <a class="nav-login" href="/login" data-i18n="navLogin">تسجيل الدخول</a>
+  <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
+  <a class="btn btn-sm" href="#products" data-i18n="navStart">ابدأ مجاناً</a>
 </header>
 
 <main>
@@ -50,8 +52,8 @@
 
   <section id="products" aria-labelledby="products-h">
     <div class="wrap">
-      <h2 id="products-h" class="reveal" data-i18n="actsH">Pick your business, see what you get</h2>
-      <p class="lead reveal" data-i18n="actsLead">Look at what each one includes. To use it, create an account and sign in.</p>
+      <h2 id="products-h" class="reveal" data-i18n="actsH">اختار نشاطك، واعرف بيقدّم لك إيه</h2>
+      <p class="lead reveal" data-i18n="actsLead">شوف كل نشاط فيه إيه. وعشان تستخدمه اعمل حساب وادخل.</p>
       <div class="cards" id="cards"></div>
     </div>
   </section>
@@ -65,19 +67,19 @@
       <div class="reel reveal">
         <video id="reel-video" src="assets/video/showreel.mp4" poster="assets/video/showreel.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <div class="reel-txt">
-          <p class="eyebrow" data-i18n="reelKicker">See it in action</p>
-          <h2 id="reel-h" data-i18n="reelH2">Built for the people who run the place.</h2>
-          <p data-i18n="reelLead"></p>
+          <p class="eyebrow" data-i18n="reelKicker">شوفه وهو شغال</p>
+          <h2 id="reel-h" data-i18n="reelH2">متصمم للي ماسكين الدفة.</h2>
+          <p data-i18n="reelLead">لما كل أرقامك قدامك في مكان واحد، قرارك بيبقى أسرع وأدق.</p>
         </div>
-        <button class="reel-btn" id="reel-btn" type="button" data-i18n-label="pause" aria-label="Pause video"><span class="ico" aria-hidden="true"></span></button>
+        <button class="reel-btn" id="reel-btn" type="button" data-i18n-label="pause" aria-label="إيقاف الفيديو"><span class="ico" aria-hidden="true"></span></button>
       </div>
     </div>
   </section>
 
   <section id="people" aria-labelledby="people-h">
     <div class="wrap">
-      <h2 id="people-h" class="reveal" data-i18n="screensH">This is what you work with.</h2>
-      <p class="lead reveal" data-i18n="screensLead">Real screens with sample data.</p>
+      <h2 id="people-h" class="reveal" data-i18n="screensH">ده اللي هتشتغل عليه.</h2>
+      <p class="lead reveal" data-i18n="screensLead">شاشات حقيقية من البرنامج، ببيانات للتوضيح.</p>
       <div class="showroom" id="gallery"></div>
     </div>
   </section>
@@ -88,48 +90,48 @@
 
   <section id="why" aria-labelledby="why-h">
     <div class="wrap">
-      <h2 id="why-h" class="reveal" data-i18n="navWhyApp">Why Trova</h2>
+      <h2 id="why-h" class="reveal" data-i18n="navWhyApp">ليه تروفا</h2>
       <div class="why" id="why-list"></div>
     </div>
   </section>
 
   <section id="steps" aria-labelledby="steps-h">
     <div class="wrap">
-      <p class="eyebrow reveal" data-i18n="stepsKicker">How we work</p>
-      <h2 id="steps-h" class="reveal" data-i18n="stepsH">From first call to go-live</h2>
+      <p class="eyebrow reveal" data-i18n="stepsKicker">طريقة شغلنا</p>
+      <h2 id="steps-h" class="reveal" data-i18n="stepsH">من التسجيل لحد ما نظامك يشتغل</h2>
       <ol class="steps" id="steps-list"></ol>
     </div>
   </section>
 
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap narrow">
-      <h2 id="faq-h" class="reveal" data-i18n="faqH">Frequently asked questions</h2>
+      <h2 id="faq-h" class="reveal" data-i18n="faqH">أسئلة شائعة</h2>
       <div class="faq" id="faq-list"></div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap band reveal">
-      <h2 data-i18n="bandH">Try it on your own business, free for 14 days.</h2>
-      <p data-i18n="bandLead">Or send us your line of business and we will show you Trova on it.</p>
+      <h2 data-i18n="bandH">جرّبه على شغلك ١٤ يوم مجاناً.</h2>
+      <p data-i18n="bandLead">أو ابعتلنا نشاطك ونوريك تروفا عليه.</p>
     </div>
     <div class="wrap contact">
       <div class="contact-txt reveal">
-        <h2 id="contact-h" data-i18n="contactH2">Want to see it first?</h2>
-        <p class="lead" data-i18n="contactLead2">Send us your name and your line of business, and we will set up a live demo.</p>
+        <h2 id="contact-h" data-i18n="contactH2">عايز تشوفه الأول؟</h2>
+        <p class="lead" data-i18n="contactLead2">ابعتلنا اسمك ونشاطك، ونحجز معاك عرض حي.</p>
         <ul class="direct">
-          <li><span data-i18n="whatsapp">WhatsApp</span>: <a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li>
+          <li><span data-i18n="whatsapp">واتساب</span>: <a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li>
         </ul>
       </div>
       <form class="form reveal" id="contact-form" novalidate>
-        <label><span data-i18n="fName">Name</span><input id="f-name" name="name" autocomplete="name" required></label>
-        <label><span data-i18n="fPhone">Mobile number</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
-        <label><span data-i18n="fActivity">Your business</span><select id="f-product" name="product"></select></label>
-        <label><span data-i18n="fMessage">Your message</span><textarea id="f-message" name="message" rows="3"></textarea></label>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes"><span><span data-i18n="consent">I agree that my details are sent to Trova org on WhatsApp to arrange a demo.</span> <a href="privacy" data-i18n="privacy">Privacy policy</a></span></label>
+        <label><span data-i18n="fName">الاسم</span><input id="f-name" name="name" autocomplete="name" required></label>
+        <label><span data-i18n="fPhone">رقم الموبايل</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></label>
+        <label><span data-i18n="fActivity">نشاطك</span><select id="f-product" name="product"></select></label>
+        <label><span data-i18n="fMessage">رسالتك</span><textarea id="f-message" name="message" rows="3"></textarea></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes"><span><span data-i18n="consent">موافق إن بياناتي تتبعت لـ Trova org على واتساب لترتيب عرض.</span> <a href="privacy" data-i18n="privacy">سياسة الخصوصية</a></span></label>
         <p class="err" id="f-err" role="alert" hidden></p>
-        <button class="btn" type="submit" data-i18n="fSubmit">Send on WhatsApp</button>
-        <a class="ready" id="f-ready" hidden target="_blank" rel="noopener" data-i18n="fReady">Your message is ready — tap here to open WhatsApp</a>
+        <button class="btn" type="submit" data-i18n="fSubmit">ابعت على واتساب</button>
+        <a class="ready" id="f-ready" hidden target="_blank" rel="noopener" data-i18n="fReady">الرسالة جاهزة — اضغط هنا لفتح واتساب</a>
       </form>
     </div>
   </section>
@@ -139,16 +141,16 @@
   <div class="wrap cols">
     <div class="fbrand">
       <a class="brand" href="#journey"><img class="logo" src="brand/mark-petals-light.svg" alt="" width="30" height="30"><bdi data-bind="brandName">Trova org</bdi></a>
-      <p class="muted" data-i18n="homeKicker">For companies in Saudi Arabia &amp; Egypt</p>
+      <p class="muted" data-i18n="homeKicker">للشركات في السعودية ومصر</p>
     </div>
-    <div><h4 data-i18n="footActs">Your business</h4><ul id="foot-products"></ul></div>
-    <div><h4 data-i18n="footCompany">Company</h4><ul><li><a href="#why" data-i18n="navWhy">Why us</a></li><li><a href="#steps" data-i18n="stepsKicker">How we work</a></li><li><a href="#faq" data-i18n="faqH">FAQ</a></li></ul></div>
-    <div><h4 data-i18n="footContact">Contact</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
+    <div><h4 data-i18n="footActs">نشاطك</h4><ul id="foot-products"></ul></div>
+    <div><h4 data-i18n="footCompany">الشركة</h4><ul><li><a href="#why" data-i18n="navWhy">ليه إحنا</a></li><li><a href="#steps" data-i18n="stepsKicker">طريقة شغلنا</a></li><li><a href="#faq" data-i18n="faqH">أسئلة شائعة</a></li></ul></div>
+    <div><h4 data-i18n="footContact">تواصل</h4><ul><li><a dir="ltr" data-bind-wa data-show-number href="#">+201559287757</a></li></ul></div>
   </div>
   <div class="wrap legal">
-    <span>© <span id="year"></span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">All rights reserved</span></span>
-    <span class="legal-links"><a href="privacy" data-i18n="privacy">Privacy policy</a><a href="terms" data-i18n="terms">Terms of use</a></span>
-    <span class="muted" data-i18n="noteHome">Program screens use sample data.</span>
+    <span>© <span id="year"></span> <bdi data-bind="brandName">Trova org</bdi> — <span data-i18n="rights">كل الحقوق محفوظة</span></span>
+    <span class="legal-links"><a href="privacy" data-i18n="privacy">سياسة الخصوصية</a><a href="terms" data-i18n="terms">شروط الاستخدام</a></span>
+    <span class="muted" data-i18n="noteHome">شاشات البرنامج ببيانات للتوضيح. الصور من Pexels للتوضيح فقط.</span>
   </div>
 </footer>
 

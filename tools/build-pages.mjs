@@ -14,12 +14,13 @@ import { LEGAL } from '../js/legal.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 // Public address of the site, for link previews (Open Graph) and canonical links.
-const SITE = 'https://trova-website-taupe.vercel.app';
+const SITE = 'https://trova-mt-web.vercel.app';
+const L0 = 'ar'; // the language the pages are written in (DEFAULT_LANG)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = (from, to) => { const a = index.indexOf(from); const b = index.indexOf(to, a) + to.length; return index.slice(a, b); };
 
-const T = (p) => `data-t="${p}">${esc(lookup(p, 'en'))}`;
-const I = (k) => `data-i18n="${k}">${esc(UI.en[k])}`;
+const T = (p) => `data-t="${p}">${esc(lookup(p, L0))}`;
+const I = (k) => `data-i18n="${k}">${esc(UI[L0][k])}`;
 const CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Shared parts. The ERP page and the legal pages take them from the home page; the other products keep the ones
@@ -30,8 +31,8 @@ function shellOf(html, footList) {
   const nav = cutFrom(html, '<header class="nav">', '</header>')
     .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
     .replace(/href="#products"/g, 'href="./#products"')
-    .replace(/href="#why" data-i18n="\w+">[^<]*/, `href="#overview" data-go="1" data-i18n="overviewNav">${UI.en.overviewNav}`)
-    .replace(/href="#contact" data-i18n="navContact">[^<]*/, `href="#modules" data-go="2" data-i18n="modulesNav">${UI.en.modulesNav}`);
+    .replace(/href="#why" data-i18n="\w+">[^<]*/, `href="#overview" data-go="1" data-i18n="overviewNav">${UI[L0].overviewNav}`)
+    .replace(/href="#contact" data-i18n="navContact">[^<]*/, `href="#modules" data-go="2" data-i18n="modulesNav">${UI[L0].modulesNav}`);
   const contact = cutFrom(html, '<section id="contact"', '</section>');
   const footer = cutFrom(html, '<footer class="foot">', '</footer>')
     .replace('<a class="brand" href="#journey">', '<a class="brand" href="./">')
@@ -40,7 +41,7 @@ function shellOf(html, footList) {
     .replace('<span id="year"></span>', `<span id="year">${new Date().getFullYear()}</span>`);
   return { nav, contact, footer };
 }
-const home = shellOf(index, ACTIVITIES.map((a) => `<li><a href="register?activity=${a.id}" data-t="ac.${a.id}.name">${esc(a.en.name)}</a></li>`).join(''));
+const home = shellOf(index, ACTIVITIES.map((a) => `<li><a href="register?activity=${a.id}" data-t="ac.${a.id}.name">${esc(a[L0].name)}</a></li>`).join(''));
 const old = shellOf(other, PRODUCTS.map((x) => `<li><a href="${x.slug}"><bdi ${T(`p.${x.id}.name`)}</bdi></a></li>`).join(''));
 const footer = home.footer;
 const fab = cut('<a class="whatsapp-fab"', '</a>');
@@ -50,15 +51,15 @@ const head = cut('<link rel="icon"', '<link rel="stylesheet" href="css/main.css"
 function page(p) {
   const erp = p.id === 'erp';
   const shell = erp ? home : old;
-  const d = DETAILS[p.id].en;
+  const d = DETAILS[p.id][L0];
   const total = d.groups.reduce((n, g) => n + g.items.length, 0);
   const others = PRODUCTS.filter((x) => x.id !== p.id);
-  const desc = `${p.en.name}: ${p.en.tagline}. ${p.en.desc}`;
+  const desc = `${p[L0].name}: ${p[L0].tagline}. ${p[L0].desc}`;
 
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr"${erp ? ' data-home' : ''}>
+<html lang="ar" dir="rtl"${erp ? ' data-home' : ''}>
 <head>
-${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.tagline)} | Trova org</title>`)
+${head.replace(/<title>.*<\/title>/, `<title>${esc(p[L0].name)} — ${esc(p[L0].tagline)} | Trova org</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta name="claude:search" content="[^"]*">\n/, '')
     .replace('<meta name="theme-color" content="#8DB9F0">', `<meta name="theme-color" content="${p.color.primary}">`)}
@@ -66,7 +67,7 @@ ${head.replace(/<title>.*<\/title>/, `<title>${esc(p.en.name)} — ${esc(p.en.ta
 <link rel="canonical" href="${SITE}/${p.slug}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trova org">
-<meta property="og:title" content="${esc(p.en.name)} — ${esc(p.en.tagline)}">
+<meta property="og:title" content="${esc(p[L0].name)} — ${esc(p[L0].tagline)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}/${p.slug}">
 <meta property="og:image" content="${SITE}/brand/app-icon.png">
@@ -79,7 +80,7 @@ ${backdrop}
 ${shell.nav}
 
 <main>
-  <section class="journey pj" id="journey" aria-label="${esc(p.en.name)}">
+  <section class="journey pj" id="journey" aria-label="${esc(p[L0].name)}">
     <div class="j-stage" id="j-stage">
       <canvas class="j-gl" id="j-gl" aria-hidden="true"></canvas>
       <div class="j-vig" aria-hidden="true"></div>
@@ -92,7 +93,7 @@ ${shell.nav}
             <h1 class="pj-h1"><bdi ${T(`p.${p.id}.name`)}</bdi></h1>
             <p class="j-tag" ${T(`p.${p.id}.tagline`)}</p>
             <p class="pj-desc" ${T(`p.${p.id}.desc`)}</p>
-            <div class="j-row">${p.en.platforms.map((_, i) => `<span class="j-chip"><bdi ${T(`p.${p.id}.platforms.${i}`)}</bdi></span>`).join('')}</div>
+            <div class="j-row">${p[L0].platforms.map((_, i) => `<span class="j-chip"><bdi ${T(`p.${p.id}.platforms.${i}`)}</bdi></span>`).join('')}</div>
             <div class="j-acts">${p.download ? `<a class="j-btn dl" href="${p.download}" rel="noopener" download><span ${I('dlFree')}</span></a>` : ''}${p.trial ? `<a class="j-btn dl" href="${p.trial}" rel="noopener"><span ${I('trialFree')}</span></a>` : ''}<a class="j-btn${p.download || p.trial ? ' ghost' : ''}" href="#contact" ${I('demoFor')}</a><a class="j-btn ghost" href="#modules" data-go="1"><span ${I('modulesH')}</span></a></div>
           </div>
           <div class="j-hint" aria-hidden="true"><span id="pj-hint"></span><i></i></div>
@@ -104,7 +105,7 @@ ${shell.nav}
             <div class="pj-stats">
               <div><b>${total}</b><span ${I('ovModules')}</span></div>
               <div><b>${d.groups.length}</b><span ${I('statGroups')}</span></div>
-              <div><b>${p.en.platforms.length}</b><span ${I('statPlatforms')}</span></div>
+              <div><b>${p[L0].platforms.length}</b><span ${I('statPlatforms')}</span></div>
             </div>
           </div>
         </div>
@@ -139,7 +140,7 @@ ${shell.nav}
         <div class="shot" data-shot="${p.id}"></div>
         <span class="obj" aria-hidden="true"><img src="${HERO.find((h) => h.id === p.id).img}" alt="" loading="lazy" decoding="async"></span>
       </div>
-      <ul class="bento">${p.en.features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span ${T(`p.${p.id}.features.${i}`)}</span></li>`).join('')}</ul>
+      <ul class="bento">${p[L0].features.map((_, i) => `<li class="reveal"><span class="n">${CHECK}</span><span ${T(`p.${p.id}.features.${i}`)}</span></li>`).join('')}</ul>
     </div>
   </section>
 
@@ -180,11 +181,11 @@ ${fab}
 // search engines and readers without JavaScript; js/legal-page.js switches the language.
 const navHome = cut('<header class="nav">', '</header>').replace('href="#journey"', 'href="./"').replace('href="#products" data-i18n="navStart"', 'href="./#products" data-i18n="navStart"').replace(/href="#(products|why|contact)"/g, 'href="./#$1"');
 function legalPage(key) {
-  const L = LEGAL[key].en;
+  const L = LEGAL[key][L0];
   const body = [`<h1>${esc(L.title)}</h1>`, `<p class="legal-date">${esc(L.updated)}</p>`, `<p class="legal-intro">${esc(L.intro)}</p>`,
     ...L.sections.flatMap((x) => [`<h2>${esc(x.h)}</h2>`, ...x.p.map((t) => `<p>${esc(t)}</p>`)])].join('\n      ');
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 ${head.replace(/<title>.*<\/title>/, `<title>${esc(L.title)} | Trova org</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(L.intro)}">`)
@@ -215,13 +216,13 @@ ${fab}
 `;
 }
 // Sign-up page: the account is created here, then the visitor signs in to the program.
-const t = (k) => `data-i18n="${k}">${esc(UI.en[k])}`;
+const t = (k) => `data-i18n="${k}">${esc(UI[L0][k])}`;
 function registerPage() {
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-${head.replace(/<title>.*<\/title>/, `<title>${esc(UI.en.regTitle)} | Trova org</title>`)
-    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(UI.en.regLead)}">`)
+${head.replace(/<title>.*<\/title>/, `<title>${esc(UI[L0].regTitle)} | Trova org</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(UI[L0].regLead)}">`)
     .replace(/<meta name="claude:search" content="[^"]*">\n/, '')}
 <link rel="canonical" href="${SITE}/register">
 </head>
@@ -236,7 +237,7 @@ ${navHome}
     <p class="muted" ${t('regLead')}</p>
     <p class="picked" id="r-picked" hidden><span ${t('regPicked')}</span> <b id="r-activity"></b> · <a href="./#products" ${t('regChange')}</a></p>
     <div class="google" id="r-google">
-      <a class="google-btn" id="r-google-link" href="https://trova-mt-web.vercel.app/v1/auth/google/start"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span ${t('regGoogle')}</span></a>
+      <a class="google-btn" id="r-google-link" href="/v1/auth/google/start"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span ${t('regGoogle')}</span></a>
       <small class="muted"><span ${t('regGoogleNote')}</span> <a href="terms" ${t('terms')}</a> · <a href="privacy" ${t('privacy')}</a></small>
       <p class="muted or" ${t('regOr')}</p>
     </div>
@@ -248,7 +249,7 @@ ${navHome}
       <button class="btn" id="r-submit" type="submit" ${t('regSubmit')}</button>
     </form>
     <div class="form" id="r-done" role="status" hidden><h2 ${t('regDoneH')}</h2><p ${t('regDone')}</p></div>
-    <p class="foot-line"><span ${t('regHave')}</span> <a href="https://trova-mt-web.vercel.app/login" ${t('regSignIn')}</a></p>
+    <p class="foot-line"><span ${t('regHave')}</span> <a href="/login" ${t('regSignIn')}</a></p>
   </div>
 </main>
 

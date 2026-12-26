@@ -22,14 +22,13 @@ const setLang = (l) => {
   applyLang(doc, lang, CONFIG);
   doc.title = `${UI[lang].regTitle} | ${CONFIG.brandName}`;
   showError(error);
-  $('r-google-link').href = `https://trova-mt-web.vercel.app/v1/auth/google/start${lang === 'en' ? '?locale=en' : ''}`;
+  $('r-google-link').href = `/v1/auth/google/start${lang === 'en' ? '?locale=en' : ''}`;
   $('r-picked').hidden = !activity;
   $('r-activity').textContent = activity ? activity[lang].name : '';
   updateContactLinks(doc, CONFIG, lang);
-  try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ }
 };
 setLang(lang);
-$('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+$('lang').addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); try { win.localStorage.setItem('trova-lang', lang); } catch { /* private mode */ } });
 
 $('r-form').addEventListener('submit', async (e) => {
   e.preventDefault();
